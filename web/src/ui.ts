@@ -11,7 +11,7 @@ export function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Attrs = 
     } else if (k === "class") {
       el.className = String(v);
     } else if (k === "style") {
-      el.setAttribute("style", String(v));
+      el.style.cssText = String(v); // CSSOM, so a strict CSP without 'unsafe-inline' still allows it
     } else if (v === true) {
       el.setAttribute(k, "");
     } else {
