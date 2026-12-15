@@ -1,0 +1,14 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/pipeline/build.py</file>
+  <line>311</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/build.py" />
+  <problem_class id="PyUnhashableInspection" severity="ERROR" attribute_key="ERRORS_ATTRIBUTES">Unhashable values in dictionary keys and set elements</problem_class>
+  <description>Cannot use unhashable type 'Unknown | dict' as a set element</description>
+  <highlighted_element>p[&quot;champ&quot;]</highlighted_element>
+  <language>Python</language>
+  <offset>30</offset>
+  <length>10</length>
+</problem>
+</problems>

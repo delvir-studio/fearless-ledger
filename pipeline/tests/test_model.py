@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("build", ROOT / "build.py")
+assert spec is not None and spec.loader is not None
 build = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(build)
 FIXTURE = json.loads((ROOT / "fixtures" / "model_cases.json").read_text(encoding="utf-8"))
@@ -43,6 +44,7 @@ class FearlessCheckTest(unittest.TestCase):
         def g(series, number, champs):
             return {"series": series, "number": number, "started": f"2026-01-0{number}T00:00:00Z", "scheduled": None,
                     "draft": [{"seq": i, "type": "pick", "team": "a", "champ": c} for i, c in enumerate(champs)]}
+
         games = [g("s1", 1, ["Vi", "Azir"]), g("s1", 2, ["Rell", "Orianna"]), g("s2", 1, ["Vi"]), g("s2", 2, ["Vi"])]
         self.assertEqual(build.fearless_check(games), {"multiGameSeries": 2, "seriesWithRepeatPick": 1})
 

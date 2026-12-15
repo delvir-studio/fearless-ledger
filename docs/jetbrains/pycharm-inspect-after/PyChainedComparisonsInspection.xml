@@ -1,0 +1,14 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/pipeline/extract.py</file>
+  <line>111</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/extract.py" />
+  <problem_class id="PyChainedComparisonsInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Too complex chained comparisons</problem_class>
+  <description>Simplify chained comparison</description>
+  <highlighted_element>len(roles) &gt;= 4 and len(set(roles.values())) == len(roles)</highlighted_element>
+  <language>Python</language>
+  <offset>7</offset>
+  <length>58</length>
+</problem>
+</problems>

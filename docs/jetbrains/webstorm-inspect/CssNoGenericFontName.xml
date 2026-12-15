@@ -1,0 +1,36 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>22</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssNoGenericFontName" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Missing generic font family name</problem_class>
+  <description>Font property font-family does not have generic default</description>
+  <highlighted_element>font-family: var(--font)</highlighted_element>
+  <language>CSS</language>
+  <offset>2</offset>
+  <length>24</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>191</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssNoGenericFontName" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Missing generic font family name</problem_class>
+  <description>Font property font-family does not have generic default</description>
+  <highlighted_element>font-family: var(--mono)</highlighted_element>
+  <language>CSS</language>
+  <offset>14</offset>
+  <length>24</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>192</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssNoGenericFontName" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Missing generic font family name</problem_class>
+  <description>Font property font-family does not have generic default</description>
+  <highlighted_element>font-family: var(--mono)</highlighted_element>
+  <language>CSS</language>
+  <offset>11</offset>
+  <length>24</length>
+</problem>
+</problems>

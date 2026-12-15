@@ -1,0 +1,25 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/pipeline/tests/test_model.py</file>
+  <line>10</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/tests/test_model.py" />
+  <problem_class id="PyUnresolvedReferencesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved references</problem_class>
+  <description>Member 'None' of 'ModuleSpec | None' does not have attribute 'loader'</description>
+  <highlighted_element>loader</highlighted_element>
+  <language>Python</language>
+  <offset>5</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/tests/test_model.py</file>
+  <line>10</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/tests/test_model.py" />
+  <problem_class id="PyUnresolvedReferencesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved references</problem_class>
+  <description>Member 'None' of 'Loader | None | Unknown' does not have attribute 'exec_module'</description>
+  <highlighted_element>exec_module</highlighted_element>
+  <language>Python</language>
+  <offset>12</offset>
+  <length>11</length>
+</problem>
+</problems>

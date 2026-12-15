@@ -1,0 +1,590 @@
+<problems>
+<problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>34</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector sr is never used</description>
+  <highlighted_element>.sr</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>3</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>35</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector num is never used</description>
+  <highlighted_element>.num</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>60</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector controls is never used</description>
+  <highlighted_element>.controls</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>72</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector seg is never used</description>
+  <highlighted_element>.seg</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>78</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector foot is never used</description>
+  <highlighted_element>.foot</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>88</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector g5 is never used</description>
+  <highlighted_element>.g5</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>3</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>89</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector g4 is never used</description>
+  <highlighted_element>.g4</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>3</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>90</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector g3 is never used</description>
+  <highlighted_element>.g3</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>3</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>92</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector span2 is never used</description>
+  <highlighted_element>.span2</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>94</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector hero is never used</description>
+  <highlighted_element>.hero</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>97</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector tiles is never used</description>
+  <highlighted_element>.tiles</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>98</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector tile is never used</description>
+  <highlighted_element>.tile</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>104</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector bars is never used</description>
+  <highlighted_element>.bars</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>119</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector player-head is never used</description>
+  <highlighted_element>.player-head</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>127</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector pill is never used</description>
+  <highlighted_element>.pill</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>140</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector planner-bar is never used</description>
+  <highlighted_element>.planner-bar</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>142</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector game is never used</description>
+  <highlighted_element>.game</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>146</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector game is never used</description>
+  <highlighted_element>.game</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>147</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector game is never used</description>
+  <highlighted_element>.game</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>148</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector game-head is never used</description>
+  <highlighted_element>.game-head</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>151</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector chips is never used</description>
+  <highlighted_element>.chips</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>152</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector chip is never used</description>
+  <highlighted_element>.chip</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>153</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector chip is never used</description>
+  <highlighted_element>.chip</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>154</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector chip is never used</description>
+  <highlighted_element>.chip</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>161</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector stepper is never used</description>
+  <highlighted_element>.stepper</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>8</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>169</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector ghost is never used</description>
+  <highlighted_element>.ghost</highlighted_element>
+  <language>CSS</language>
+  <offset>4</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>171</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector burnlist is never used</description>
+  <highlighted_element>.burnlist</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>172</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector chip is never used</description>
+  <highlighted_element>.chip</highlighted_element>
+  <language>CSS</language>
+  <offset>10</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>174</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector ban-row is never used</description>
+  <highlighted_element>.ban-row</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>8</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>175</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector ban-row is never used</description>
+  <highlighted_element>.ban-row</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>8</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>179</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector score is never used</description>
+  <highlighted_element>.score</highlighted_element>
+  <language>CSS</language>
+  <offset>9</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>180</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector hit is never used</description>
+  <highlighted_element>.hit</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>182</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector callout is never used</description>
+  <highlighted_element>.callout</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>8</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>186</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector prose is never used</description>
+  <highlighted_element>.prose</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>192</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector formula is never used</description>
+  <highlighted_element>.formula</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>8</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>201</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector err is never used</description>
+  <highlighted_element>.err</highlighted_element>
+  <language>CSS</language>
+  <offset>12</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>203</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector tip is never used</description>
+  <highlighted_element>.tip</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>211</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector g5 is never used</description>
+  <highlighted_element>.g5</highlighted_element>
+  <language>CSS</language>
+  <offset>2</offset>
+  <length>3</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>215</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector g4 is never used</description>
+  <highlighted_element>.g4</highlighted_element>
+  <language>CSS</language>
+  <offset>2</offset>
+  <length>3</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>215</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector tiles is never used</description>
+  <highlighted_element>.tiles</highlighted_element>
+  <language>CSS</language>
+  <offset>7</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>216</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector g3 is never used</description>
+  <highlighted_element>.g3</highlighted_element>
+  <language>CSS</language>
+  <offset>2</offset>
+  <length>3</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>217</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector g5 is never used</description>
+  <highlighted_element>.g5</highlighted_element>
+  <language>CSS</language>
+  <offset>2</offset>
+  <length>3</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>219</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector span2 is never used</description>
+  <highlighted_element>.span2</highlighted_element>
+  <language>CSS</language>
+  <offset>2</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>226</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector controls is never used</description>
+  <highlighted_element>.controls</highlighted_element>
+  <language>CSS</language>
+  <offset>2</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>227</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector g5 is never used</description>
+  <highlighted_element>.g5</highlighted_element>
+  <language>CSS</language>
+  <offset>2</offset>
+  <length>3</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>234</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector plan-grid is never used</description>
+  <highlighted_element>.plan-grid</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>235</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector plan-grid is never used</description>
+  <highlighted_element>.plan-grid</highlighted_element>
+  <language>CSS</language>
+  <offset>29</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>245</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector g4 is never used</description>
+  <highlighted_element>.g4</highlighted_element>
+  <language>CSS</language>
+  <offset>28</offset>
+  <length>3</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>245</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector tiles is never used</description>
+  <highlighted_element>.tiles</highlighted_element>
+  <language>CSS</language>
+  <offset>33</offset>
+  <length>6</length>
+</problem></problems>

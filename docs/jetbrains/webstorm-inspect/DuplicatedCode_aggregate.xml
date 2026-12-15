@@ -1,0 +1,22 @@
+<root>
+<duplicate cost="1" hash="0">
+  <fragment file="file://$PROJECT_DIR$/.deploy/fearless-ledger/.vercel/output/static/404.css" line="1" start="0" end="759" />
+  <fragment file="file://$PROJECT_DIR$/web/public/404.css" line="1" start="0" end="759" />
+</duplicate>
+<duplicate cost="1" hash="0">
+  <fragment file="file://$PROJECT_DIR$/.deploy/fearless-ledger/.vercel/output/static/assets/index-CEktJxFJ.css" line="1" start="57" end="225" />
+  <fragment file="file://$PROJECT_DIR$/web/src/styles.css" line="2" start="10" end="215" />
+</duplicate>
+<duplicate cost="1" hash="0">
+  <fragment file="file://$PROJECT_DIR$/.deploy/fearless-ledger/.vercel/output/static/assets/index-CEktJxFJ.css" line="1" start="242" end="501" />
+  <fragment file="file://$PROJECT_DIR$/web/src/styles.css" line="13" start="254" end="550" />
+</duplicate>
+<duplicate cost="1" hash="0">
+  <fragment file="file://$PROJECT_DIR$/.deploy/fearless-ledger/.vercel/output/static/assets/index-CEktJxFJ.css" line="1" start="2831" end="3015" />
+  <fragment file="file://$PROJECT_DIR$/web/src/styles.css" line="78" start="3316" end="3523" />
+</duplicate>
+<duplicate cost="1" hash="0">
+  <fragment file="file://$PROJECT_DIR$/.deploy/fearless-ledger/.vercel/output/static/assets/index-CEktJxFJ.css" line="1" start="10685" end="10922" />
+  <fragment file="file://$PROJECT_DIR$/web/src/styles.css" line="222" start="12958" end="13262" />
+</duplicate>
+</root>

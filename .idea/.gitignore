@@ -1,0 +1,7 @@
+# IDE-local state
+/workspace.xml
+/shelf/
+/usage.statistics.xml
+/dataSources*
+/httpRequests/
+/tasks.xml

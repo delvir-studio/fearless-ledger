@@ -1,0 +1,25 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/web/index.html</file>
+  <line>15</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/index.html" />
+  <problem_class id="HtmlUnknownTarget" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unresolved file in a link</problem_class>
+  <description>Cannot resolve directory 'src'</description>
+  <highlighted_element>src</highlighted_element>
+  <language>HTML</language>
+  <offset>32</offset>
+  <length>3</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/web/index.html</file>
+  <line>15</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/index.html" />
+  <problem_class id="HtmlUnknownTarget" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unresolved file in a link</problem_class>
+  <description>Cannot resolve file 'main.ts'</description>
+  <highlighted_element>main.ts</highlighted_element>
+  <language>HTML</language>
+  <offset>36</offset>
+  <length>7</length>
+</problem>
+</problems>

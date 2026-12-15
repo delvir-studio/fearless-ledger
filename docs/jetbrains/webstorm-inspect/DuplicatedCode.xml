@@ -1,0 +1,62 @@
+<problems>
+<problem>
+  <file>file://$PROJECT_DIR$/web/public/404.css</file>
+  <line>1</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/public/404.css" />
+  <problem_class id="DuplicatedCode" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Duplicated code fragment</problem_class>
+  <description>Duplicate code: lines 1-9</description>
+  <highlighted_element>:root { color-scheme: dark; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, sans-serif; b...</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>137</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>2</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="DuplicatedCode" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Duplicated code fragment</problem_class>
+  <description>Duplicate code: lines 2-11</description>
+  <highlighted_element>color-scheme: dark;</highlighted_element>
+  <language>CSS</language>
+  <offset>2</offset>
+  <length>19</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>13</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="DuplicatedCode" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Duplicated code fragment</problem_class>
+  <description>Duplicate code: lines 13-22</description>
+  <highlighted_element>--us: #338ced;</highlighted_element>
+  <language>CSS</language>
+  <offset>2</offset>
+  <length>14</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>78</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="DuplicatedCode" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Duplicated code fragment</problem_class>
+  <description>Duplicate code: lines 78-78</description>
+  <highlighted_element>.foot { max-width: 1320px; margin: 0 auto; padding: 24px; color: var(--ink-3); font-size: 12px; bord...</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>207</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/web/src/styles.css</file>
+  <line>222</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/web/src/styles.css" />
+  <problem_class id="DuplicatedCode" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Duplicated code fragment</problem_class>
+  <description>Duplicate code: lines 222-230</description>
+  <highlighted_element>{</highlighted_element>
+  <language>CSS</language>
+  <offset>26</offset>
+  <length>1</length>
+</problem>
+</problems>

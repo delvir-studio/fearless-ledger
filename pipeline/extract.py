@@ -68,18 +68,20 @@ def scan_series(path: Path) -> dict:
             for e in env["events"]:
                 if e["type"] != LEVEL_MARK:
                     continue
-                pid = (e.get("actor") or {}).get("id")
-                gid, p = _find_player(e.get("seriesState") or {}, pid)
-                if not gid or not p or not p.get("position"):
+                pid: str | None = (e.get("actor") or {}).get("id")
+                if not pid:
+                    continue
+                gid, player = _find_player(e.get("seriesState") or {}, pid)
+                if not gid or not player or not player.get("position"):
                     continue
                 k = (gid, pid)
                 level_seen[k] = level_seen.get(k, 0) + 1
                 if level_seen[k] > EARLY_LEVELS - 1:
                     continue
-                x, y = p["position"]["x"], p["position"]["y"]
+                x, y = player["position"]["x"], player["position"]["y"]
                 if not _near_base(x, y):
                     early.setdefault(gid, {}).setdefault(pid, []).append((x, y))
-    finals = [json.loads(s) for s in sessions if s]
+    finals = [json.loads(raw) for raw in sessions if raw]
     states = []
     for env in finals:
         st = None
@@ -167,8 +169,8 @@ def extract_series(args: tuple[str, str, dict]) -> list[dict]:
                         ],
                     }
                 )
-            actions = sorted(
-                (
+            actions: list[dict] = sorted(
+                [
                     {
                         "seq": int(a.get("sequenceNumber") or 0),
                         "type": a.get("type"),
@@ -176,8 +178,8 @@ def extract_series(args: tuple[str, str, dict]) -> list[dict]:
                         "champ": (a.get("draftable") or {}).get("name"),
                     }
                     for a in draft
-                ),
-                key=lambda a: a["seq"],
+                ],
+                key=lambda act: act["seq"],
             )
             games_out.append(
                 {

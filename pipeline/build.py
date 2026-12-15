@@ -201,7 +201,8 @@ def team_window(team_id: str, games: list[dict], hist: History, start: datetime 
     roster = []
     for pid in roster_ids:
         pool = hist.pool(pid, start, end)
-        team_games = sum(1 for g in mine for t in g["teams"] if t["id"] == team_id for p in t["players"] if p["id"] == pid)
+        team_games = sum(
+            1 for g in mine for t in g["teams"] if t["id"] == team_id for p in t["players"] if p["id"] == pid)
         rows = remaining_pool(pool, set())
         roster.append(
             {
@@ -286,7 +287,8 @@ class Meta:
                 c.update(champs)
         if not n:
             return {}, 0
-        return {k: round(v / n, 4) for k, v in c.most_common(META_TOP)}, n
+        ranked = sorted(c.items(), key=lambda kv: (-kv[1], kv[0]))[:META_TOP]  # name breaks ties: stable across runs
+        return {k: round(v / n, 4) for k, v in ranked}, n
 
 
 def backtest(games: list[dict], hist: History, meta: Meta) -> dict:
@@ -306,8 +308,9 @@ def backtest(games: list[dict], hist: History, meta: Meta) -> dict:
         for g in gs:
             if g["number"] >= 2:
                 for t in g["teams"]:
-                    players = [{"name": p["name"], "pool": hist.pool(p["id"], start, t0), "champ": p["champ"]} for p in t["players"]]
-                    actual = {p["champ"] for p in players}
+                    players = [{"name": p["name"], "pool": hist.pool(p["id"], start, t0), "champ": p["champ"]} for p in
+                               t["players"]]
+                    actual: set[str] = {p["champ"] for p in t["players"]}
                     for p in players:
                         if not p["pool"]:
                             continue
@@ -460,7 +463,8 @@ def build(games: list[dict]) -> dict:
         "champions": sorted({p["champ"] for g in games for t in g["teams"] for p in t["players"] if p["champ"]}
                             | {a["champ"] for g in games for a in g["draft"] if a["champ"]}),
         "teams": team_out,
-        "replays": [dict(r, teams=[dict(t, name=names.get(t["id"], t["name"])) for t in r["teams"]]) for r in replays(games, hist, meta)],
+        "replays": [dict(r, teams=[dict(t, name=names.get(t["id"], t["name"])) for t in r["teams"]]) for r in
+                    replays(games, hist, meta)],
     }
 
 

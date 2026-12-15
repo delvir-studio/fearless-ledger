@@ -1,0 +1,92 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/pipeline/tests/test_model.py</file>
+  <line>9</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/tests/test_model.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'ModuleSpec', got 'ModuleSpec | None' instead</description>
+  <highlighted_element>spec</highlighted_element>
+  <language>Python</language>
+  <offset>40</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/pipeline/extract.py</file>
+  <line>72</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/extract.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'str', got 'Unknown | None' instead</description>
+  <highlighted_element>pid</highlighted_element>
+  <language>Python</language>
+  <offset>66</offset>
+  <length>3</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/extract.py</file>
+  <line>76</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/extract.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'tuple[str, str]', got 'tuple[Unknown, Unknown | None]' instead</description>
+  <highlighted_element>k</highlighted_element>
+  <language>Python</language>
+  <offset>27</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/extract.py</file>
+  <line>76</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/extract.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>No overload of 'get' matches the arguments. Argument types: (tuple[Unknown, Unknown | None], Literal[0]). Expected one of: (key: tuple[str, str], default: None), (key: tuple[str, str], default: int), (key: tuple[str, str], default: _T)</description>
+  <highlighted_element>(k, 0)</highlighted_element>
+  <language>Python</language>
+  <offset>46</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/extract.py</file>
+  <line>77</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/extract.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'tuple[str, str]', got 'tuple[Unknown, Unknown | None]' instead</description>
+  <highlighted_element>k</highlighted_element>
+  <language>Python</language>
+  <offset>30</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/extract.py</file>
+  <line>81</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/extract.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'str', got 'Unknown | None' instead</description>
+  <highlighted_element>pid</highlighted_element>
+  <language>Python</language>
+  <offset>57</offset>
+  <length>3</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/extract.py</file>
+  <line>82</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/extract.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'str | bytes | bytearray', got 'str | None' instead</description>
+  <highlighted_element>s</highlighted_element>
+  <language>Python</language>
+  <offset>25</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/pipeline/extract.py</file>
+  <line>170</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/extract.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>No overload of 'sorted' matches the arguments. Argument types: (Generator[dict[str, int | None | Unknown], Unknown, None], key=(a: dict[str, int | None | Unknown]) -&gt; int | None | Unknown). Expected one of: (iterable: Iterable[SupportsRichComparisonT], key: None, reverse: bool), (iterable: Iterable[_T], key: (_T) -&gt; SupportsDunderLT[Any] | SupportsDunderGT[Any], reverse: bool)</description>
+  <highlighted_element>( ( { &quot;seq&quot;: int(a.get(&quot;sequenceNumber&quot;)...</highlighted_element>
+  <language>Python</language>
+  <offset>28</offset>
+  <length>425</length>
+</problem>
+</problems>

@@ -1,0 +1,14 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/pipeline/extract.py</file>
+  <line>84</line>
+  <module>cloud9-jetbrains</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pipeline/extract.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'str | bytes | bytearray', got 'str | None' instead</description>
+  <highlighted_element>raw</highlighted_element>
+  <language>Python</language>
+  <offset>25</offset>
+  <length>3</length>
+</problem>
+</problems>
