@@ -1,0 +1,23 @@
+{
+  "name": "fearless-ledger",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Delvir LLC",
+  "type": "module",
+  "scripts": {
+    "data": "sh scripts/build-data.sh",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "deploy:bundle": "node scripts/bundle-vercel.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "playwright": "^1.66.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  }
+}

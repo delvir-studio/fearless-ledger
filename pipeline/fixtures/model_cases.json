@@ -1,0 +1,1430 @@
+{
+ "players": [
+  {
+   "name": "TopA",
+   "pool": [
+    [
+     "Rumble",
+     9,
+     6
+    ],
+    [
+     "Gnar",
+     5,
+     2
+    ],
+    [
+     "K'Sante",
+     3,
+     1
+    ],
+    [
+     "Jax",
+     2,
+     2
+    ],
+    [
+     "Aatrox",
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "JungA",
+   "pool": [
+    [
+     "Vi",
+     7,
+     4
+    ],
+    [
+     "Xin Zhao",
+     6,
+     3
+    ],
+    [
+     "Sejuani",
+     4,
+     3
+    ],
+    [
+     "Nocturne",
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "MidA",
+   "pool": [
+    [
+     "Azir",
+     10,
+     7
+    ],
+    [
+     "Orianna",
+     4,
+     1
+    ],
+    [
+     "Taliyah",
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "name": "BotA",
+   "pool": [
+    [
+     "Kai'Sa",
+     8,
+     5
+    ],
+    [
+     "Varus",
+     8,
+     3
+    ],
+    [
+     "Ezreal",
+     2,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "SupA",
+   "pool": [
+    [
+     "Rell",
+     6,
+     3
+    ],
+    [
+     "Alistar",
+     5,
+     4
+    ],
+    [
+     "Nautilus",
+     3,
+     1
+    ],
+    [
+     "Braum",
+     3,
+     3
+    ]
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "burned": [],
+   "meta": {},
+   "bans": [
+    {
+     "champ": "Azir",
+     "score": 1.1285,
+     "by": [
+      {
+       "player": "MidA",
+       "games": 10,
+       "wins": 7,
+       "of": 16
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Kai'Sa",
+     "score": 0.7778,
+     "by": [
+      {
+       "player": "BotA",
+       "games": 8,
+       "wins": 5,
+       "of": 18
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Rumble",
+     "score": 0.721,
+     "by": [
+      {
+       "player": "TopA",
+       "games": 9,
+       "wins": 6,
+       "of": 20
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Varus",
+     "score": 0.7037,
+     "by": [
+      {
+       "player": "BotA",
+       "games": 8,
+       "wins": 3,
+       "of": 18
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Vi",
+     "score": 0.5995,
+     "by": [
+      {
+       "player": "JungA",
+       "games": 7,
+       "wins": 4,
+       "of": 18
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Xin Zhao",
+     "score": 0.5,
+     "by": [
+      {
+       "player": "JungA",
+       "games": 6,
+       "wins": 3,
+       "of": 18
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Rell",
+     "score": 0.4941,
+     "by": [
+      {
+       "player": "SupA",
+       "games": 6,
+       "wins": 3,
+       "of": 17
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Alistar",
+     "score": 0.4559,
+     "by": [
+      {
+       "player": "SupA",
+       "games": 5,
+       "wins": 4,
+       "of": 17
+      }
+     ],
+     "meta": 0.0
+    }
+   ],
+   "remaining": {
+    "TopA": [
+     [
+      "Rumble",
+      9,
+      6
+     ],
+     [
+      "Gnar",
+      5,
+      2
+     ],
+     [
+      "K'Sante",
+      3,
+      1
+     ],
+     [
+      "Jax",
+      2,
+      2
+     ],
+     [
+      "Aatrox",
+      1,
+      0
+     ]
+    ],
+    "JungA": [
+     [
+      "Vi",
+      7,
+      4
+     ],
+     [
+      "Xin Zhao",
+      6,
+      3
+     ],
+     [
+      "Sejuani",
+      4,
+      3
+     ],
+     [
+      "Nocturne",
+      1,
+      1
+     ]
+    ],
+    "MidA": [
+     [
+      "Azir",
+      10,
+      7
+     ],
+     [
+      "Orianna",
+      4,
+      1
+     ],
+     [
+      "Taliyah",
+      2,
+      1
+     ]
+    ],
+    "BotA": [
+     [
+      "Kai'Sa",
+      8,
+      5
+     ],
+     [
+      "Varus",
+      8,
+      3
+     ],
+     [
+      "Ezreal",
+      2,
+      0
+     ]
+    ],
+    "SupA": [
+     [
+      "Rell",
+      6,
+      3
+     ],
+     [
+      "Alistar",
+      5,
+      4
+     ],
+     [
+      "Braum",
+      3,
+      3
+     ],
+     [
+      "Nautilus",
+      3,
+      1
+     ]
+    ]
+   },
+   "depth": {
+    "TopA": 3,
+    "JungA": 3,
+    "MidA": 2,
+    "BotA": 2,
+    "SupA": 4
+   }
+  },
+  {
+   "burned": [],
+   "meta": {
+    "Azir": 0.41,
+    "Rumble": 0.33,
+    "Vi": 0.2,
+    "Corki": 0.18,
+    "Rell": 0.12
+   },
+   "bans": [
+    {
+     "champ": "Azir",
+     "score": 1.9485,
+     "by": [
+      {
+       "player": "MidA",
+       "games": 10,
+       "wins": 7,
+       "of": 16
+      }
+     ],
+     "meta": 0.41
+    },
+    {
+     "champ": "Rumble",
+     "score": 1.381,
+     "by": [
+      {
+       "player": "TopA",
+       "games": 9,
+       "wins": 6,
+       "of": 20
+      }
+     ],
+     "meta": 0.33
+    },
+    {
+     "champ": "Vi",
+     "score": 0.9995,
+     "by": [
+      {
+       "player": "JungA",
+       "games": 7,
+       "wins": 4,
+       "of": 18
+      }
+     ],
+     "meta": 0.2
+    },
+    {
+     "champ": "Kai'Sa",
+     "score": 0.7778,
+     "by": [
+      {
+       "player": "BotA",
+       "games": 8,
+       "wins": 5,
+       "of": 18
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Rell",
+     "score": 0.7341,
+     "by": [
+      {
+       "player": "SupA",
+       "games": 6,
+       "wins": 3,
+       "of": 17
+      }
+     ],
+     "meta": 0.12
+    },
+    {
+     "champ": "Varus",
+     "score": 0.7037,
+     "by": [
+      {
+       "player": "BotA",
+       "games": 8,
+       "wins": 3,
+       "of": 18
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Xin Zhao",
+     "score": 0.5,
+     "by": [
+      {
+       "player": "JungA",
+       "games": 6,
+       "wins": 3,
+       "of": 18
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Alistar",
+     "score": 0.4559,
+     "by": [
+      {
+       "player": "SupA",
+       "games": 5,
+       "wins": 4,
+       "of": 17
+      }
+     ],
+     "meta": 0.0
+    }
+   ],
+   "remaining": {
+    "TopA": [
+     [
+      "Rumble",
+      9,
+      6
+     ],
+     [
+      "Gnar",
+      5,
+      2
+     ],
+     [
+      "K'Sante",
+      3,
+      1
+     ],
+     [
+      "Jax",
+      2,
+      2
+     ],
+     [
+      "Aatrox",
+      1,
+      0
+     ]
+    ],
+    "JungA": [
+     [
+      "Vi",
+      7,
+      4
+     ],
+     [
+      "Xin Zhao",
+      6,
+      3
+     ],
+     [
+      "Sejuani",
+      4,
+      3
+     ],
+     [
+      "Nocturne",
+      1,
+      1
+     ]
+    ],
+    "MidA": [
+     [
+      "Azir",
+      10,
+      7
+     ],
+     [
+      "Orianna",
+      4,
+      1
+     ],
+     [
+      "Taliyah",
+      2,
+      1
+     ]
+    ],
+    "BotA": [
+     [
+      "Kai'Sa",
+      8,
+      5
+     ],
+     [
+      "Varus",
+      8,
+      3
+     ],
+     [
+      "Ezreal",
+      2,
+      0
+     ]
+    ],
+    "SupA": [
+     [
+      "Rell",
+      6,
+      3
+     ],
+     [
+      "Alistar",
+      5,
+      4
+     ],
+     [
+      "Braum",
+      3,
+      3
+     ],
+     [
+      "Nautilus",
+      3,
+      1
+     ]
+    ]
+   },
+   "depth": {
+    "TopA": 3,
+    "JungA": 3,
+    "MidA": 2,
+    "BotA": 2,
+    "SupA": 4
+   }
+  },
+  {
+   "burned": [
+    "Rumble",
+    "Azir"
+   ],
+   "meta": {},
+   "bans": [
+    {
+     "champ": "Kai'Sa",
+     "score": 0.7778,
+     "by": [
+      {
+       "player": "BotA",
+       "games": 8,
+       "wins": 5,
+       "of": 18
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Varus",
+     "score": 0.7037,
+     "by": [
+      {
+       "player": "BotA",
+       "games": 8,
+       "wins": 3,
+       "of": 18
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Vi",
+     "score": 0.5995,
+     "by": [
+      {
+       "player": "JungA",
+       "games": 7,
+       "wins": 4,
+       "of": 18
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Xin Zhao",
+     "score": 0.5,
+     "by": [
+      {
+       "player": "JungA",
+       "games": 6,
+       "wins": 3,
+       "of": 18
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Rell",
+     "score": 0.4941,
+     "by": [
+      {
+       "player": "SupA",
+       "games": 6,
+       "wins": 3,
+       "of": 17
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Orianna",
+     "score": 0.4583,
+     "by": [
+      {
+       "player": "MidA",
+       "games": 4,
+       "wins": 1,
+       "of": 16
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Alistar",
+     "score": 0.4559,
+     "by": [
+      {
+       "player": "SupA",
+       "games": 5,
+       "wins": 4,
+       "of": 17
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Gnar",
+     "score": 0.4018,
+     "by": [
+      {
+       "player": "TopA",
+       "games": 5,
+       "wins": 2,
+       "of": 20
+      }
+     ],
+     "meta": 0.0
+    }
+   ],
+   "remaining": {
+    "TopA": [
+     [
+      "Gnar",
+      5,
+      2
+     ],
+     [
+      "K'Sante",
+      3,
+      1
+     ],
+     [
+      "Jax",
+      2,
+      2
+     ],
+     [
+      "Aatrox",
+      1,
+      0
+     ]
+    ],
+    "JungA": [
+     [
+      "Vi",
+      7,
+      4
+     ],
+     [
+      "Xin Zhao",
+      6,
+      3
+     ],
+     [
+      "Sejuani",
+      4,
+      3
+     ],
+     [
+      "Nocturne",
+      1,
+      1
+     ]
+    ],
+    "MidA": [
+     [
+      "Orianna",
+      4,
+      1
+     ],
+     [
+      "Taliyah",
+      2,
+      1
+     ]
+    ],
+    "BotA": [
+     [
+      "Kai'Sa",
+      8,
+      5
+     ],
+     [
+      "Varus",
+      8,
+      3
+     ],
+     [
+      "Ezreal",
+      2,
+      0
+     ]
+    ],
+    "SupA": [
+     [
+      "Rell",
+      6,
+      3
+     ],
+     [
+      "Alistar",
+      5,
+      4
+     ],
+     [
+      "Braum",
+      3,
+      3
+     ],
+     [
+      "Nautilus",
+      3,
+      1
+     ]
+    ]
+   },
+   "depth": {
+    "TopA": 2,
+    "JungA": 3,
+    "MidA": 1,
+    "BotA": 2,
+    "SupA": 4
+   }
+  },
+  {
+   "burned": [
+    "Rumble",
+    "Azir"
+   ],
+   "meta": {
+    "Azir": 0.41,
+    "Rumble": 0.33,
+    "Vi": 0.2,
+    "Corki": 0.18,
+    "Rell": 0.12
+   },
+   "bans": [
+    {
+     "champ": "Vi",
+     "score": 0.9995,
+     "by": [
+      {
+       "player": "JungA",
+       "games": 7,
+       "wins": 4,
+       "of": 18
+      }
+     ],
+     "meta": 0.2
+    },
+    {
+     "champ": "Kai'Sa",
+     "score": 0.7778,
+     "by": [
+      {
+       "player": "BotA",
+       "games": 8,
+       "wins": 5,
+       "of": 18
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Rell",
+     "score": 0.7341,
+     "by": [
+      {
+       "player": "SupA",
+       "games": 6,
+       "wins": 3,
+       "of": 17
+      }
+     ],
+     "meta": 0.12
+    },
+    {
+     "champ": "Varus",
+     "score": 0.7037,
+     "by": [
+      {
+       "player": "BotA",
+       "games": 8,
+       "wins": 3,
+       "of": 18
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Xin Zhao",
+     "score": 0.5,
+     "by": [
+      {
+       "player": "JungA",
+       "games": 6,
+       "wins": 3,
+       "of": 18
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Orianna",
+     "score": 0.4583,
+     "by": [
+      {
+       "player": "MidA",
+       "games": 4,
+       "wins": 1,
+       "of": 16
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Alistar",
+     "score": 0.4559,
+     "by": [
+      {
+       "player": "SupA",
+       "games": 5,
+       "wins": 4,
+       "of": 17
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Gnar",
+     "score": 0.4018,
+     "by": [
+      {
+       "player": "TopA",
+       "games": 5,
+       "wins": 2,
+       "of": 20
+      }
+     ],
+     "meta": 0.0
+    }
+   ],
+   "remaining": {
+    "TopA": [
+     [
+      "Gnar",
+      5,
+      2
+     ],
+     [
+      "K'Sante",
+      3,
+      1
+     ],
+     [
+      "Jax",
+      2,
+      2
+     ],
+     [
+      "Aatrox",
+      1,
+      0
+     ]
+    ],
+    "JungA": [
+     [
+      "Vi",
+      7,
+      4
+     ],
+     [
+      "Xin Zhao",
+      6,
+      3
+     ],
+     [
+      "Sejuani",
+      4,
+      3
+     ],
+     [
+      "Nocturne",
+      1,
+      1
+     ]
+    ],
+    "MidA": [
+     [
+      "Orianna",
+      4,
+      1
+     ],
+     [
+      "Taliyah",
+      2,
+      1
+     ]
+    ],
+    "BotA": [
+     [
+      "Kai'Sa",
+      8,
+      5
+     ],
+     [
+      "Varus",
+      8,
+      3
+     ],
+     [
+      "Ezreal",
+      2,
+      0
+     ]
+    ],
+    "SupA": [
+     [
+      "Rell",
+      6,
+      3
+     ],
+     [
+      "Alistar",
+      5,
+      4
+     ],
+     [
+      "Braum",
+      3,
+      3
+     ],
+     [
+      "Nautilus",
+      3,
+      1
+     ]
+    ]
+   },
+   "depth": {
+    "TopA": 2,
+    "JungA": 3,
+    "MidA": 1,
+    "BotA": 2,
+    "SupA": 4
+   }
+  },
+  {
+   "burned": [
+    "Rumble",
+    "Gnar",
+    "K'Sante",
+    "Vi",
+    "Kai'Sa",
+    "Rell",
+    "Corki"
+   ],
+   "meta": {},
+   "bans": [
+    {
+     "champ": "Azir",
+     "score": 1.1285,
+     "by": [
+      {
+       "player": "MidA",
+       "games": 10,
+       "wins": 7,
+       "of": 16
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Varus",
+     "score": 0.8444,
+     "by": [
+      {
+       "player": "BotA",
+       "games": 8,
+       "wins": 3,
+       "of": 18
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Xin Zhao",
+     "score": 0.5556,
+     "by": [
+      {
+       "player": "JungA",
+       "games": 6,
+       "wins": 3,
+       "of": 18
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Alistar",
+     "score": 0.4884,
+     "by": [
+      {
+       "player": "SupA",
+       "games": 5,
+       "wins": 4,
+       "of": 17
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Sejuani",
+     "score": 0.4012,
+     "by": [
+      {
+       "player": "JungA",
+       "games": 4,
+       "wins": 3,
+       "of": 18
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Orianna",
+     "score": 0.3819,
+     "by": [
+      {
+       "player": "MidA",
+       "games": 4,
+       "wins": 1,
+       "of": 16
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Jax",
+     "score": 0.3375,
+     "by": [
+      {
+       "player": "TopA",
+       "games": 2,
+       "wins": 2,
+       "of": 20
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Braum",
+     "score": 0.3044,
+     "by": [
+      {
+       "player": "SupA",
+       "games": 3,
+       "wins": 3,
+       "of": 17
+      }
+     ],
+     "meta": 0.0
+    }
+   ],
+   "remaining": {
+    "TopA": [
+     [
+      "Jax",
+      2,
+      2
+     ],
+     [
+      "Aatrox",
+      1,
+      0
+     ]
+    ],
+    "JungA": [
+     [
+      "Xin Zhao",
+      6,
+      3
+     ],
+     [
+      "Sejuani",
+      4,
+      3
+     ],
+     [
+      "Nocturne",
+      1,
+      1
+     ]
+    ],
+    "MidA": [
+     [
+      "Azir",
+      10,
+      7
+     ],
+     [
+      "Orianna",
+      4,
+      1
+     ],
+     [
+      "Taliyah",
+      2,
+      1
+     ]
+    ],
+    "BotA": [
+     [
+      "Varus",
+      8,
+      3
+     ],
+     [
+      "Ezreal",
+      2,
+      0
+     ]
+    ],
+    "SupA": [
+     [
+      "Alistar",
+      5,
+      4
+     ],
+     [
+      "Braum",
+      3,
+      3
+     ],
+     [
+      "Nautilus",
+      3,
+      1
+     ]
+    ]
+   },
+   "depth": {
+    "TopA": 0,
+    "JungA": 2,
+    "MidA": 2,
+    "BotA": 1,
+    "SupA": 3
+   }
+  },
+  {
+   "burned": [
+    "Rumble",
+    "Gnar",
+    "K'Sante",
+    "Vi",
+    "Kai'Sa",
+    "Rell",
+    "Corki"
+   ],
+   "meta": {
+    "Azir": 0.41,
+    "Rumble": 0.33,
+    "Vi": 0.2,
+    "Corki": 0.18,
+    "Rell": 0.12
+   },
+   "bans": [
+    {
+     "champ": "Azir",
+     "score": 1.9485,
+     "by": [
+      {
+       "player": "MidA",
+       "games": 10,
+       "wins": 7,
+       "of": 16
+      }
+     ],
+     "meta": 0.41
+    },
+    {
+     "champ": "Varus",
+     "score": 0.8444,
+     "by": [
+      {
+       "player": "BotA",
+       "games": 8,
+       "wins": 3,
+       "of": 18
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Xin Zhao",
+     "score": 0.5556,
+     "by": [
+      {
+       "player": "JungA",
+       "games": 6,
+       "wins": 3,
+       "of": 18
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Alistar",
+     "score": 0.4884,
+     "by": [
+      {
+       "player": "SupA",
+       "games": 5,
+       "wins": 4,
+       "of": 17
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Sejuani",
+     "score": 0.4012,
+     "by": [
+      {
+       "player": "JungA",
+       "games": 4,
+       "wins": 3,
+       "of": 18
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Orianna",
+     "score": 0.3819,
+     "by": [
+      {
+       "player": "MidA",
+       "games": 4,
+       "wins": 1,
+       "of": 16
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Jax",
+     "score": 0.3375,
+     "by": [
+      {
+       "player": "TopA",
+       "games": 2,
+       "wins": 2,
+       "of": 20
+      }
+     ],
+     "meta": 0.0
+    },
+    {
+     "champ": "Braum",
+     "score": 0.3044,
+     "by": [
+      {
+       "player": "SupA",
+       "games": 3,
+       "wins": 3,
+       "of": 17
+      }
+     ],
+     "meta": 0.0
+    }
+   ],
+   "remaining": {
+    "TopA": [
+     [
+      "Jax",
+      2,
+      2
+     ],
+     [
+      "Aatrox",
+      1,
+      0
+     ]
+    ],
+    "JungA": [
+     [
+      "Xin Zhao",
+      6,
+      3
+     ],
+     [
+      "Sejuani",
+      4,
+      3
+     ],
+     [
+      "Nocturne",
+      1,
+      1
+     ]
+    ],
+    "MidA": [
+     [
+      "Azir",
+      10,
+      7
+     ],
+     [
+      "Orianna",
+      4,
+      1
+     ],
+     [
+      "Taliyah",
+      2,
+      1
+     ]
+    ],
+    "BotA": [
+     [
+      "Varus",
+      8,
+      3
+     ],
+     [
+      "Ezreal",
+      2,
+      0
+     ]
+    ],
+    "SupA": [
+     [
+      "Alistar",
+      5,
+      4
+     ],
+     [
+      "Braum",
+      3,
+      3
+     ],
+     [
+      "Nautilus",
+      3,
+      1
+     ]
+    ]
+   },
+   "depth": {
+    "TopA": 0,
+    "JungA": 2,
+    "MidA": 2,
+    "BotA": 1,
+    "SupA": 3
+   }
+  }
+ ]
+}
