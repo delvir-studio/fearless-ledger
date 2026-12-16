@@ -3,13 +3,12 @@
     @font-face { font-family: 'Anton'; font-weight: 400; src: url('assets/fonts/anton-latin.woff2') format('woff2'); }
     @font-face { font-family: 'Barlow Condensed'; font-weight: 600; src: url('assets/fonts/barlow-condensed-600-latin.woff2') format('woff2'); }
     #root { position: absolute; inset: 0; background: #0e0f12; color: #f4f2ee; font-family: 'Barlow Condensed', sans-serif; overflow: hidden; }
-    #cl-lock { position: absolute; left: 0; right: 0; top: 250px; text-align: center; }
-    #cl-mark { display: inline-block; font-family: 'Anton', sans-serif; font-size: 84px; line-height: 1; text-transform: uppercase; white-space: nowrap; }
+    #cl-lock { position: absolute; left: 0; right: 0; top: 300px; text-align: center; }
+    #cl-mark { display: inline-block; font-family: 'Anton', sans-serif; font-size: 190px; line-height: 1; text-transform: uppercase; white-space: nowrap; }
     #cl-mark span { color: #ff6a1f; }
-    #cl-tag { font-family: 'Anton', sans-serif; font-size: 156px; line-height: 1.02; text-transform: uppercase; margin-top: 34px; }
-    #cl-tag span { display: block; }
+    #cl-tag { font-size: 60px; font-weight: 600; margin-top: 20px; }
     #cl-tag em { font-style: normal; color: #ff6a1f; }
-    #cl-rule { width: 720px; height: 2px; background: #f4f2ee; margin: 48px auto 26px; transform-origin: 50% 50%; }
+    #cl-rule { width: 720px; height: 2px; background: #f4f2ee; margin: 56px auto 28px; transform-origin: 50% 50%; }
     #cl-foot { display: flex; justify-content: center; align-items: baseline; gap: 48px; }
     #cl-url { font-size: 40px; font-weight: 600; color: #a3a7af; }
     #cl-by { font-family: 'Anton', sans-serif; font-size: 52px; text-transform: uppercase; }
@@ -17,7 +16,7 @@
   <div id="root" data-composition-id="close" data-width="1920" data-height="1080">
     <div id="cl-lock">
       <div id="cl-mark">Fearless <span>Ledger</span></div>
-      <div id="cl-tag"><span id="cl-t1">Draft the <em>series</em>,</span><span id="cl-t2">not just the game.</span></div>
+      <div id="cl-tag">Draft the <em>series</em>, not just the game.</div>
       <div id="cl-rule"></div>
       <div id="cl-foot"><div id="cl-url">fearless-ledger.vercel.app</div><div id="cl-by">Built by Delvir</div></div>
     </div>
@@ -26,12 +25,11 @@
     (function () {
       const R = '[data-composition-id="close"] ';
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo(R + "#cl-mark", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power2.out" }, 0.5);
-      tl.fromTo(R + "#cl-t1", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power2.out" }, 1.95);
-      tl.fromTo(R + "#cl-t2", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power2.out" }, 2.8);
-      tl.fromTo(R + "#cl-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, 3.5);
-      tl.fromTo(R + "#cl-url", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.65);
-      tl.fromTo(R + "#cl-by", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 3.75);
+      tl.fromTo(R + "#cl-mark", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power2.out" }, 0.45);
+      tl.fromTo(R + "#cl-tag", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 1.95);
+      tl.fromTo(R + "#cl-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, 2.9);
+      tl.fromTo(R + "#cl-url", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.1);
+      tl.fromTo(R + "#cl-by", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 3.25);
       window.__timelines["close"] = tl;
     })();
   </script>

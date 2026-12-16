@@ -14,7 +14,7 @@ SHOTS:   hook 0-13.9 (chips fill five game columns and burn; counter 0 -> 40) | 
          | scout 24.2-54.4 (select, key read + sample, pools + comfort count, opens with / saves for later)
          | planner 54.4-93.2 (Next game click, burned G1, comfort left, five bans, Reveal game 2 hits, steps to game 5, 0 of 4 left, bans move)
          | method 93.2-130.5 (569 series / 0 repeats, backtest table, bars 29.1 vs 38.9 and 66.4 vs 64.6 drawn to one scale, "small edge")
-         | built 130.5-159.5 (pipeline ledger, Junie test run output, inspection before/after) | close 159.5-167.7 (wordmark, "Draft the series, not just the game.", URL, Delvir).
+         | built 130.5-159.5 (pipeline ledger, Junie test run output, inspection before/after) | close 159.5-167.7 (190 px wordmark lockup, 60 px line "Draft the series, not just the game.", URL, Delvir).
 SOUND:   narration only (Kokoro af_heart, on device). No music. Pixabay-licensed clicks on real clicks, whooshes on cuts, pops on number landings.
 BANNED:  dark void with floating small type; glow; gradients; glass; three cards in a row; title over dimmed screenshot; logos of any third party
          (no game, league, team, data-provider or IDE logos); the access code; invented UI; numbers not on the Method screen or in the repo.
