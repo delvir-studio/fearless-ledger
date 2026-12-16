@@ -90,8 +90,12 @@ function set(patch: Partial<AppState>): void {
 
 // ------------------------------------------------------------------ shell
 
+function brand(): HTMLElement {
+  return h("a", { class: "mark", href: "#/scout" }, "Fearless ", h("span", {}, "Ledger"));
+}
+
 function header(): HTMLElement {
-  const tabs = h("nav", { class: "tabs", "aria-label": "Views" });
+  const tabs = h("nav", { class: "tabs", "aria-label": "Main" });
   for (const v of VIEWS) {
     tabs.append(
       h(
@@ -104,12 +108,12 @@ function header(): HTMLElement {
   return h(
     "header",
     { class: "top" },
-    h("div", { class: "top-inner" }, h("a", { class: "mark", href: "#/scout" }, h("b", {}, "Fearless ", h("span", {}, "Ledger")), h("small", {}, "Draft prep for best-of series")), tabs),
+    h("div", { class: "top-inner" }, h("div", { class: "brand" }, brand(), h("div", { class: "tagline" }, "Draft prep for best-of series")), tabs),
   );
 }
 
 function controls(): HTMLElement {
-  const teamSel = h("select", { id: "team", "aria-label": "Opponent" }) as HTMLSelectElement;
+  const teamSel = h("select", { id: "team" }) as HTMLSelectElement;
   const byLeague = new Map<string, Team[]>();
   for (const t of data.teams) {
     if (t.id === state.us) continue;
@@ -127,16 +131,16 @@ function controls(): HTMLElement {
     const replay = data.replays.find((r) => r.series === series);
     set({ them, series, step: replay ? Math.min(replay.games.length, 4) : 0, reveal: false, manual: emptyManual() });
   });
-  const row = h("div", { class: "controls" }, h("label", { class: "field" }, h("span", {}, "Opponent"), teamSel));
+  const row = h("div", { class: "controls" }, h("div", { class: "field" }, h("label", { for: "team" }, "Opponent"), h("div", { class: "select-wrap" }, teamSel)));
   if (state.view === "scout") {
-    const seg = h("div", { class: "seg", role: "group", "aria-label": "Time window" });
+    const seg = h("div", { class: "seg" });
     for (const [k, label] of [
       ["recent", `Last ${data.meta.lookbackDays} days`],
       ["all", "All games"],
     ] as const) {
       seg.append(h("button", { type: "button", "aria-pressed": String(state.win === k), onclick: () => set({ win: k }) }, label));
     }
-    row.append(h("div", { class: "field" }, h("span", {}, "Window"), seg));
+    row.append(h("div", { class: "field", role: "group", "aria-labelledby": "window-label" }, h("div", { id: "window-label", class: "field-label" }, "Window"), seg));
   }
   row.append(h("p", { class: "coverage" }, `${data.meta.games.toLocaleString()} games · ${data.meta.series} series · ${fmtDate(data.meta.from)} – ${fmtDate(data.meta.to)}`));
   return row;
@@ -146,8 +150,12 @@ function footer(): HTMLElement {
   return h(
     "footer",
     { class: "foot" },
-    h("span", {}, "Fearless Ledger · Delvir LLC"),
-    h("span", {}, "Match data provided by GRID, for hackathon judging only. Not endorsed by Riot Games, GRID or Cloud9."),
+    h(
+      "div",
+      { class: "foot-inner" },
+      h("div", {}, "Fearless Ledger · Delvir LLC"),
+      h("div", {}, "Match data provided by GRID, for hackathon judging only. Not endorsed by Riot Games, GRID or Cloud9."),
+    ),
   );
 }
 
@@ -157,11 +165,12 @@ function render(): void {
   clear(app);
   const them = teamById(state.them) as Team;
   const us = teamById(state.us) as Team;
-  const main = h("main", { id: "main" });
-  app.append(header(), state.view === "method" ? h("div") : controls(), main, footer());
-  if (state.view === "scout") renderScout(main, data, them, state.win);
+  const main = h("main", { id: "main", class: `view-${state.view}` });
+  app.append(header(), main, footer());
+  if (state.view === "scout") renderScout(main, controls(), them, state.win);
   else if (state.view === "method") renderMethod(main, data);
   else {
+    main.append(controls());
     const replay = data.replays.find((r) => r.series === state.series) ?? null;
     const plan: PlanState = {
       us,
@@ -209,7 +218,7 @@ function render(): void {
 }
 
 function alertInline(msg: string): void {
-  const el = h("div", { class: "tip", role: "status", style: "left:50%;top:84px;transform:translateX(-50%)" }, msg);
+  const el = h("div", { class: "tip toast", role: "status" }, msg);
   document.body.append(el);
   setTimeout(() => el.remove(), 2600);
 }
@@ -222,7 +231,7 @@ function stateCard(title: string, body: string, extra?: HTMLElement): void {
     h(
       "div",
       { class: "state" },
-      h("div", { class: "state-card" }, h("div", { class: "mark" }, h("b", {}, "Fearless ", h("span", {}, "Ledger"))), h("h1", {}, title), h("p", {}, body), extra ?? null),
+      h("div", { class: "state-card" }, h("div", { class: "mark" }, "Fearless ", h("span", {}, "Ledger")), h("h1", {}, title), h("p", {}, body), extra ?? null),
     ),
   );
 }

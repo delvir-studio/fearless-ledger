@@ -18,15 +18,22 @@ for (const [w, hgt] of [[1440, 900], [390, 844]]) {
   const page = await ctx.newPage();
   page.on("console", (m) => m.type() === "error" && errors.push(`${w}: ${m.text()}`));
   page.on("pageerror", (e) => errors.push(`${w}: ${e.message}`));
+  await page.goto(base + "/404-check");
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: `${out}/404-${w}.png`, fullPage: true });
   if (code) {
     await page.goto(base + "/");
+    await page.waitForSelector("input[type=password]");
+    await page.waitForTimeout(800);
+    await page.screenshot({ path: `${out}/gate-${w}.png`, fullPage: true });
     await page.fill("input[type=password]", code);
     await page.click("button[type=submit]");
     await page.waitForSelector("main");
   }
   for (const [name, hash] of pages) {
     await page.goto(base + "/" + hash);
-    await page.waitForSelector("main .card, main article", { timeout: 15000 });
+    await page.waitForSelector("main .block, main article", { timeout: 15000 });
+    await page.waitForTimeout(500);
     await page.screenshot({ path: `${out}/${name}-${w}.png`, fullPage: true });
   }
   await ctx.close();

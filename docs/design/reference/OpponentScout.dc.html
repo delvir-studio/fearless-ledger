@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fearless Ledger: opponent scout</title>
+<link rel="stylesheet" href="./vendor/google-fonts/fonts.css">
+<script src="./vendor/open-from-disk.js" data-key="1c5aec3d-db93-4ff4-89f3-9e0d51a3469a" data-page="OpponentScout.dc.html" onerror="if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',function(){document.body.textContent='This page needs the files beside it. Extract the whole .zip file first, then open the page from the extracted folder.'})"></script>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Barlow+Condensed:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#0E0F12}
+a{color:#FF6A1F}a:hover{color:#FF8A4D}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+</style>
+</helmet>
+<div style="width: 100%; box-sizing: border-box; background: #0E0F12; color: #F4F2EE; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-variant-numeric: tabular-nums">
+<header style="border-bottom: 1px solid #2B2D33">
+<div style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 14px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px">
+<div style="font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 30px; line-height: 1.3; text-transform: uppercase; white-space: nowrap">Fearless <span style="color: #FF6A1F">Ledger</span></div>
+<div style="font-size: 18px; font-weight: 500; color: #A3A7AF">Draft prep for best-of series</div>
+</div>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px"><a href="#" aria-current="page" style="height: 44px; padding: 0 16px; display: flex; align-items: center; text-decoration: none; font-size: 20px; font-weight: 600; white-space: nowrap; background: #F4F2EE; color: #0E0F12">Opponent scout</a><a href="#" style="height: 44px; padding: 0 16px; display: flex; align-items: center; text-decoration: none; font-size: 20px; font-weight: 600; white-space: nowrap; color: #F4F2EE">Series planner</a><a href="#" style="height: 44px; padding: 0 16px; display: flex; align-items: center; text-decoration: none; font-size: 20px; font-weight: 600; white-space: nowrap; color: #F4F2EE">Method</a></nav>
+</div>
+</header>
+<main style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 28px 32px 88px; display: flex; flex-direction: column; gap: 84px">
+<section aria-label="Team overview" style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 28px; padding-bottom: 24px; border-bottom: 1px solid #2B2D33">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="opponent" style="font-size: 17px; line-height: 1.2; font-weight: 500; color: #A3A7AF">Opponent</label>
+<div style="position: relative; width: 260px">
+<select id="opponent" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 44px 0 14px; appearance: none; -webkit-appearance: none; border: 2px solid #F4F2EE; border-radius: 0; background: #0E0F12; color: #F4F2EE; font: 600 20px 'Barlow Condensed', 'Arial Narrow', sans-serif; cursor: pointer"><option>LYON</option></select>
+<svg aria-hidden="true" width="14" height="9" viewBox="0 0 16 10" style="position: absolute; right: 16px; top: 20px; pointer-events: none"><path d="M0 0h16L8 10z" fill="#FF6A1F"></path></svg>
+</div>
+</div>
+<div role="group" aria-labelledby="window-label" style="display: flex; flex-direction: column; gap: 6px">
+<div id="window-label" style="font-size: 17px; line-height: 1.2; font-weight: 500; color: #A3A7AF">Window</div>
+<div style="display: flex; border: 2px solid #F4F2EE"><button type="button" aria-pressed="true" style="height: 44px; padding: 0 16px; border: 0; border-radius: 0; background: #F4F2EE; color: #0E0F12; font: 600 20px 'Barlow Condensed', 'Arial Narrow', sans-serif; cursor: pointer; white-space: nowrap">Last 180 days</button><button type="button" aria-pressed="false" style="height: 44px; padding: 0 16px; border: 0; border-radius: 0; background: transparent; color: #F4F2EE; font: 600 20px 'Barlow Condensed', 'Arial Narrow', sans-serif; cursor: pointer; white-space: nowrap">All games</button></div>
+</div>
+<div style="margin-left: auto; padding-bottom: 12px; font-size: 18px; line-height: 1.2; font-weight: 500; color: #A3A7AF">1,736 games · 743 series · Jan 15, 2025 – Oct 13, 2026</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px 40px">
+<div style="flex: 0 1 300px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: flex-start; gap: 14px">
+<h1 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 132px; line-height: 1.12; text-transform: uppercase">LYON</h1>
+<div style="margin-top: 16px"><div style="padding: 3px 8px; background: #FF6A1F; color: #0E0F12; font-size: 18px; line-height: 1.2; font-weight: 700">LCS</div></div>
+</div>
+<div style="font-size: 18px; line-height: 1.3; font-weight: 500; color: #A3A7AF">Last 180 days: Apr 11, 2026 – Oct 3, 2026<br>patches 16.7–16.17</div>
+</div>
+<div style="display: flex; gap: 16px; font-size: 17px; line-height: 1.2; font-weight: 500; color: #A3A7AF"><div style="display: flex; align-items: center; gap: 8px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span>Win</div><div style="display: flex; align-items: center; gap: 8px"><span style="width: 12px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span>Loss</div></div>
+</div>
+<div style="flex: 1 1 1020px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(231px, 100%), 1fr)); gap: 32px 32px">
+<div style="border-top: 2px solid #F4F2EE; padding-top: 10px; display: flex; flex-direction: column">
+<div style="font-size: 18px; line-height: 1.2; font-weight: 500; color: #A3A7AF">Record</div>
+<div style="font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 70px; line-height: 1.2; white-space: nowrap">26–10</div>
+<div style="font-size: 21px; line-height: 1.2; font-weight: 600">36 games</div>
+<div style="font-size: 18px; line-height: 1.25; font-weight: 500; color: #A3A7AF">12 series</div>
+<div role="img" aria-label="26 wins, 10 losses" style="max-width: 231px; margin-top: 14px; display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div>
+</div>
+<div style="border-top: 2px solid #F4F2EE; padding-top: 10px; display: flex; flex-direction: column">
+<div style="font-size: 18px; line-height: 1.2; font-weight: 500; color: #A3A7AF">Blue side</div>
+<div style="font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 70px; line-height: 1.2; white-space: nowrap">15–8</div>
+<div style="font-size: 21px; line-height: 1.2; font-weight: 600">65% win rate</div>
+<div style="font-size: 18px; line-height: 1.25; font-weight: 500; color: #A3A7AF">23 games</div>
+<div role="img" aria-label="15 wins, 8 losses" style="max-width: 231px; margin-top: 14px; display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div>
+</div>
+<div style="border-top: 2px solid #F4F2EE; padding-top: 10px; display: flex; flex-direction: column">
+<div style="font-size: 18px; line-height: 1.2; font-weight: 500; color: #A3A7AF">Red side</div>
+<div style="font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 70px; line-height: 1.2; white-space: nowrap">11–2</div>
+<div style="font-size: 21px; line-height: 1.2; font-weight: 600">85% win rate</div>
+<div style="font-size: 18px; line-height: 1.25; font-weight: 500; color: #A3A7AF">13 games</div>
+<div role="img" aria-label="11 wins, 2 losses" style="max-width: 231px; margin-top: 14px; display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div>
+</div>
+<div style="border-top: 2px solid #F4F2EE; padding-top: 10px; display: flex; flex-direction: column">
+<div style="font-size: 18px; line-height: 1.2; font-weight: 500; color: #A3A7AF">Long series</div>
+<div style="font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 70px; line-height: 1.2; white-space: nowrap">8</div>
+<div style="font-size: 21px; line-height: 1.2; font-weight: 600">series that reached game 3+</div>
+<div style="font-size: 18px; line-height: 1.25; font-weight: 500; color: #A3A7AF">Fearless pressure</div>
+<div role="img" aria-label="8 of 12 series reached game 3 or later" style="max-width: 231px; margin-top: 14px; display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 36px; height: 18px; background: #FF6A1F"></span><span style="width: 36px; height: 18px; background: #FF6A1F"></span><span style="width: 36px; height: 18px; background: #FF6A1F"></span><span style="width: 36px; height: 18px; background: #FF6A1F"></span><span style="width: 36px; height: 18px; background: #FF6A1F"></span><span style="width: 36px; height: 18px; background: #FF6A1F"></span><span style="width: 36px; height: 18px; background: #FF6A1F"></span><span style="width: 36px; height: 18px; background: #FF6A1F"></span><span style="width: 36px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 36px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 36px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 36px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div>
+</div>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px">
+<h2 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 44px; line-height: 1.2; text-transform: uppercase">Key reads</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.3; font-weight: 500; color: #A3A7AF; text-wrap: pretty">The patterns that repeat most, with the sample behind each.</p>
+</div>
+<div style="border-top: 2px solid #F4F2EE; padding: 18px 0 8px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 48px">
+<p style="margin: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 28px; line-height: 1.2; font-weight: 600">On blue side they spend an early ban on</span>
+<span style="display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 16px; font-size: 28px; font-weight: 600">
+<span style="font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: min(88px, 19vw); line-height: 1.16; text-transform: uppercase">Seraphine</span>
+<span>in</span>
+<span style="font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: min(88px, 19vw); line-height: 1.16; color: #FF6A1F">48%</span>
+<span>of games.</span>
+</span>
+</p>
+<div style="display: flex; flex-direction: column; gap: 12px; padding-bottom: 14px">
+<div role="img" aria-label="Seraphine banned early in 11 of 23 blue-side games" style="max-width: 284px; display: flex; flex-wrap: wrap; gap: 4px"><span style="width: 20px; height: 24px; background: #FF6A1F"></span><span style="width: 20px; height: 24px; background: #FF6A1F"></span><span style="width: 20px; height: 24px; background: #FF6A1F"></span><span style="width: 20px; height: 24px; background: #FF6A1F"></span><span style="width: 20px; height: 24px; background: #FF6A1F"></span><span style="width: 20px; height: 24px; background: #FF6A1F"></span><span style="width: 20px; height: 24px; background: #FF6A1F"></span><span style="width: 20px; height: 24px; background: #FF6A1F"></span><span style="width: 20px; height: 24px; background: #FF6A1F"></span><span style="width: 20px; height: 24px; background: #FF6A1F"></span><span style="width: 20px; height: 24px; background: #FF6A1F"></span><span style="width: 20px; height: 24px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 20px; height: 24px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 20px; height: 24px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 20px; height: 24px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 20px; height: 24px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 20px; height: 24px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 20px; height: 24px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 20px; height: 24px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 20px; height: 24px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 20px; height: 24px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 20px; height: 24px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 20px; height: 24px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div>
+<div style="font-size: 20px; line-height: 1.2; font-weight: 500; color: #A3A7AF">11 of 23 blue-side games, bans 1–3</div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 44px 32px">
+<div style="border-top: 2px solid #F4F2EE; padding-top: 12px; display: flex; flex-direction: column">
+<div style="font-size: 22px; line-height: 1.2; font-weight: 600">On red side the early ban is</div>
+<div style="font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 54px; line-height: 1.25; display: flex; flex-wrap: wrap; column-gap: 12px"><span style="text-transform: uppercase">Nocturne</span><span style="color: #FF6A1F">31%</span></div>
+<div style="padding: 10px 0 12px; display: flex; flex-direction: column; gap: 10px"><div role="img" aria-label="Nocturne banned early in 4 of 13 red-side games" style="max-width: 231px; display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div></div>
+<div style="font-size: 18px; line-height: 1.25; font-weight: 500; color: #A3A7AF">4 of 13 red-side games, bans 1–3</div>
+</div>
+<div style="border-top: 2px solid #F4F2EE; padding-top: 12px; display: flex; flex-direction: column">
+<div style="font-size: 22px; line-height: 1.2; font-weight: 600">Against them, opponents ban</div>
+<div style="font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 54px; line-height: 1.25; display: flex; flex-wrap: wrap; column-gap: 12px"><span style="text-transform: uppercase">Varus</span><span style="color: #FF6A1F">36%</span></div>
+<div style="padding: 10px 0 12px; display: flex; flex-direction: column; gap: 10px"><div role="img" aria-label="Varus banned in 13 of 36 games" style="max-width: 231px; display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div></div>
+<div style="font-size: 18px; line-height: 1.25; font-weight: 500; color: #A3A7AF">13 of 36 games</div>
+</div>
+<div style="border-top: 2px solid #F4F2EE; padding-top: 12px; display: flex; flex-direction: column">
+<div style="font-size: 22px; line-height: 1.2; font-weight: 600">A game 1 pick</div>
+<div style="font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 54px; line-height: 1.25; display: flex; flex-wrap: wrap; column-gap: 12px"><span style="text-transform: uppercase">Lucian</span></div>
+<div style="padding: 10px 0 12px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; flex-direction: column; gap: 5px"><div role="img" aria-label="4 of 12 game 1s" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div><div style="font-size: 18px; line-height: 1.2; font-weight: 600">4 of 12 game 1s</div></div><div style="display: flex; flex-direction: column; gap: 5px"><div role="img" aria-label="0 of 12 deciding games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div><div style="font-size: 18px; line-height: 1.2; font-weight: 600">0 of 12 deciding games</div></div></div>
+<div style="font-size: 18px; line-height: 1.25; font-weight: 500; color: #A3A7AF">Picks by game number in the series</div>
+</div>
+<div style="border-top: 2px solid #F4F2EE; padding-top: 12px; display: flex; flex-direction: column">
+<div style="font-size: 22px; line-height: 1.2; font-weight: 600">Comes out late</div>
+<div style="font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 54px; line-height: 1.25; display: flex; flex-wrap: wrap; column-gap: 12px"><span style="text-transform: uppercase">Jinx</span></div>
+<div style="padding: 10px 0 12px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; flex-direction: column; gap: 5px"><div role="img" aria-label="2 of 12 games 3–5" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div><div style="font-size: 18px; line-height: 1.2; font-weight: 600">2 of 12 games 3–5</div></div><div style="display: flex; flex-direction: column; gap: 5px"><div role="img" aria-label="0 of 12 game 1s" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 15px; height: 18px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div><div style="font-size: 18px; line-height: 1.2; font-weight: 600">0 of 12 game 1s</div></div></div>
+<div style="font-size: 18px; line-height: 1.25; font-weight: 500; color: #A3A7AF">Picks by game number in the series</div>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px">
+<h2 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 44px; line-height: 1.2; text-transform: uppercase">Champion pools</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.3; font-weight: 500; color: #A3A7AF; text-wrap: pretty">Current roster from their latest game. A comfort pick is a champion played 3+ times. Each square is a game: filled for a win, hollow for a loss.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 44px 24px">
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center"><div style="padding: 3px 8px; background: #FF6A1F; color: #0E0F12; font-size: 18px; line-height: 1.2; font-weight: 700">TOP</div><div style="font-size: 17px; font-weight: 500; color: #A3A7AF">15 champions · 33 games</div></div>
+<h3 style="margin: 4px 0 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 56px; line-height: 1.25; text-transform: uppercase">Dhokla</h3>
+<div style="padding-bottom: 14px; font-size: 22px; line-height: 1.2; font-weight: 700; color: #FF6A1F">5 comfort picks</div>
+<table class="t" style="width: 100%; table-layout: fixed">
+<thead><tr><th scope="col" style="width: 34%; padding: 0 0 6px; text-align: left; font-size: 15px; font-weight: 500; color: #A3A7AF; border-bottom: 2px solid #F4F2EE; white-space: nowrap">Champion</th><th scope="col" style="width: 36%; padding: 0 0 6px; text-align: left; font-size: 15px; font-weight: 500; color: #A3A7AF; border-bottom: 2px solid #F4F2EE; white-space: nowrap">Games</th><th scope="col" style="width: 10%; padding: 0 0 6px; text-align: right; font-size: 15px; font-weight: 500; color: #A3A7AF; border-bottom: 2px solid #F4F2EE; white-space: nowrap">W–L</th><th scope="col" style="width: 20%; padding: 0 0 6px; text-align: right; font-size: 15px; font-weight: 500; color: #A3A7AF; border-bottom: 2px solid #F4F2EE; white-space: nowrap">Win %</th></tr></thead>
+<tbody>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #F4F2EE; white-space: nowrap">Rumble</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="6 won, 0 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">6–0</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #F4F2EE">100%</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #F4F2EE; white-space: nowrap">Gnar</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="3 won, 2 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">3–2</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #F4F2EE">60%</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #F4F2EE; white-space: nowrap">K'Sante</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="2 won, 1 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">2–1</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #F4F2EE">67%</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #F4F2EE; white-space: nowrap">Renekton</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="2 won, 1 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">2–1</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #F4F2EE">67%</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #F4F2EE; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #F4F2EE; white-space: nowrap">Sion</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #F4F2EE; vertical-align: middle;"><div role="img" aria-label="2 won, 1 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #F4F2EE; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">2–1</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #F4F2EE; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #F4F2EE">67%</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #B9BCC3; white-space: nowrap">Anivia</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="2 won, 0 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">2–0</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #B9BCC3">100%</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #B9BCC3; white-space: nowrap">Jayce</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="2 won, 0 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">2–0</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #B9BCC3">100%</td>
+</tr>
+</tbody>
+</table>
+<div style="padding-top: 16px"><button type="button" style="height: 44px; padding: 0 16px; border: 2px solid #6B6F78; border-radius: 0; background: transparent; color: #F4F2EE; font: 600 18px 'Barlow Condensed', 'Arial Narrow', sans-serif; cursor: pointer; white-space: nowrap">Show all 15</button></div>
+</div>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center"><div style="padding: 3px 8px; background: #FF6A1F; color: #0E0F12; font-size: 18px; line-height: 1.2; font-weight: 700">JUNGLE</div><div style="font-size: 17px; font-weight: 500; color: #A3A7AF">15 champions · 36 games</div></div>
+<h3 style="margin: 4px 0 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 56px; line-height: 1.25; text-transform: uppercase">Inspired</h3>
+<div style="padding-bottom: 14px; font-size: 22px; line-height: 1.2; font-weight: 700; color: #FF6A1F">5 comfort picks</div>
+<table class="t" style="width: 100%; table-layout: fixed">
+<thead><tr><th scope="col" style="width: 34%; padding: 0 0 6px; text-align: left; font-size: 15px; font-weight: 500; color: #A3A7AF; border-bottom: 2px solid #F4F2EE; white-space: nowrap">Champion</th><th scope="col" style="width: 36%; padding: 0 0 6px; text-align: left; font-size: 15px; font-weight: 500; color: #A3A7AF; border-bottom: 2px solid #F4F2EE; white-space: nowrap">Games</th><th scope="col" style="width: 10%; padding: 0 0 6px; text-align: right; font-size: 15px; font-weight: 500; color: #A3A7AF; border-bottom: 2px solid #F4F2EE; white-space: nowrap">W–L</th><th scope="col" style="width: 20%; padding: 0 0 6px; text-align: right; font-size: 15px; font-weight: 500; color: #A3A7AF; border-bottom: 2px solid #F4F2EE; white-space: nowrap">Win %</th></tr></thead>
+<tbody>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #F4F2EE; white-space: nowrap">Xin Zhao</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="5 won, 1 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">5–1</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #F4F2EE">83%</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #F4F2EE; white-space: nowrap">Wukong</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="4 won, 2 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">4–2</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #F4F2EE">67%</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #F4F2EE; white-space: nowrap">Nocturne</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="2 won, 2 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">2–2</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #F4F2EE">50%</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #F4F2EE; white-space: nowrap">Vi</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="2 won, 2 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">2–2</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #F4F2EE">50%</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #F4F2EE; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #F4F2EE; white-space: nowrap">Sejuani</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #F4F2EE; vertical-align: middle;"><div role="img" aria-label="3 won, 0 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #F4F2EE; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">3–0</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #F4F2EE; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #F4F2EE">100%</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #B9BCC3; white-space: nowrap">Trundle</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="2 won, 0 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">2–0</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #B9BCC3">100%</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #B9BCC3; white-space: nowrap">Naafiri</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="1 won, 1 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">1–1</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #B9BCC3">50%</td>
+</tr>
+</tbody>
+</table>
+<div style="padding-top: 16px"><button type="button" style="height: 44px; padding: 0 16px; border: 2px solid #6B6F78; border-radius: 0; background: transparent; color: #F4F2EE; font: 600 18px 'Barlow Condensed', 'Arial Narrow', sans-serif; cursor: pointer; white-space: nowrap">Show all 15</button></div>
+</div>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center"><div style="padding: 3px 8px; background: #FF6A1F; color: #0E0F12; font-size: 18px; line-height: 1.2; font-weight: 700">MID</div><div style="font-size: 17px; font-weight: 500; color: #A3A7AF">17 champions · 36 games</div></div>
+<h3 style="margin: 4px 0 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 56px; line-height: 1.25; text-transform: uppercase">Saint</h3>
+<div style="padding-bottom: 14px; font-size: 22px; line-height: 1.2; font-weight: 700; color: #FF6A1F">5 comfort picks</div>
+<table class="t" style="width: 100%; table-layout: fixed">
+<thead><tr><th scope="col" style="width: 34%; padding: 0 0 6px; text-align: left; font-size: 15px; font-weight: 500; color: #A3A7AF; border-bottom: 2px solid #F4F2EE; white-space: nowrap">Champion</th><th scope="col" style="width: 36%; padding: 0 0 6px; text-align: left; font-size: 15px; font-weight: 500; color: #A3A7AF; border-bottom: 2px solid #F4F2EE; white-space: nowrap">Games</th><th scope="col" style="width: 10%; padding: 0 0 6px; text-align: right; font-size: 15px; font-weight: 500; color: #A3A7AF; border-bottom: 2px solid #F4F2EE; white-space: nowrap">W–L</th><th scope="col" style="width: 20%; padding: 0 0 6px; text-align: right; font-size: 15px; font-weight: 500; color: #A3A7AF; border-bottom: 2px solid #F4F2EE; white-space: nowrap">Win %</th></tr></thead>
+<tbody>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #F4F2EE; white-space: nowrap">Ryze</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="5 won, 0 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">5–0</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #F4F2EE">100%</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #F4F2EE; white-space: nowrap">Sylas</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="4 won, 1 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">4–1</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #F4F2EE">80%</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #F4F2EE; white-space: nowrap">Akali</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="3 won, 1 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">3–1</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #F4F2EE">75%</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #F4F2EE; white-space: nowrap">LeBlanc</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="3 won, 0 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">3–0</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #F4F2EE">100%</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #F4F2EE; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #F4F2EE; white-space: nowrap">Yone</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #F4F2EE; vertical-align: middle;"><div role="img" aria-label="3 won, 0 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #F4F2EE; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">3–0</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #F4F2EE; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #F4F2EE">100%</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #B9BCC3; white-space: nowrap">Orianna</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="2 won, 0 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">2–0</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #B9BCC3">100%</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #B9BCC3; white-space: nowrap">Azir</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="1 won, 1 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">1–1</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #B9BCC3">50%</td>
+</tr>
+</tbody>
+</table>
+<div style="padding-top: 16px"><button type="button" style="height: 44px; padding: 0 16px; border: 2px solid #6B6F78; border-radius: 0; background: transparent; color: #F4F2EE; font: 600 18px 'Barlow Condensed', 'Arial Narrow', sans-serif; cursor: pointer; white-space: nowrap">Show all 17</button></div>
+</div>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center"><div style="padding: 3px 8px; background: #FF6A1F; color: #0E0F12; font-size: 18px; line-height: 1.2; font-weight: 700">BOT</div><div style="font-size: 17px; font-weight: 500; color: #A3A7AF">15 champions · 36 games</div></div>
+<h3 style="margin: 4px 0 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 56px; line-height: 1.25; text-transform: uppercase">Berserker</h3>
+<div style="padding-bottom: 14px; font-size: 22px; line-height: 1.2; font-weight: 700; color: #FF6A1F">6 comfort picks</div>
+<table class="t" style="width: 100%; table-layout: fixed">
+<thead><tr><th scope="col" style="width: 34%; padding: 0 0 6px; text-align: left; font-size: 15px; font-weight: 500; color: #A3A7AF; border-bottom: 2px solid #F4F2EE; white-space: nowrap">Champion</th><th scope="col" style="width: 36%; padding: 0 0 6px; text-align: left; font-size: 15px; font-weight: 500; color: #A3A7AF; border-bottom: 2px solid #F4F2EE; white-space: nowrap">Games</th><th scope="col" style="width: 10%; padding: 0 0 6px; text-align: right; font-size: 15px; font-weight: 500; color: #A3A7AF; border-bottom: 2px solid #F4F2EE; white-space: nowrap">W–L</th><th scope="col" style="width: 20%; padding: 0 0 6px; text-align: right; font-size: 15px; font-weight: 500; color: #A3A7AF; border-bottom: 2px solid #F4F2EE; white-space: nowrap">Win %</th></tr></thead>
+<tbody>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #F4F2EE; white-space: nowrap">Yunara</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="4 won, 3 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">4–3</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #F4F2EE">57%</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #F4F2EE; white-space: nowrap">Lucian</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="2 won, 3 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">2–3</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #F4F2EE">40%</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #F4F2EE; white-space: nowrap">Caitlyn</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="3 won, 0 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">3–0</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #F4F2EE">100%</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #F4F2EE; white-space: nowrap">Varus</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="3 won, 0 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">3–0</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #F4F2EE">100%</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #F4F2EE; white-space: nowrap">Jhin</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="2 won, 1 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">2–1</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #F4F2EE">67%</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #F4F2EE; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #F4F2EE; white-space: nowrap">Sivir</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #F4F2EE; vertical-align: middle;"><div role="img" aria-label="2 won, 1 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #F4F2EE; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">2–1</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #F4F2EE; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #F4F2EE">67%</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #B9BCC3; white-space: nowrap">Ezreal</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="2 won, 0 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">2–0</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #B9BCC3">100%</td>
+</tr>
+</tbody>
+</table>
+<div style="padding-top: 16px"><button type="button" style="height: 44px; padding: 0 16px; border: 2px solid #6B6F78; border-radius: 0; background: transparent; color: #F4F2EE; font: 600 18px 'Barlow Condensed', 'Arial Narrow', sans-serif; cursor: pointer; white-space: nowrap">Show all 15</button></div>
+</div>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center"><div style="padding: 3px 8px; background: #FF6A1F; color: #0E0F12; font-size: 18px; line-height: 1.2; font-weight: 700">SUPPORT</div><div style="font-size: 17px; font-weight: 500; color: #A3A7AF">14 champions · 36 games</div></div>
+<h3 style="margin: 4px 0 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 56px; line-height: 1.25; text-transform: uppercase">Isles</h3>
+<div style="padding-bottom: 14px; font-size: 22px; line-height: 1.2; font-weight: 700; color: #FF6A1F">5 comfort picks</div>
+<table class="t" style="width: 100%; table-layout: fixed">
+<thead><tr><th scope="col" style="width: 34%; padding: 0 0 6px; text-align: left; font-size: 15px; font-weight: 500; color: #A3A7AF; border-bottom: 2px solid #F4F2EE; white-space: nowrap">Champion</th><th scope="col" style="width: 36%; padding: 0 0 6px; text-align: left; font-size: 15px; font-weight: 500; color: #A3A7AF; border-bottom: 2px solid #F4F2EE; white-space: nowrap">Games</th><th scope="col" style="width: 10%; padding: 0 0 6px; text-align: right; font-size: 15px; font-weight: 500; color: #A3A7AF; border-bottom: 2px solid #F4F2EE; white-space: nowrap">W–L</th><th scope="col" style="width: 20%; padding: 0 0 6px; text-align: right; font-size: 15px; font-weight: 500; color: #A3A7AF; border-bottom: 2px solid #F4F2EE; white-space: nowrap">Win %</th></tr></thead>
+<tbody>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #F4F2EE; white-space: nowrap">Lulu</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="4 won, 2 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">4–2</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #F4F2EE">67%</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #F4F2EE; white-space: nowrap">Nautilus</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="5 won, 0 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">5–0</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #F4F2EE">100%</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #F4F2EE; white-space: nowrap">Milio</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="2 won, 3 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">2–3</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #F4F2EE">40%</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #F4F2EE; white-space: nowrap">Bard</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="3 won, 0 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">3–0</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #F4F2EE">100%</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #F4F2EE; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #F4F2EE; white-space: nowrap">Alistar</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #F4F2EE; vertical-align: middle;"><div role="img" aria-label="2 won, 1 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #F4F2EE; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">2–1</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #F4F2EE; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #F4F2EE">67%</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #B9BCC3; white-space: nowrap">Renata Glasc</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="2 won, 0 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">2–0</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #B9BCC3">100%</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 17px; font-weight: 600; color: #B9BCC3; white-space: nowrap">Karma</th>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="1 won, 1 lost" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 11px; height: 15px; background: #FF6A1F"></span><span style="width: 11px; height: 15px; box-sizing: border-box; border: 2px solid #8A8E97"></span></div></td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 16px; font-weight: 500; color: #A3A7AF; white-space: nowrap">1–1</td>
+<td style="padding: 0; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 700; color: #B9BCC3">50%</td>
+</tr>
+</tbody>
+</table>
+<div style="padding-top: 16px"><button type="button" style="height: 44px; padding: 0 16px; border: 2px solid #6B6F78; border-radius: 0; background: transparent; color: #F4F2EE; font: 600 18px 'Barlow Condensed', 'Arial Narrow', sans-serif; cursor: pointer; white-space: nowrap">Show all 14</button></div>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px">
+<h2 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 44px; line-height: 1.2; text-transform: uppercase">Draft habits by side</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.3; font-weight: 500; color: #A3A7AF; text-wrap: pretty">What they lock first and what they ban first. Each row is games / games on that side.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 44px 32px">
+<div style="display: flex; flex-direction: column">
+<h3 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700">First pick on blue</h3>
+<div style="padding: 2px 0 12px; font-size: 18px; line-height: 1.25; font-weight: 500; color: #A3A7AF">Pick 1 when they have first pick · 23 blue games</div>
+<table class="t" style="width: 100%; table-layout: fixed; border-top: 2px solid #F4F2EE">
+<tbody>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; width: 29%; text-align: left; font-size: 19px; font-weight: 600; white-space: nowrap">Lucian</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; width: 53%;"><div role="img" aria-label="3 of 23 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; width: 18%; text-align: right; font-size: 19px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">3</span> / 23</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 19px; font-weight: 600; white-space: nowrap">Nocturne</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="3 of 23 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">3</span> / 23</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 19px; font-weight: 600; white-space: nowrap">Yunara</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="3 of 23 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">3</span> / 23</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 19px; font-weight: 600; white-space: nowrap">Ryze</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="2 of 23 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">2</span> / 23</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 19px; font-weight: 600; white-space: nowrap">Varus</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="2 of 23 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">2</span> / 23</td>
+</tr>
+</tbody>
+</table>
+<div style="padding-top: 16px"><button type="button" style="height: 44px; padding: 0 16px; border: 2px solid #6B6F78; border-radius: 0; background: transparent; color: #F4F2EE; font: 600 18px 'Barlow Condensed', 'Arial Narrow', sans-serif; cursor: pointer; white-space: nowrap">Show all 8</button></div>
+</div>
+<div style="display: flex; flex-direction: column">
+<h3 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700">Opening picks on red</h3>
+<div style="padding: 2px 0 12px; font-size: 18px; line-height: 1.25; font-weight: 500; color: #A3A7AF">Their picks 1–2 on red side · 13 red games</div>
+<table class="t" style="width: 100%; table-layout: fixed; border-top: 2px solid #F4F2EE">
+<tbody>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; width: 29%; text-align: left; font-size: 19px; font-weight: 600; white-space: nowrap">Jhin</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; width: 53%;"><div role="img" aria-label="2 of 13 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; width: 18%; text-align: right; font-size: 19px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">2</span> / 13</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 19px; font-weight: 600; white-space: nowrap">Karma</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="2 of 13 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">2</span> / 13</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 19px; font-weight: 600; white-space: nowrap">Rumble</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="2 of 13 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">2</span> / 13</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 19px; font-weight: 600; white-space: nowrap">Ryze</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="2 of 13 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">2</span> / 13</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 19px; font-weight: 600; white-space: nowrap">Anivia</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="1 of 13 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">1</span> / 13</td>
+</tr>
+</tbody>
+</table>
+<div style="padding-top: 16px"><button type="button" style="height: 44px; padding: 0 16px; border: 2px solid #6B6F78; border-radius: 0; background: transparent; color: #F4F2EE; font: 600 18px 'Barlow Condensed', 'Arial Narrow', sans-serif; cursor: pointer; white-space: nowrap">Show all 8</button></div>
+</div>
+<div style="display: flex; flex-direction: column">
+<h3 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700">First bans on blue</h3>
+<div style="padding: 2px 0 12px; font-size: 18px; line-height: 1.25; font-weight: 500; color: #A3A7AF">Their bans 1–3 on blue side · 23 games</div>
+<table class="t" style="width: 100%; table-layout: fixed; border-top: 2px solid #F4F2EE">
+<tbody>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; width: 29%; text-align: left; font-size: 19px; font-weight: 600; white-space: nowrap">Seraphine</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; width: 53%;"><div role="img" aria-label="11 of 23 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; width: 18%; text-align: right; font-size: 19px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">11</span> / 23</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 19px; font-weight: 600; white-space: nowrap">Cassiopeia</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="7 of 23 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">7</span> / 23</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 19px; font-weight: 600; white-space: nowrap">Lee Sin</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="6 of 23 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">6</span> / 23</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 19px; font-weight: 600; white-space: nowrap">Nocturne</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="6 of 23 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">6</span> / 23</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 19px; font-weight: 600; white-space: nowrap">Jarvan IV</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="4 of 23 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">4</span> / 23</td>
+</tr>
+</tbody>
+</table>
+<div style="padding-top: 16px"><button type="button" style="height: 44px; padding: 0 16px; border: 2px solid #6B6F78; border-radius: 0; background: transparent; color: #F4F2EE; font: 600 18px 'Barlow Condensed', 'Arial Narrow', sans-serif; cursor: pointer; white-space: nowrap">Show all 8</button></div>
+</div>
+<div style="display: flex; flex-direction: column">
+<h3 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700">First bans on red</h3>
+<div style="padding: 2px 0 12px; font-size: 18px; line-height: 1.25; font-weight: 500; color: #A3A7AF">Their bans 1–3 on red side · 13 games</div>
+<table class="t" style="width: 100%; table-layout: fixed; border-top: 2px solid #F4F2EE">
+<tbody>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; width: 29%; text-align: left; font-size: 19px; font-weight: 600; white-space: nowrap">Nocturne</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; width: 53%;"><div role="img" aria-label="4 of 13 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; width: 18%; text-align: right; font-size: 19px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">4</span> / 13</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 19px; font-weight: 600; white-space: nowrap">Pantheon</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="4 of 13 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">4</span> / 13</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 19px; font-weight: 600; white-space: nowrap">Jarvan IV</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="3 of 13 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">3</span> / 13</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 19px; font-weight: 600; white-space: nowrap">Lee Sin</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="3 of 13 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">3</span> / 13</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 19px; font-weight: 600; white-space: nowrap">Vi</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="3 of 13 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 38px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 19px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">3</span> / 13</td>
+</tr>
+</tbody>
+</table>
+<div style="padding-top: 16px"><button type="button" style="height: 44px; padding: 0 16px; border: 2px solid #6B6F78; border-radius: 0; background: transparent; color: #F4F2EE; font: 600 18px 'Barlow Condensed', 'Arial Narrow', sans-serif; cursor: pointer; white-space: nowrap">Show all 8</button></div>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px">
+<h2 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 44px; line-height: 1.2; text-transform: uppercase">Across a series</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.3; font-weight: 500; color: #A3A7AF; text-wrap: pretty">How their picks move from game 1 to the deciding games, when the pool has shrunk.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 44px 40px">
+<div style="display: flex; flex-direction: column">
+<h3 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700">Game 1 picks</h3>
+<div style="padding: 2px 0 12px; font-size: 18px; line-height: 1.25; font-weight: 500; color: #A3A7AF">12 games</div>
+<table class="t" style="width: 100%; table-layout: fixed; border-top: 2px solid #F4F2EE">
+<tbody>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; width: 28%; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Xin Zhao</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; width: 54%;"><div role="img" aria-label="5 of 12 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; width: 18%; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">5</span> / 12</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Lucian</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="4 of 12 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">4</span> / 12</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Milio</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="4 of 12 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">4</span> / 12</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Wukong</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="4 of 12 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">4</span> / 12</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Lulu</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="3 of 12 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">3</span> / 12</td>
+</tr>
+</tbody>
+</table>
+<div style="padding-top: 16px"><button type="button" style="height: 44px; padding: 0 16px; border: 2px solid #6B6F78; border-radius: 0; background: transparent; color: #F4F2EE; font: 600 18px 'Barlow Condensed', 'Arial Narrow', sans-serif; cursor: pointer; white-space: nowrap">Show all 8</button></div>
+</div>
+<div style="display: flex; flex-direction: column">
+<h3 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700">Game 2 picks</h3>
+<div style="padding: 2px 0 12px; font-size: 18px; line-height: 1.25; font-weight: 500; color: #A3A7AF">12 games</div>
+<table class="t" style="width: 100%; table-layout: fixed; border-top: 2px solid #F4F2EE">
+<tbody>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; width: 28%; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Nautilus</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; width: 54%;"><div role="img" aria-label="4 of 12 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; width: 18%; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">4</span> / 12</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Rumble</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="4 of 12 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">4</span> / 12</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Ryze</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="3 of 12 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">3</span> / 12</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Sejuani</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="3 of 12 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">3</span> / 12</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Vi</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="3 of 12 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">3</span> / 12</td>
+</tr>
+</tbody>
+</table>
+<div style="padding-top: 16px"><button type="button" style="height: 44px; padding: 0 16px; border: 2px solid #6B6F78; border-radius: 0; background: transparent; color: #F4F2EE; font: 600 18px 'Barlow Condensed', 'Arial Narrow', sans-serif; cursor: pointer; white-space: nowrap">Show all 8</button></div>
+</div>
+<div style="display: flex; flex-direction: column">
+<h3 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700">Games 3–5 picks</h3>
+<div style="padding: 2px 0 12px; font-size: 18px; line-height: 1.25; font-weight: 500; color: #A3A7AF">12 games</div>
+<table class="t" style="width: 100%; table-layout: fixed; border-top: 2px solid #F4F2EE">
+<tbody>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; width: 28%; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Sylas</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; width: 54%;"><div role="img" aria-label="3 of 12 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; width: 18%; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">3</span> / 12</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Alistar</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="2 of 12 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">2</span> / 12</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Gnar</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="2 of 12 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">2</span> / 12</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Jayce</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="2 of 12 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">2</span> / 12</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Jinx</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="2 of 12 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">2</span> / 12</td>
+</tr>
+</tbody>
+</table>
+<div style="padding-top: 16px"><button type="button" style="height: 44px; padding: 0 16px; border: 2px solid #6B6F78; border-radius: 0; background: transparent; color: #F4F2EE; font: 600 18px 'Barlow Condensed', 'Arial Narrow', sans-serif; cursor: pointer; white-space: nowrap">Show all 8</button></div>
+</div>
+</div>
+<div style="padding-top: 28px"><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 44px 40px">
+<div style="display: flex; flex-direction: column">
+<h3 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700">Opens with</h3>
+<div style="padding: 2px 0 14px; font-size: 18px; line-height: 1.25; font-weight: 500; color: #A3A7AF">Picked more often in game 1 than in games 3–5. Counts are games picked / games played.</div>
+<table class="t" style="width: 100%; table-layout: fixed">
+<thead><tr><th scope="col" style="width: 24%; padding: 0 0 6px; text-align: left; font-size: 17px; font-weight: 500; color: #A3A7AF; border-bottom: 2px solid #F4F2EE">Champion</th><th scope="col" style="width: 42%; padding: 0 0 6px; text-align: left; font-size: 17px; font-weight: 500; color: #A3A7AF; border-bottom: 2px solid #F4F2EE">Game 1</th><th scope="col" style="width: 34%; padding: 0 0 6px; text-align: left; font-size: 17px; font-weight: 500; color: #A3A7AF; border-bottom: 2px solid #F4F2EE">Games 3–5</th></tr></thead>
+<tbody>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600">Lucian</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><div style="display: flex; align-items: center; gap: 8px"><span style="min-width: 46px"><span style="color: #F4F2EE; font-weight: 700">4</span> / 12</span><div role="img" aria-label="4 of 12 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><div style="display: flex; align-items: center; gap: 8px"><span style="min-width: 46px"><span style="color: #A3A7AF; font-weight: 700">0</span> / 12</span></div></td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600">Milio</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><div style="display: flex; align-items: center; gap: 8px"><span style="min-width: 46px"><span style="color: #F4F2EE; font-weight: 700">4</span> / 12</span><div role="img" aria-label="4 of 12 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><div style="display: flex; align-items: center; gap: 8px"><span style="min-width: 46px"><span style="color: #A3A7AF; font-weight: 700">0</span> / 12</span></div></td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600">Xin Zhao</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><div style="display: flex; align-items: center; gap: 8px"><span style="min-width: 46px"><span style="color: #F4F2EE; font-weight: 700">5</span> / 12</span><div role="img" aria-label="5 of 12 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><div style="display: flex; align-items: center; gap: 8px"><span style="min-width: 46px"><span style="color: #F4F2EE; font-weight: 700">1</span> / 12</span><div role="img" aria-label="1 of 12 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></div></td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600">Wukong</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><div style="display: flex; align-items: center; gap: 8px"><span style="min-width: 46px"><span style="color: #F4F2EE; font-weight: 700">4</span> / 12</span><div role="img" aria-label="4 of 12 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><div style="display: flex; align-items: center; gap: 8px"><span style="min-width: 46px"><span style="color: #F4F2EE; font-weight: 700">1</span> / 12</span><div role="img" aria-label="1 of 12 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></div></td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600">Azir</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><div style="display: flex; align-items: center; gap: 8px"><span style="min-width: 46px"><span style="color: #F4F2EE; font-weight: 700">2</span> / 12</span><div role="img" aria-label="2 of 12 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><div style="display: flex; align-items: center; gap: 8px"><span style="min-width: 46px"><span style="color: #A3A7AF; font-weight: 700">0</span> / 12</span></div></td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600">Ezreal</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><div style="display: flex; align-items: center; gap: 8px"><span style="min-width: 46px"><span style="color: #F4F2EE; font-weight: 700">2</span> / 12</span><div role="img" aria-label="2 of 12 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><div style="display: flex; align-items: center; gap: 8px"><span style="min-width: 46px"><span style="color: #A3A7AF; font-weight: 700">0</span> / 12</span></div></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="display: flex; flex-direction: column">
+<h3 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700">Saves for later</h3>
+<div style="padding: 2px 0 14px; font-size: 18px; line-height: 1.25; font-weight: 500; color: #A3A7AF">Picked more often in games 3–5 than in game 1. Under Fearless these are the picks they hold back.</div>
+<table class="t" style="width: 100%; table-layout: fixed">
+<thead><tr><th scope="col" style="width: 24%; padding: 0 0 6px; text-align: left; font-size: 17px; font-weight: 500; color: #A3A7AF; border-bottom: 2px solid #F4F2EE">Champion</th><th scope="col" style="width: 42%; padding: 0 0 6px; text-align: left; font-size: 17px; font-weight: 500; color: #A3A7AF; border-bottom: 2px solid #F4F2EE">Game 1</th><th scope="col" style="width: 34%; padding: 0 0 6px; text-align: left; font-size: 17px; font-weight: 500; color: #A3A7AF; border-bottom: 2px solid #F4F2EE">Games 3–5</th></tr></thead>
+<tbody>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600">Jinx</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><div style="display: flex; align-items: center; gap: 8px"><span style="min-width: 46px"><span style="color: #A3A7AF; font-weight: 700">0</span> / 12</span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><div style="display: flex; align-items: center; gap: 8px"><span style="min-width: 46px"><span style="color: #F4F2EE; font-weight: 700">2</span> / 12</span><div role="img" aria-label="2 of 12 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></div></td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600">Nami</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><div style="display: flex; align-items: center; gap: 8px"><span style="min-width: 46px"><span style="color: #A3A7AF; font-weight: 700">0</span> / 12</span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><div style="display: flex; align-items: center; gap: 8px"><span style="min-width: 46px"><span style="color: #F4F2EE; font-weight: 700">2</span> / 12</span><div role="img" aria-label="2 of 12 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></div></td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600">Rakan</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><div style="display: flex; align-items: center; gap: 8px"><span style="min-width: 46px"><span style="color: #A3A7AF; font-weight: 700">0</span> / 12</span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><div style="display: flex; align-items: center; gap: 8px"><span style="min-width: 46px"><span style="color: #F4F2EE; font-weight: 700">2</span> / 12</span><div role="img" aria-label="2 of 12 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></div></td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600">Rell</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><div style="display: flex; align-items: center; gap: 8px"><span style="min-width: 46px"><span style="color: #A3A7AF; font-weight: 700">0</span> / 12</span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><div style="display: flex; align-items: center; gap: 8px"><span style="min-width: 46px"><span style="color: #F4F2EE; font-weight: 700">2</span> / 12</span><div role="img" aria-label="2 of 12 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></div></td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600">Sivir</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><div style="display: flex; align-items: center; gap: 8px"><span style="min-width: 46px"><span style="color: #A3A7AF; font-weight: 700">0</span> / 12</span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><div style="display: flex; align-items: center; gap: 8px"><span style="min-width: 46px"><span style="color: #F4F2EE; font-weight: 700">2</span> / 12</span><div role="img" aria-label="2 of 12 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></div></td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600">Sylas</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><div style="display: flex; align-items: center; gap: 8px"><span style="min-width: 46px"><span style="color: #F4F2EE; font-weight: 700">1</span> / 12</span><div role="img" aria-label="1 of 12 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 42px; border-bottom: 1px solid #2B2D33; vertical-align: middle; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><div style="display: flex; align-items: center; gap: 8px"><span style="min-width: 46px"><span style="color: #F4F2EE; font-weight: 700">3</span> / 12</span><div role="img" aria-label="3 of 12 games" style="display: flex; flex-wrap: wrap; gap: 2px"><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span><span style="width: 12px; height: 15px; background: #FF6A1F"></span></div></div></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px">
+<h2 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 44px; line-height: 1.2; text-transform: uppercase">Priority</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.3; font-weight: 500; color: #A3A7AF; text-wrap: pretty">Presence is games where they picked or banned the champion, out of all their games.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 44px 40px">
+<div style="display: flex; flex-direction: column">
+<h3 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700">Their priority champions</h3>
+<div style="padding: 2px 0 12px; font-size: 18px; line-height: 1.25; font-weight: 500; color: #A3A7AF">36 games</div>
+<table class="t" style="width: 100%; table-layout: fixed; border-top: 2px solid #F4F2EE">
+<tbody>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; width: 27%; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Seraphine</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; width: 55%;"><div role="img" aria-label="15 of 36 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; width: 18%; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">42%</span></td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Nocturne</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="14 of 36 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">39%</span></td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Lee Sin</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="12 of 36 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">33%</span></td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Ryze</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="11 of 36 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">31%</span></td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Vi</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="11 of 36 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">31%</span></td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Cassiopeia</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="10 of 36 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">28%</span></td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Varus</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="10 of 36 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">28%</span></td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Jarvan IV</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="9 of 36 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">25%</span></td>
+</tr>
+</tbody>
+</table>
+<div style="padding-top: 16px"><button type="button" style="height: 44px; padding: 0 16px; border: 2px solid #6B6F78; border-radius: 0; background: transparent; color: #F4F2EE; font: 600 18px 'Barlow Condensed', 'Arial Narrow', sans-serif; cursor: pointer; white-space: nowrap">Show all 15</button></div>
+</div>
+<div style="display: flex; flex-direction: column">
+<h3 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700">What teams ban against them</h3>
+<div style="padding: 2px 0 12px; font-size: 18px; line-height: 1.25; font-weight: 500; color: #A3A7AF">Opponent bans across 36 games</div>
+<table class="t" style="width: 100%; table-layout: fixed; border-top: 2px solid #F4F2EE">
+<tbody>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; width: 27%; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Varus</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; width: 55%;"><div role="img" aria-label="13 of 36 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; width: 18%; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">13</span> / 36</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Akali</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="10 of 36 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">10</span> / 36</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Nocturne</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="10 of 36 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">10</span> / 36</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Bard</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="9 of 36 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">9</span> / 36</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Olaf</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="8 of 36 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">8</span> / 36</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Karma</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="7 of 36 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">7</span> / 36</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Orianna</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="7 of 36 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">7</span> / 36</td>
+</tr>
+<tr>
+<th scope="row" style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: left; font-size: 20px; font-weight: 600; white-space: nowrap">Pantheon</th>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle;"><div role="img" aria-label="7 of 36 games" style="display: flex; flex-wrap: wrap; gap: 3px"><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span><span style="width: 15px; height: 18px; background: #FF6A1F"></span></div></td>
+<td style="padding: 6px 0; box-sizing: border-box; height: 40px; border-bottom: 1px solid #2B2D33; vertical-align: middle; text-align: right; font-size: 20px; font-weight: 500; color: #A3A7AF; white-space: nowrap"><span style="color: #F4F2EE; font-weight: 700">7</span> / 36</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</section>
+</main>
+<footer style="border-top: 1px solid #2B2D33">
+<div style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; font-size: 18px; line-height: 1.3; font-weight: 500; color: #A3A7AF">
+<div>Fearless Ledger · Delvir LLC</div>
+<div>Match data provided by GRID, for hackathon judging only. Not endorsed by Riot Games, GRID or Cloud9.</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 3904}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

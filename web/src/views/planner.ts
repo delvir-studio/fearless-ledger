@@ -1,6 +1,6 @@
 import { banScores, COMFORT_MIN, comfortCount, depth, pct, remainingPool, type BanRow } from "../model";
 import type { Replay, RosterPlayer, Scout, Team } from "../types";
-import { bars, fmtDate, h, ROLE_LABEL, valueLabel, type BarItem } from "../ui";
+import { chip, fmtDate, h, ROLE_LABEL, rows, valueLabel, type RowItem } from "../ui";
 
 export interface ManualGame {
   picks: Record<string, string[]>;
@@ -102,7 +102,7 @@ function gameColumn(s: PlanState, g: BoardGame, idx: number, hooks: PlannerHooks
   const isPast = idx < s.step;
   const cls = `game${isNext ? " next" : ""}${!isPast && !isNext ? " future" : ""}`;
   const col = h("section", { class: cls, "aria-label": `Game ${g.number}` });
-  const status = isNext ? h("span", { class: "pill" }, "Planning") : isPast ? h("span", { class: "pill" }, "Burned") : null;
+  const status = isNext ? h("span", { class: "pill now" }, "Planning") : isPast ? h("span", { class: "pill" }, "Burned") : null;
   col.append(h("div", { class: "game-head" }, h("h3", {}, `Game ${g.number}`), status));
 
   const showDraft = s.replay ? isPast || (isNext && s.reveal) : true;
@@ -122,11 +122,11 @@ function gameColumn(s: PlanState, g: BoardGame, idx: number, hooks: PlannerHooks
     col.append(h("div", { class: "side" }, h("span", { class: `dot ${us ? "us" : "them"}` }), `${teamName(s, t)}${side ? ` · ${side}` : ""}`));
     const chips = h("div", { class: "chips" });
     for (const c of g.picks[t] ?? []) {
-      const chip = h("span", { class: `chip${us ? " us" : ""}` }, c);
+      const pick = h("span", { class: `chip${us ? " us" : ""}` }, c);
       if (!s.replay && (isPast || isNext || idx === s.step)) {
-        chip.append(h("button", { type: "button", "aria-label": `Remove ${c}`, onclick: () => hooks.removePick(idx, t, c) }, "×"));
+        pick.append(h("button", { type: "button", "aria-label": `Remove ${c}`, onclick: () => hooks.removePick(idx, t, c) }, "×"));
       }
-      chips.append(chip);
+      chips.append(pick);
     }
     if (!(g.picks[t] ?? []).length && s.replay) chips.append(h("span", { class: "empty" }, "No picks recorded"));
     col.append(chips);
@@ -168,11 +168,12 @@ function remainingCard(p: RosterPlayer, burned: Map<string, { game: number; team
   const left = depth(p.pool, burnedSet);
   const before = comfortCount(p.pool);
   const total = p.pool.reduce((s, [, g]) => s + g, 0);
-  const items: BarItem[] = p.pool.map(([c, g, w]) => {
+  const items: RowItem[] = p.pool.map(([c, g, w]) => {
     const b = burned.get(c);
     return {
       name: c,
-      value: g,
+      count: g,
+      aria: b ? `${g} games, burned in game ${b.game}` : `${g} games`,
       burned: Boolean(b),
       us,
       label: b ? `G${b.game}` : valueLabel(String(g), pct(w, g)),
@@ -183,15 +184,16 @@ function remainingCard(p: RosterPlayer, burned: Map<string, { game: number; team
   });
   return h(
     "section",
-    { class: "card" },
-    h("div", { class: "player-head" }, h("h3", {}, p.name), h("span", { class: "role" }, ROLE_LABEL[p.role ?? ""] ?? "Role unknown")),
+    { class: "block" },
+    h("div", { class: "player-head" }, chip(ROLE_LABEL[p.role ?? ""] ?? "Role unknown")),
+    h("h3", {}, p.name),
     h(
       "div",
       { class: `depth${left <= 1 ? " low" : ""}` },
-      h("b", { class: "num" }, String(left)),
-      `of ${before} comfort picks left · ${total} games`,
+      h("b", {}, String(left)),
+      ` of ${before} comfort picks left · ${total} games`,
     ),
-    bars(items, { limit, empty: "No games for this player before the series." }),
+    rows(items, { limit, size: "xs", empty: "No games for this player before the series." }),
   );
 }
 
@@ -264,8 +266,8 @@ export function renderPlanner(root: HTMLElement, data: Scout, s: PlanState, hook
     h(
       "div",
       { class: "planner-bar" },
-      h("label", { class: "field" }, h("span", {}, "Our team"), usSel),
-      h("label", { class: "field" }, h("span", {}, "Series"), replaySel),
+      h("label", { class: "field" }, h("span", {}, "Our team"), h("span", { class: "select-wrap" }, usSel)),
+      h("label", { class: "field field-wide" }, h("span", {}, "Series"), h("span", { class: "select-wrap" }, replaySel)),
       stepper,
     ),
   );
@@ -295,7 +297,7 @@ export function renderPlanner(root: HTMLElement, data: Scout, s: PlanState, hook
 
   const banCard = h(
     "section",
-    { class: "card" },
+    { class: "block" },
     h("h3", {}, `Suggested bans for game ${target}`),
     h("p", { class: "sub" }, `Ranked against ${s.them.name}'s remaining pools. Burned champions are never listed.`),
     banList(rows, actualThem, ourBans, them.metaGames, data.meta.metaDays),
@@ -338,20 +340,22 @@ function revealBlock(s: PlanState, picks: [string, string][], players: RosterPla
 
 function ourSide(s: PlanState, players: RosterPlayer[], burned: Map<string, { game: number; team: string }>): HTMLElement {
   const burnedSet = new Set(burned.keys());
-  const items: BarItem[] = players.map((p) => {
+  const items: RowItem[] = players.map((p) => {
     const left = depth(p.pool, burnedSet);
     const before = comfortCount(p.pool);
     const best = remainingPool(p.pool, burnedSet).slice(0, 3).map(([c, g]) => `${c} ${g}`).join(", ");
     return {
       name: p.name,
-      value: left,
+      count: left,
+      hollow: before - left,
+      aria: `${left} of ${before} comfort picks left`,
       us: true,
       label: valueLabel(String(left), `of ${before}`),
       tip: [`${left} of ${before} comfort picks left`, best ? `Best left: ${best}` : "No champions left with games on record", ROLE_LABEL[p.role ?? ""] ?? ""],
     };
   });
-  const list = bars(items, { max: Math.max(1, ...players.map((p) => comfortCount(p.pool))) });
-  return h("section", { class: "card" }, h("h3", {}, `${s.us.name}: comfort left`), h("p", { class: "sub" }, "Comfort picks each of our players still has. Hover for the best ones left."), list);
+  const list = rows(items, { size: "s" });
+  return h("section", { class: "block" }, h("h3", {}, `${s.us.name}: comfort left`), h("p", { class: "sub" }, "Comfort picks each of our players still has. Hover for the best ones left."), list);
 }
 
 function burnedCard(s: PlanState, games: BoardGame[]): HTMLElement {
@@ -363,5 +367,5 @@ function burnedCard(s: PlanState, games: BoardGame[]): HTMLElement {
     for (const t of [s.us.id, s.them.id]) for (const c of g.picks[t] ?? []) row.append(h("span", { class: `chip${t === s.us.id ? " us" : ""}` }, c));
     body.append(row);
   }
-  return h("section", { class: "card" }, h("h3", {}, "Burned so far"), h("p", { class: "sub" }, "Every pick by either team, locked out for the rest of the series."), body);
+  return h("section", { class: "block" }, h("h3", {}, "Burned so far"), h("p", { class: "sub" }, "Every pick by either team, locked out for the rest of the series."), body);
 }

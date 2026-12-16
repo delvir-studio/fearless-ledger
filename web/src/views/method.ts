@@ -7,7 +7,7 @@ function backtestTable(t: Backtest, h2: Backtest): HTMLElement {
   const row = (label: string, a: string, b: string) => h("tr", {}, h("td", {}, label), h("td", { class: "r" }, a), h("td", { class: "r" }, b));
   return h(
     "table",
-    {},
+    { class: "t data" },
     h("thead", {}, h("tr", {}, h("th", {}, "Check (games 2–5 of every series)"), h("th", { class: "r" }, "2025 (tuning)"), h("th", { class: "r" }, "2026 (held out)"))),
     h(
       "tbody",
@@ -80,7 +80,7 @@ export function renderMethod(root: HTMLElement, data: Scout): void {
         h("li", {}, "Scrims, solo queue and champions a player has never shown on stage are invisible here. A thin pool may be a hidden pool."),
         h("li", {}, "Patches change the meta. The window and patch range are shown on every scout page."),
         h("li", {}, "Some series are missing games or ended with GRID's valid flag off. Games without a full draft are left out."),
-        h("li", {}, "Win rates on small samples swing hard. The bar length is always games, never win rate."),
+        h("li", {}, "Win rates on small samples swing hard. Squares always count games, never win rate."),
       ),
       h("h3", {}, "Data"),
       h(
