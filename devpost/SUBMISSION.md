@@ -27,7 +27,28 @@ TypeScript, Vite, Python, zstandard, Vitest, PyCharm, WebStorm, Junie CLI, Claud
 
 ## Video
 
-(Next stage. Under 3 minutes, public on YouTube.)
+File: `video/out/fearless-ledger-demo.mp4` (2:47, 1920x1080, English narration, built from `video/`; the MP4 is not in git). Upload to YouTube as **Public**, then paste the link into the Devpost "Video demo link" field. Captions: upload `video/captions.srt` (English) in YouTube Studio > Subtitles.
+
+### YouTube title
+
+Fearless Ledger: draft prep for Fearless best-of series (scouting + series planner demo)
+
+### YouTube description
+
+Under Fearless Draft, every champion picked in a series is gone for the rest of it. Fearless Ledger is draft prep for the coach or analyst getting ready for a best-of-3 or best-of-5: it answers "what do they have left?"
+
+In this demo:
+0:00 The problem: every pick burns
+0:14 Who it is for
+0:24 Opponent scout: key reads, champion pools, comfort picks, opens with / saves for later. Every number shows its sample.
+0:54 Fearless series planner: a real pro series replayed game by game. Burned champions, comfort picks left, five ranked bans, then reveal what was really picked.
+1:33 Method: 569 multi-game series, 0 repeat picks. On held-out 2026 series, removing burned champions lifts the top-3 hit rate from 29.1% to 38.9%; suggested bans catch a real pick in 66.4% of games vs 64.6% for the league's most-picked champions (a small edge, stated plainly).
+2:10 How it was built: Python pipeline, TypeScript board. JetBrains Junie wrote the pipeline tests; PyCharm and WebStorm inspections were run: type warnings went from 8 to 1 and dead CSS was removed.
+
+Built for the Cloud9 x JetBrains "Sky's The Limit" hackathon, Category 2 (macro scouting and draft management). Match data provided by GRID for hackathon judging only. League of Legends is a trademark of Riot Games, Inc. This project is not endorsed by Riot Games, GRID or Cloud9.
+
+Code: (paste the public GitHub link once the repo is public)
+Narration: synthetic voice. No music. Sound effects: Pixabay Content License.
 
 ---
 
@@ -57,7 +78,7 @@ Fearless Draft changed series prep. A champion picked by either team is gone for
 
 - **PyCharm 2026.3.1:** headless inspections on the pipeline found possible `None` values passed into the feed parser and an unchecked import in the tests; we fixed them and re-ran (reports in `docs/jetbrains/`). The PyCharm formatter formatted the pipeline.
 - **WebStorm 2026.3.1:** headless inspections on the board's TypeScript, CSS and HTML found dead CSS rules, which we removed.
-- **Junie CLI:** installed with project guidelines (`.junie/guidelines.md`) that encode the data rules and checks. We ran it on the pipeline: it wrote 13 unit tests (`pipeline/tests/test_aggregate.py`) for series grouping, team windows, the backtest and the Fearless check, using small synthetic games and no GRID data. We reviewed them and all pass.
+- **Junie CLI:** installed with project guidelines (`.junie/guidelines.md`) that encode the data rules and checks. We ran it on the pipeline: it wrote 9 unit tests (`pipeline/tests/test_aggregate.py`) for series grouping, team windows, the backtest and the Fearless check, using small synthetic games and no GRID data. We reviewed them and all pass.
 - `.idea/` and `.junie/` are committed as evidence.
 
 ### Methodology write-up

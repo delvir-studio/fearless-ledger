@@ -1,0 +1,43 @@
+<template>
+  <style>
+    @font-face { font-family: 'Anton'; font-weight: 400; src: url('assets/fonts/anton-latin.woff2') format('woff2'); }
+    @font-face { font-family: 'Barlow Condensed'; font-weight: 600; src: url('assets/fonts/barlow-condensed-600-latin.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; background: #0e0f12; color: #f4f2ee; font-family: 'Barlow Condensed', sans-serif; overflow: hidden; }
+    #in-mark { position: absolute; left: 272px; top: 17px; font-family: 'Anton', sans-serif; font-size: 30px; line-height: 1.3; text-transform: uppercase; white-space: nowrap; transform-origin: 0 0; }
+    #in-mark span { color: #ff6a1f; }
+    #in-tag { position: absolute; left: 196px; top: 452px; font-size: 50px; font-weight: 600; color: #a3a7af; }
+    #in-rows { position: absolute; left: 196px; top: 580px; width: 1528px; }
+    .in-row { display: flex; align-items: baseline; gap: 40px; padding: 18px 0; border-top: 2px solid #f4f2ee; }
+    .in-row b { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 40px; color: #ff6a1f; width: 170px; text-transform: uppercase; }
+    .in-row span { font-size: 46px; font-weight: 600; }
+    #in-q { position: absolute; left: 192px; top: 560px; font-family: 'Anton', sans-serif; font-size: 150px; line-height: 1; text-transform: uppercase; white-space: nowrap; }
+    #in-q span { color: #ff6a1f; }
+    #in-bar { position: absolute; left: 0; top: 72px; width: 1920px; height: 1px; background: #2b2d33; transform-origin: 0 0; }
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080">
+    <div id="in-bar"></div>
+    <div id="in-mark">Fearless <span>Ledger</span></div>
+    <div id="in-tag">Draft prep for best-of series</div>
+    <div id="in-rows">
+      <div class="in-row"><b>For</b><span>The coach or analyst prepping a best-of-3 or best-of-5</span></div>
+      <div class="in-row"><b>When</b><span>The few minutes between games</span></div>
+    </div>
+    <div id="in-q">What do they have <span>left?</span></div>
+  </div>
+  <script>
+    (function () {
+      const R = '[data-composition-id="intro"] ';
+      const tl = gsap.timeline({ paused: true });
+      // wordmark: big at left, then lands exactly where the app header draws it
+      tl.fromTo(R + "#in-mark", { x: -80, y: 160, scale: 6.4, clipPath: "inset(0 100% 0 0)" }, { x: -80, y: 160, scale: 6.4, clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power2.out" }, 0.05);
+      tl.fromTo(R + "#in-tag", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.7);
+      tl.fromTo(R + ".in-row", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", stagger: 2.9 }, 1.7);
+      tl.to(R + "#in-rows", { opacity: 0, y: -20, duration: 0.3, ease: "power2.in" }, 7.45);
+      tl.fromTo(R + "#in-q", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.55, ease: "power2.out" }, 7.95);
+      tl.to(R + "#in-q, " + R + "#in-tag", { opacity: 0, duration: 0.3, ease: "power2.in" }, 9.35);
+      tl.to(R + "#in-mark", { x: 0, y: 0, scale: 1, duration: 0.6, ease: "power3.inOut" }, 9.55);
+      tl.fromTo(R + "#in-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 9.7);
+      window.__timelines["intro"] = tl;
+    })();
+  </script>
+</template>

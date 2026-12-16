@@ -1,0 +1,110 @@
+<template>
+  <style>
+    @font-face { font-family: 'Anton'; font-weight: 400; src: url('assets/fonts/anton-latin.woff2') format('woff2'); }
+    @font-face { font-family: 'Barlow Condensed'; font-weight: 600; src: url('assets/fonts/barlow-condensed-600-latin.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; background: #0e0f12; color: #f4f2ee; font-family: 'Barlow Condensed', sans-serif; overflow: hidden; }
+    .me-a, .me-c { position: absolute; inset: 0; }
+    .me-title { position: absolute; left: 192px; top: 108px; font-family: 'Anton', sans-serif; font-size: 120px; line-height: 1; text-transform: uppercase; }
+    .me-tile { position: absolute; top: 330px; width: 640px; border-top: 2px solid #f4f2ee; padding-top: 18px; }
+    .me-tile .lab { font-size: 40px; font-weight: 600; color: #a3a7af; }
+    .me-tile .big { font-family: 'Anton', sans-serif; font-size: 230px; line-height: 1.05; }
+    #me-zero { color: #ff6a1f; }
+    #me-note { position: absolute; left: 192px; top: 760px; font-size: 44px; font-weight: 600; }
+    #me-src { position: absolute; left: 192px; top: 860px; font-size: 30px; font-weight: 600; color: #a3a7af; }
+    #me-b { position: absolute; inset: 0; }
+    #me-cam { position: absolute; left: 0; top: 0; width: 1920px; transform-origin: 0 0; }
+    #me-cam img { display: block; width: 1920px; }
+    .hl { position: absolute; border: 3px solid #ff6a1f; clip-path: inset(0 100% 0 0); }
+    .me-c .me-title { font-size: 84px; }
+    #me-sample { position: absolute; left: 196px; top: 206px; font-size: 32px; font-weight: 600; color: #a3a7af; }
+    .me-g { position: absolute; left: 192px; width: 1536px; }
+    .me-g .q { font-size: 40px; font-weight: 600; border-top: 2px solid #f4f2ee; padding-top: 12px; margin-bottom: 14px; }
+    .me-row { position: relative; height: 66px; margin-bottom: 12px; }
+    .me-row .nm { position: absolute; left: 0; top: 10px; width: 330px; font-size: 36px; font-weight: 600; color: #b9bcc3; }
+    .me-row .bar { position: absolute; left: 340px; top: 6px; height: 54px; transform-origin: 0 0; }
+    .me-row .v { position: absolute; top: -4px; font-family: 'Anton', sans-serif; font-size: 66px; line-height: 1; }
+    .grey .bar { background: #6b6f78; }
+    .acc .bar { background: #ff6a1f; }
+    .acc .v { color: #ff6a1f; }
+    #me-gap { position: absolute; font-size: 38px; font-weight: 600; color: #ff6a1f; white-space: nowrap; }
+    #me-end { position: absolute; left: 192px; top: 900px; font-family: 'Anton', sans-serif; font-size: 64px; line-height: 1; text-transform: uppercase; }
+  </style>
+  <div id="root" data-composition-id="method" data-width="1920" data-height="1080">
+    <div class="me-a" id="me-a">
+      <div class="me-title">Does it work?</div>
+      <div class="me-tile" style="left:192px"><div class="lab">Series with 2+ games</div><div class="big" id="me-569">569</div></div>
+      <div class="me-tile" style="left:900px"><div class="lab">Champions picked twice in a series</div><div class="big" id="me-zero">0</div></div>
+      <div id="me-note">Every series in the data was played under Fearless rules.</div>
+      <div id="me-src">Pro League draft data, Jan 2025 to Oct 2026: 1,736 games in 743 series.</div>
+    </div>
+    <div id="me-b">
+      <div id="me-cam" data-layout-allow-overflow>
+        <img src="assets/screens/method.png" alt="Method screen, backtest table" />
+        <div class="hl" id="me-h-bt" style="left:262px;top:1118px;width:920px;height:136px"></div>
+      <div class="hl" id="me-h-col" style="left:1060px;top:1250px;width:122px;height:325px"></div>
+        <div class="hl" id="me-h-rows" style="left:262px;top:1290px;width:920px;height:94px"></div>
+      </div>
+    </div>
+    <div class="me-c" id="me-c">
+      <div class="me-title">Backtest on held-out 2026 series</div>
+      <div id="me-sample">Plans built only from what was known before each series. Sample: 2,395 player picks, 494 team games.</div>
+      <div class="me-g" id="me-g1" style="top:300px">
+        <div class="q">The player&#8217;s real pick was in their top 3 comfort picks</div>
+        <div class="me-row grey" id="me-r1"><div class="nm">Ignoring burned</div><div class="bar" style="width:349px"></div><div class="v" style="left:709px">29.1%</div></div>
+        <div class="me-row acc" id="me-r2"><div class="nm">Burned removed</div><div class="bar" style="width:467px"></div><div class="v" style="left:827px">38.9%</div></div>
+      </div>
+      <div class="me-g" id="me-g2" style="top:580px">
+        <div class="q">The opponent picked at least one of the 5 suggested bans</div>
+        <div class="me-row acc" id="me-r3"><div class="nm">Fearless Ledger bans</div><div class="bar" style="width:797px"></div><div class="v" style="left:1157px">66.4%</div></div>
+        <div class="me-row grey" id="me-r4"><div class="nm">League&#8217;s 5 most-picked</div><div class="bar" style="width:775px"></div><div class="v" style="left:1135px">64.6%</div></div>
+      </div>
+      <div id="me-gap" style="left:532px;top:812px">+1.8 points. A small edge.</div>
+      <div id="me-end" data-hold>The value: speed and evidence between games.</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = '[data-composition-id="method"] ';
+      const cam = (cx, cy, s) => ({ x: 960 - s * cx, y: 540 - s * cy, scale: s });
+      const tl = gsap.timeline({ paused: true });
+      const draw = (sel, at, hold) => {
+        tl.fromTo(R + sel, { clipPath: "inset(0 100% 0 0)", opacity: 1 }, { clipPath: "inset(0 0% 0 0)", duration: 0.35, ease: "power2.out" }, at);
+        tl.to(R + sel, { opacity: 0, duration: 0.3 }, at + hold);
+      };
+      tl.set(R + "#me-b, " + R + "#me-c", { opacity: 0 }, 0);
+      tl.fromTo(R + "#me-a .me-title", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power2.out" }, 0.1);
+      tl.fromTo(R + "#me-a .me-tile", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", stagger: 2.5 }, 2.75);
+      const c = { v: 0 }, el = document.querySelector(R + "#me-569");
+      tl.fromTo(c, { v: 0 }, { v: 1, duration: 9, ease: "none", onUpdate: () => { const p = Math.min(1, Math.max(0, (tl.time() - 2.75) / 0.6)); el.textContent = String(Math.round(569 * (1 - Math.pow(1 - p, 2)))); } }, 0);
+      tl.fromTo(R + "#me-note", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 5.9);
+      tl.fromTo(R + "#me-src", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.0);
+      // backtest table on the live Method screen
+      tl.set(R + "#me-a", { opacity: 0 }, 8.95);
+      tl.set(R + "#me-b", { opacity: 1 }, 8.95);
+      tl.fromTo(R + "#me-cam", cam(722, 1346, 1.4), { ...cam(722, 1346, 1.45), duration: 0.9, ease: "power2.out" }, 8.95);
+      draw("#me-h-bt", 10.0, 2.9);
+      draw("#me-h-col", 13.2, 2.6);
+      draw("#me-h-rows", 16.0, 1.9);
+      // bars, all on one scale (1200 px = 100%)
+      tl.set(R + "#me-b", { opacity: 0 }, 18.2);
+      tl.set(R + "#me-c", { opacity: 1 }, 18.2);
+      tl.fromTo(R + "#me-c .me-title, " + R + "#me-sample", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", stagger: 0.1 }, 18.2);
+      tl.set(R + ".me-g, " + R + ".me-row, " + R + "#me-gap, " + R + "#me-end", { opacity: 0 }, 0);
+      tl.to(R + "#me-g1", { opacity: 1, duration: 0.3 }, 18.3);
+      const bar = (id, at) => {
+        tl.set(R + id, { opacity: 1 }, at - 0.45);
+        tl.fromTo(R + id + " .bar", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.out" }, at - 0.45);
+        tl.fromTo(R + id + " .v", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, at - 0.1);
+      };
+      bar("#me-r1", 19.05);
+      bar("#me-r2", 20.25);
+      tl.to(R + "#me-g2", { opacity: 1, duration: 0.3 }, 21.7);
+      bar("#me-r3", 24.1);
+      bar("#me-r4", 26.3);
+      tl.to(R + "#me-g1", { opacity: 0.35, duration: 0.4 }, 28.6);
+      tl.fromTo(R + "#me-gap", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 31.8);
+      tl.fromTo(R + "#me-end", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 33.4);
+      window.__timelines["method"] = tl;
+    })();
+  </script>
+</template>

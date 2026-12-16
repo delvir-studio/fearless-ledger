@@ -1,0 +1,175 @@
+{
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0.0,
+   "dur": 13.9
+  },
+  {
+   "id": "intro",
+   "start": 13.9,
+   "dur": 10.32
+  },
+  {
+   "id": "scout",
+   "start": 24.23,
+   "dur": 30.19
+  },
+  {
+   "id": "plan",
+   "start": 54.42,
+   "dur": 38.83
+  },
+  {
+   "id": "method",
+   "start": 93.25,
+   "dur": 37.24
+  },
+  {
+   "id": "built",
+   "start": 130.5,
+   "dur": 29.03
+  },
+  {
+   "id": "close",
+   "start": 159.53,
+   "dur": 7.35
+  }
+ ],
+ "lines": [
+  {
+   "id": "hook1",
+   "scene": "hook",
+   "start": 0.7,
+   "local": 0.7,
+   "dur": 4.97
+  },
+  {
+   "id": "hook2",
+   "scene": "hook",
+   "start": 6.17,
+   "local": 6.17,
+   "dur": 6.93
+  },
+  {
+   "id": "intro",
+   "scene": "intro",
+   "start": 14.3,
+   "local": 0.4,
+   "dur": 9.02
+  },
+  {
+   "id": "scout1",
+   "scene": "scout",
+   "start": 24.73,
+   "local": 0.5,
+   "dur": 4.84
+  },
+  {
+   "id": "scout2",
+   "scene": "scout",
+   "start": 30.07,
+   "local": 5.84,
+   "dur": 11.46
+  },
+  {
+   "id": "scout3",
+   "scene": "scout",
+   "start": 42.03,
+   "local": 17.8,
+   "dur": 6.93
+  },
+  {
+   "id": "scout4",
+   "scene": "scout",
+   "start": 49.46,
+   "local": 25.23,
+   "dur": 4.16
+  },
+  {
+   "id": "plan1",
+   "scene": "plan",
+   "start": 54.92,
+   "local": 0.5,
+   "dur": 6.72
+  },
+  {
+   "id": "plan2",
+   "scene": "plan",
+   "start": 62.14,
+   "local": 7.72,
+   "dur": 11.56
+  },
+  {
+   "id": "plan3",
+   "scene": "plan",
+   "start": 74.2,
+   "local": 19.78,
+   "dur": 6.34
+  },
+  {
+   "id": "plan4",
+   "scene": "plan",
+   "start": 81.04,
+   "local": 26.62,
+   "dur": 3.56
+  },
+  {
+   "id": "plan5",
+   "scene": "plan",
+   "start": 85.1,
+   "local": 30.68,
+   "dur": 7.25
+  },
+  {
+   "id": "method1",
+   "scene": "method",
+   "start": 93.75,
+   "local": 0.5,
+   "dur": 8.0
+  },
+  {
+   "id": "method2",
+   "scene": "method",
+   "start": 102.25,
+   "local": 9.0,
+   "dur": 12.14
+  },
+  {
+   "id": "method3",
+   "scene": "method",
+   "start": 114.89,
+   "local": 21.64,
+   "dur": 14.81
+  },
+  {
+   "id": "built1",
+   "scene": "built",
+   "start": 131.0,
+   "local": 0.5,
+   "dur": 7.49
+  },
+  {
+   "id": "built2",
+   "scene": "built",
+   "start": 138.99,
+   "local": 8.49,
+   "dur": 7.21
+  },
+  {
+   "id": "built3",
+   "scene": "built",
+   "start": 146.7,
+   "local": 16.2,
+   "dur": 12.03
+  },
+  {
+   "id": "close",
+   "scene": "close",
+   "start": 160.13,
+   "local": 0.6,
+   "dur": 3.35
+  }
+ ],
+ "total": 166.88
+}

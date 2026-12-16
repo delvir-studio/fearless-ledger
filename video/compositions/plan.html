@@ -1,0 +1,89 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0e0f12; overflow: hidden; }
+    #pl-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 2500px; transform-origin: 0 0; }
+    #pl-cam img { position: absolute; left: 0; top: 0; display: block; width: 1920px; }
+    .hl { position: absolute; border: 3px solid #ff6a1f; clip-path: inset(0 100% 0 0); }
+    #pl-cur { position: absolute; left: 0; top: 0; width: 46px; height: 64px; }
+    #pl-cur svg { display: block; width: 46px; height: 64px; transform-origin: 0 0; }
+  </style>
+  <div id="root" data-composition-id="plan" data-width="1920" data-height="1080">
+    <div id="pl-cam" data-layout-allow-overflow>
+      <img id="pl-p0" src="assets/screens/p0.png" alt="Series planner before game 1" />
+      <img id="pl-p1" src="assets/screens/p1.png" alt="Series planner before game 2" />
+      <img id="pl-p1r" src="assets/screens/p1r.png" alt="Series planner, game 2 revealed" />
+      <img id="pl-p2" src="assets/screens/p2.png" alt="Series planner before game 3" />
+      <img id="pl-p3" src="assets/screens/p3.png" alt="Series planner before game 4" />
+      <img id="pl-p4" src="assets/screens/p4.png" alt="Series planner before game 5" />
+      <div class="hl" id="pl-h-tab" style="left:1418px;top:8px;width:150px;height:58px"></div>
+      <div class="hl" id="pl-h-us" style="left:264px;top:247px;width:276px;height:64px"></div>
+      <div class="hl" id="pl-h-series" style="left:552px;top:247px;width:536px;height:64px"></div>
+      <div class="hl" id="pl-h-g1" style="left:262px;top:321px;width:279px;height:460px"></div>
+      <div class="hl pl-h-depth" style="left:264px;top:1023px;width:262px;height:50px"></div>
+      <div class="hl pl-h-depth" style="left:569px;top:1023px;width:262px;height:50px"></div>
+      <div class="hl pl-h-depth" style="left:874px;top:1023px;width:262px;height:50px"></div>
+      <div class="hl" id="pl-h-bans" style="left:1193px;top:987px;width:465px;height:520px"></div>
+      <div class="hl" id="pl-h-hits" style="left:1211px;top:1650px;width:433px;height:92px"></div>
+      <div class="hl" id="pl-h-rumble" style="left:1193px;top:1394px;width:465px;height:106px"></div>
+      <div class="hl" id="pl-h-head" style="left:262px;top:818px;width:1040px;height:68px"></div>
+      <div class="hl" id="pl-h-zero" style="left:264px;top:1023px;width:262px;height:50px"></div>
+      <div class="hl" id="pl-h-bans5" style="left:1193px;top:987px;width:465px;height:520px"></div>
+    </div>
+    <div id="pl-cur"><svg viewBox="0 0 23 32"><path d="M1.5 1.5 L1.5 26 L7.6 20.4 L11.6 30 L16 28.1 L12 18.8 L20.5 18.8 Z" fill="#f4f2ee" stroke="#0e0f12" stroke-width="2" stroke-linejoin="round"/></svg></div>
+  </div>
+  <script>
+    (function () {
+      const R = '[data-composition-id="plan"] ';
+      const cam = (cx, cy, s) => ({ x: 960 - s * cx, y: 540 - s * cy, scale: s });
+      const scr = (c, px, py) => ({ x: c.x + c.scale * px, y: c.y + c.scale * py });
+      const tl = gsap.timeline({ paused: true });
+      const draw = (sel, at, hold) => {
+        tl.fromTo(R + sel, { clipPath: "inset(0 100% 0 0)", opacity: 1 }, { clipPath: "inset(0 0% 0 0)", duration: 0.35, ease: "power2.out", stagger: 0.08 }, at);
+        tl.to(R + sel, { opacity: 0, duration: 0.3 }, at + hold);
+      };
+      const move = (c, at) => tl.to(R + "#pl-cam", { ...c, duration: 0.8, ease: "power2.inOut" }, at);
+      const show = (id, at) => tl.fromTo(R + "#pl-" + id, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, at);
+      const click = (at) => tl.fromTo(R + "#pl-cur svg", { scale: 1 }, { scale: 0.82, duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, at - 0.08);
+      const curTo = (p, at, d) => tl.to(R + "#pl-cur", { x: p.x, y: p.y, duration: d || 0.7, ease: "power2.inOut" }, at);
+
+      ["p1", "p1r", "p2", "p3", "p4"].forEach((id) => tl.set(R + "#pl-" + id, { opacity: 0 }, 0));
+      const FULL = cam(960, 540, 1), G1 = cam(541, 550, 1.75), PLAY = cam(717, 1130, 1.5), BANS = cam(1425, 1260, 1.45), REV = cam(1425, 1330, 1.22);
+      tl.fromTo(R + "#pl-cam", FULL, FULL, 0);
+      tl.fromTo(R + "#pl-cur", { x: 1500, y: 1140, opacity: 1 }, { x: 1500, y: 1140, opacity: 1, duration: 0.01 }, 0);
+      draw("#pl-h-tab", 0.5, 2.0);
+      draw("#pl-h-us", 2.9, 1.4);
+      draw("#pl-h-series", 4.3, 2.4);
+      const next = { x: 1238, y: 276 };
+      curTo(next, 6.45);
+      click(7.45); show("p1", 7.45);
+      tl.to(R + "#pl-cur", { x: 1500, y: 1140, duration: 0.6, ease: "power2.in" }, 8.3);
+      move(G1, 10.5);
+      draw("#pl-h-g1", 12.5, 1.5);
+      move(PLAY, 14.0);
+      draw(".pl-h-depth", 14.9, 1.6);
+      move(BANS, 16.1);
+      draw("#pl-h-bans", 17.0, 1.7);
+      const rev = scr(BANS, 1418, 1525);
+      tl.set(R + "#pl-cur", { x: rev.x + 300, y: 1140 }, 18.6);
+      curTo(rev, 18.95, 0.75);
+      click(19.9); show("p1r", 19.9);
+      tl.to(R + "#pl-cur", { x: 2100, y: 1140, duration: 0.5, ease: "power2.in" }, 20.25);
+      move(REV, 20.35);
+      draw("#pl-h-hits", 21.5, 2.6);
+      draw("#pl-h-rumble", 24.4, 1.8);
+      move(FULL, 26.3);
+      tl.set(R + "#pl-cur", { x: 1500, y: 1140 }, 26.3);
+      curTo(next, 26.75, 0.8);
+      click(27.75); show("p2", 27.75);
+      click(28.7); show("p3", 28.7);
+      click(30.6); show("p4", 30.6);
+      tl.to(R + "#pl-cur", { x: 1500, y: 1140, duration: 0.5, ease: "power2.in" }, 30.9);
+      move(PLAY, 31.0);
+      draw("#pl-h-head", 31.8, 2.8);
+      draw("#pl-h-zero", 35.0, 1.9);
+      move(BANS, 36.75);
+      draw("#pl-h-bans5", 37.55, 1.2);
+      window.__timelines["plan"] = tl;
+    })();
+  </script>
+</template>

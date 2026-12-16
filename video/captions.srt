@@ -1,0 +1,226 @@
+1
+00:00:00,700 --> 00:00:03,810
+In a Fearless series,
+every champion picked by
+
+2
+00:00:03,810 --> 00:00:05,670
+either team is gone for
+the rest of the series.
+
+3
+00:00:06,170 --> 00:00:09,790
+By game four, both teams are
+drafting from shrinking pools.
+
+4
+00:00:09,790 --> 00:00:13,100
+Coaches track that by hand, in
+the few minutes between games.
+
+5
+00:00:14,300 --> 00:00:18,000
+Fearless Ledger is draft prep
+for the coach or analyst
+
+6
+00:00:18,000 --> 00:00:19,590
+getting ready for a
+best-of-three or best-of-five.
+
+7
+00:00:19,590 --> 00:00:23,320
+It answers one question:
+what do they have left?
+
+8
+00:00:24,730 --> 00:00:26,710
+Start with the opponent scout.
+
+9
+00:00:26,710 --> 00:00:29,570
+Here: LYON, over the last 180 days.
+
+10
+00:00:30,070 --> 00:00:33,480
+Key reads put the strongest
+patterns in plain words.
+
+11
+00:00:33,480 --> 00:00:40,310
+On blue side, they spend an early ban
+on Seraphine in 48% of games: 11 of 23.
+
+12
+00:00:40,310 --> 00:00:41,530
+Every number shows its sample.
+
+13
+00:00:42,030 --> 00:00:47,630
+Champion pools list each player's games and
+win rate, and count their comfort picks:
+
+14
+00:00:47,630 --> 00:00:48,960
+champions played three or more times.
+
+15
+00:00:49,460 --> 00:00:53,620
+Then what they open with in game one, and
+what they save for the deciding games.
+
+16
+00:00:54,920 --> 00:00:56,760
+Now the series planner.
+
+17
+00:00:56,760 --> 00:01:01,640
+Load a real pro series: Cloud9
+Kia against LYON, October 2026.
+
+18
+00:01:02,140 --> 00:01:06,500
+Before game two, the board uses only
+what was known before the series.
+
+19
+00:01:06,500 --> 00:01:08,610
+Game one's ten picks are burned.
+
+20
+00:01:08,610 --> 00:01:12,060
+Each player's comfort picks drop,
+and the board ranks five bans,
+
+21
+00:01:12,060 --> 00:01:13,700
+each with the games behind it.
+
+22
+00:01:14,200 --> 00:01:15,910
+Reveal game two.
+
+23
+00:01:15,910 --> 00:01:18,940
+Three of their five picks were in
+that player's top three remaining,
+
+24
+00:01:18,940 --> 00:01:20,540
+and Rumble was on the ban list.
+
+25
+00:01:21,040 --> 00:01:22,110
+Step forward.
+
+26
+00:01:22,110 --> 00:01:22,840
+Game three.
+
+27
+00:01:22,840 --> 00:01:23,570
+Game four.
+
+28
+00:01:23,570 --> 00:01:24,600
+The pools keep shrinking.
+
+29
+00:01:25,100 --> 00:01:27,650
+By game five, forty champions are burned.
+
+30
+00:01:27,650 --> 00:01:32,350
+Their top laner has no comfort picks
+left, and the bans move to what remains.
+
+31
+00:01:33,750 --> 00:01:35,030
+Does it work?
+
+32
+00:01:35,030 --> 00:01:40,010
+First we checked the data: 569
+multi-game series, zero repeat picks.
+
+33
+00:01:40,010 --> 00:01:41,750
+Every one was played Fearless.
+
+34
+00:01:42,250 --> 00:01:48,880
+Then we replayed every series using only
+pre-series data, and held out 2026.
+
+35
+00:01:48,880 --> 00:01:54,390
+Tracking burned champions lifts the
+top-three hit rate from 29.1 to 38.9%.
+
+36
+00:01:54,890 --> 00:01:59,100
+Suggested bans catch a real
+pick in 66.4% of games,
+
+37
+00:01:59,100 --> 00:02:03,390
+against 64.6% for banning the
+league's most-picked champions.
+
+38
+00:02:03,390 --> 00:02:06,740
+That edge is small, and the board says so.
+
+39
+00:02:06,740 --> 00:02:09,700
+The value is speed and
+evidence between games.
+
+40
+00:02:11,000 --> 00:02:15,890
+How it was built: a Python
+pipeline over 745 series feeds,
+
+41
+00:02:15,890 --> 00:02:18,490
+and a TypeScript board with no framework.
+
+42
+00:02:18,990 --> 00:02:21,400
+JetBrains Junie wrote nine unit tests for
+
+43
+00:02:21,400 --> 00:02:23,660
+the pipeline's aggregation
+and backtest code.
+
+44
+00:02:23,660 --> 00:02:26,200
+We reviewed them, and all pass.
+
+45
+00:02:26,700 --> 00:02:30,690
+PyCharm inspections flagged values
+that could be None in the feed parser.
+
+46
+00:02:30,690 --> 00:02:34,940
+We fixed them, and the re-run dropped
+type warnings from eight to one.
+
+47
+00:02:34,940 --> 00:02:38,730
+WebStorm flagged dead
+CSS, which we removed.
+
+48
+00:02:40,130 --> 00:02:41,420
+Fearless Ledger.
+
+49
+00:02:41,420 --> 00:02:42,540
+Know what they have left.
+
+50
+00:02:42,540 --> 00:02:43,480
+Built by Delvir.

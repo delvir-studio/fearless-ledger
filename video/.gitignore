@@ -1,0 +1,11 @@
+# Rendered output and large/regenerable media
+out/
+*.mp4
+assets/screens/*.png
+assets/voice/*.wav
+.media/
+snapshots/
+renders/
+node_modules/
+assets/screens/boxes.json
+.hyperframes/

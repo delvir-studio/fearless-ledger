@@ -64,4 +64,4 @@ Deploys are built on this machine and uploaded as a prebuilt bundle. The hosted 
 
 See `METHODOLOGY.md` for the statistics, `AI_SHOWCASE.md` for how the board was built with AI and JetBrains tools, and `devpost/SUBMISSION.md` for the submission text.
 
-JetBrains tools: PyCharm and WebStorm inspections, and Junie, which wrote the pipeline aggregation tests (`pipeline/tests/test_aggregate.py`, 13 tests). Details in `AI_SHOWCASE.md`.
+JetBrains tools: PyCharm and WebStorm inspections, and Junie, which wrote the pipeline aggregation tests (`pipeline/tests/test_aggregate.py`, 9 tests). Details in `AI_SHOWCASE.md`.

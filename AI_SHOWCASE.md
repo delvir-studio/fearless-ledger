@@ -10,7 +10,7 @@ This is the bonus write-up for the "Best AI-Powered Workflow Story" prize. It sa
 | Claude Code (Anthropic's Claude, as a coding agent in the terminal) | Wrote the pipeline, the board, the tests, the deploy bundle and these docs; ran the checks; took and reviewed screenshots. |
 | PyCharm 2026.3.1 | Headless code inspections and the formatter on the Python pipeline. |
 | WebStorm 2026.3.1 | Headless code inspections on the TypeScript, CSS and HTML of the board. |
-| Junie CLI 26.12.1 | Ran once on this repo with the hackathon AI Ultimate licence (data sharing off, `--share-anonymous-statistics=false`), guided by `.junie/guidelines.md`. Task: unit tests for the pipeline's aggregation and backtest code using small synthetic games (no GRID data). Junie wrote `pipeline/tests/test_aggregate.py`, 13 tests; we reviewed it and all 13 pass, with the existing tests, under unittest and pytest. It changed no other file. |
+| Junie CLI 26.12.1 | Ran once on this repo with the hackathon AI Ultimate licence (data sharing off, `--share-anonymous-statistics=false`), guided by `.junie/guidelines.md`. Task: unit tests for the pipeline's aggregation and backtest code using small synthetic games (no GRID data). Junie wrote `pipeline/tests/test_aggregate.py`, 9 tests; we reviewed it and all 9 pass, together with the 4 existing model tests (13 in all), under unittest and pytest. It changed no other file. |
 
 ## What people decided
 

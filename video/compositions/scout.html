@@ -1,0 +1,54 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0e0f12; overflow: hidden; }
+    #sc-cam { position: absolute; left: 0; top: 0; width: 1920px; transform-origin: 0 0; }
+    #sc-cam img { display: block; width: 1920px; }
+    .hl { position: absolute; border: 3px solid #ff6a1f; clip-path: inset(0 100% 0 0); }
+  </style>
+  <div id="root" data-composition-id="scout" data-width="1920" data-height="1080">
+    <div id="sc-cam" data-layout-allow-overflow>
+      <img id="sc-img" src="assets/screens/scout.png" alt="Opponent scout, live board" />
+      <div class="hl" id="sc-h-sel" style="left:264px;top:119px;width:276px;height:64px"></div>
+      <div class="hl" id="sc-h-win" style="left:552px;top:119px;width:247px;height:64px"></div>
+      <div class="hl" id="sc-h-kr" style="left:262px;top:544px;width:1396px;height:70px"></div>
+      <div class="hl" id="sc-h-intro" style="left:262px;top:626px;width:470px;height:46px"></div>
+      <div class="hl" id="sc-h-tbl" style="left:262px;top:1377px;width:276px;height:317px"></div>
+      <div class="hl" id="sc-h-lead" style="left:262px;top:680px;width:600px;height:118px"></div>
+      <div class="hl" id="sc-h-note" style="left:1354px;top:742px;width:300px;height:44px"></div>
+      <div class="hl sc-h-cf" style="left:264px;top:1340px;width:150px;height:48px"></div>
+      <div class="hl sc-h-cf" style="left:544px;top:1340px;width:150px;height:48px"></div>
+      <div class="hl sc-h-cf" style="left:824px;top:1340px;width:150px;height:48px"></div>
+      <div class="hl sc-h-cf" style="left:1104px;top:1340px;width:150px;height:48px"></div>
+      <div class="hl sc-h-cf" style="left:1384px;top:1340px;width:150px;height:48px"></div>
+      <div class="hl" id="sc-h-open" style="left:262px;top:2770px;width:688px;height:370px"></div>
+      <div class="hl" id="sc-h-save" style="left:970px;top:2770px;width:688px;height:370px"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = '[data-composition-id="scout"] ';
+      const cam = (cx, cy, s) => ({ x: 960 - s * cx, y: 540 - s * cy, scale: s });
+      const tl = gsap.timeline({ paused: true });
+      const draw = (sel, at, hold) => {
+        tl.fromTo(R + sel, { clipPath: "inset(0 100% 0 0)", opacity: 1 }, { clipPath: "inset(0 0% 0 0)", duration: 0.35, ease: "power2.out", stagger: 0.08 }, at);
+        tl.to(R + sel, { opacity: 0, duration: 0.3 }, at + hold);
+      };
+      const move = (c, at) => tl.to(R + "#sc-cam", { ...c, duration: 0.8, ease: "power2.inOut" }, at);
+      tl.fromTo(R + "#sc-cam", cam(960, 540, 1), cam(960, 540, 1), 0);
+      draw("#sc-h-sel", 2.85, 2.3);
+      draw("#sc-h-win", 3.6, 1.6);
+      move(cam(960, 815, 1.3), 5.4);
+      draw("#sc-h-kr", 6.5, 2.6);
+      draw("#sc-h-intro", 9.5, 2.8);
+      draw("#sc-h-lead", 12.6, 1.6);
+      draw("#sc-h-note", 14.2, 2.6);
+      move(cam(960, 1453, 1.3), 17.45);
+      draw("#sc-h-tbl", 19.0, 2.6);
+      draw(".sc-h-cf", 21.9, 2.6);
+      move(cam(960, 2955, 1.3), 24.9);
+      draw("#sc-h-open", 26.2, 1.9);
+      draw("#sc-h-save", 28.5, 1.6);
+      window.__timelines["scout"] = tl;
+    })();
+  </script>
+</template>

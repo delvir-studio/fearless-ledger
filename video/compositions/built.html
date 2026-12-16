@@ -1,0 +1,74 @@
+<template>
+  <style>
+    @font-face { font-family: 'Anton'; font-weight: 400; src: url('assets/fonts/anton-latin.woff2') format('woff2'); }
+    @font-face { font-family: 'Barlow Condensed'; font-weight: 600; src: url('assets/fonts/barlow-condensed-600-latin.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; background: #0e0f12; color: #f4f2ee; font-family: 'Barlow Condensed', sans-serif; overflow: hidden; }
+    .bu-title { position: absolute; left: 192px; top: 108px; font-family: 'Anton', sans-serif; font-size: 96px; line-height: 1; text-transform: uppercase; white-space: nowrap; }
+    .bu-title span { color: #ff6a1f; }
+    .bu-sub { position: absolute; left: 196px; top: 220px; font-size: 36px; font-weight: 600; color: #a3a7af; }
+    #bu-rows { position: absolute; left: 192px; top: 330px; width: 1536px; }
+    .bu-row { display: flex; align-items: baseline; justify-content: space-between; border-top: 2px solid #f4f2ee; padding: 22px 0 40px; }
+    .bu-row b { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 72px; line-height: 1; text-transform: uppercase; }
+    .bu-row span { font-family: 'JetBrains Mono', monospace; font-size: 30px; color: #b9bcc3; }
+    .bu-term { position: absolute; left: 192px; top: 300px; width: 1536px; background: #08090b; border: 1px solid #2b2d33; padding: 28px 36px; font-family: 'JetBrains Mono', monospace; font-size: 28px; line-height: 1.42; color: #b9bcc3; white-space: pre; }
+    .bu-term .cmd { color: #f4f2ee; }
+    .bu-term .ok { color: #ff6a1f; }
+    #bu-ins { position: absolute; left: 192px; top: 270px; width: 1536px; }
+    .bu-insrow { border-top: 2px solid #f4f2ee; padding: 20px 0 44px; }
+    .bu-insrow .who { font-size: 42px; font-weight: 600; color: #a3a7af; }
+    .bu-insrow .msg { font-family: 'JetBrains Mono', monospace; font-size: 36px; margin-top: 10px; }
+    .bu-big { display: flex; align-items: baseline; gap: 36px; margin-top: 6px; }
+    .bu-big b { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 150px; line-height: 1; }
+    .bu-big b.acc { color: #ff6a1f; }
+    .bu-big i { font-style: normal; font-family: 'Inter', sans-serif; font-size: 90px; color: #a3a7af; }
+    .bu-big span { font-size: 48px; font-weight: 600; color: #b9bcc3; }
+  </style>
+  <div id="root" data-composition-id="built" data-width="1920" data-height="1080">
+    <div id="bu-a">
+      <div class="bu-title">How it was built</div>
+      <div id="bu-rows">
+        <div class="bu-row"><b>Python pipeline</b><span>pipeline/extract.py &#183; pipeline/build.py</span></div>
+        <div class="bu-row"><b>745 series feeds</b><span>streamed line by line, kept out of the repo</span></div>
+        <div class="bu-row"><b>TypeScript board</b><span>web/ &#183; no framework</span></div>
+      </div>
+    </div>
+    <div id="bu-b">
+      <div class="bu-title">JetBrains Junie wrote the <span>pipeline tests</span></div>
+      <div class="bu-sub">pipeline/tests/test_aggregate.py &#183; small synthetic games, no match data &#183; reviewed by us</div>
+      <div class="bu-term" id="bu-term"><div class="cmd">$ python -I -m unittest discover -s pipeline/tests -p test_aggregate.py -v</div><div>test_burns_accumulate_across_three_games ... ok</div><div>test_empty_backtest_has_zero_rates ... ok</div><div>test_pre_series_history_burned_picks_and_year_splits ... ok</div><div>test_repeats_are_per_series_and_only_picks_count ... ok</div><div>test_picks_and_bans_filter_team_and_preserve_draft_order ... ok</div><div>test_series_groups_sort_without_reordering_input ... ok</div><div>test_timestamp_league_and_top ... ok</div><div>test_missing_team_or_games_before_start ... ok</div><div>test_window_aggregates_drafts_roster_and_game_buckets ... ok</div><div>Ran 9 tests in 0.001s</div><div class="ok">OK</div></div>
+    </div>
+    <div id="bu-c">
+      <div class="bu-title">PyCharm and WebStorm <span>inspections</span></div>
+      <div id="bu-ins">
+        <div class="bu-insrow" id="bu-i1"><div class="who">PyCharm &#183; pipeline/extract.py, line 76</div><div class="msg">Expected type 'str', got 'Unknown | None' instead</div></div>
+        <div class="bu-insrow" id="bu-i2"><div class="who">PyCharm &#183; type warnings on the pipeline, first run to re-run</div><div class="bu-big"><b id="bu-8">8</b><i id="bu-ar">&#8594;</i><b class="acc" id="bu-1">1</b></div></div>
+        <div class="bu-insrow" id="bu-i3"><div class="who">WebStorm &#183; CSS selectors never used</div><div class="bu-big" id="bu-dead"><b class="acc" style="font-size:96px">2</b><span>dead rules removed</span></div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const R = '[data-composition-id="built"] ';
+      const tl = gsap.timeline({ paused: true });
+      tl.set(R + "#bu-b, " + R + "#bu-c", { opacity: 0 }, 0);
+      tl.fromTo(R + "#bu-a .bu-title", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power2.out" }, 0.1);
+      const rows = document.querySelectorAll(R + ".bu-row");
+      [2.3, 4.2, 6.3].forEach((t, i) => tl.fromTo(rows[i], { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, t));
+      tl.to(R + "#bu-a", { opacity: 0, duration: 0.3, ease: "power2.in" }, 8.1);
+      tl.set(R + "#bu-b", { opacity: 1 }, 8.4);
+      tl.fromTo(R + "#bu-b .bu-title", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power2.out" }, 8.45);
+      tl.fromTo(R + "#bu-b .bu-sub", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 9.0);
+      tl.fromTo(R + "#bu-term", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 9.2);
+      tl.fromTo(R + "#bu-term > div", { opacity: 0 }, { opacity: 1, duration: 0.05, stagger: 0.42 }, 9.5);
+      tl.to(R + "#bu-b", { opacity: 0, duration: 0.3, ease: "power2.in" }, 15.8);
+      tl.set(R + "#bu-c", { opacity: 1 }, 16.1);
+      tl.fromTo(R + "#bu-c .bu-title", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power2.out" }, 16.15);
+      tl.fromTo(R + "#bu-i1", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 17.6);
+      tl.fromTo(R + "#bu-i2", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 20.6);
+      tl.fromTo(R + "#bu-8, " + R + "#bu-ar, " + R + "#bu-1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out", stagger: 0.25 }, 23.85);
+      tl.fromTo(R + "#bu-i3", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 25.0);
+      tl.fromTo(R + "#bu-dead", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 26.7);
+      window.__timelines["built"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,93 @@
+{
+ "voice": "af_heart (Kokoro-82M, on device, Apache-2.0)",
+ "note": "tts = text sent to the voice (respellings for pronunciation); text = caption text.",
+ "lines": [
+  {
+   "id": "hook1",
+   "text": "In a Fearless series, every champion picked by either team is gone for the rest of the series."
+  },
+  {
+   "id": "hook2",
+   "text": "By game four, both teams are drafting from shrinking pools. Coaches track that by hand, in the few minutes between games."
+  },
+  {
+   "id": "intro",
+   "text": "Fearless Ledger is draft prep for the coach or analyst getting ready for a best-of-three or best-of-five. It answers one question: what do they have left?"
+  },
+  {
+   "id": "scout1",
+   "text": "Start with the opponent scout. Here: LYON, over the last 180 days.",
+   "tts": "Start with the opponent scout. Here: Lee-on, over the last hundred and eighty days."
+  },
+  {
+   "id": "scout2",
+   "text": "Key reads put the strongest patterns in plain words. On blue side, they spend an early ban on Seraphine in 48% of games: 11 of 23. Every number shows its sample.",
+   "tts": "Key reads put the strongest patterns in plain words. On blue side, they spend an early ban on Seraphine in forty-eight percent of games. Eleven of twenty-three. Every number shows its sample."
+  },
+  {
+   "id": "scout3",
+   "text": "Champion pools list each player's games and win rate, and count their comfort picks: champions played three or more times."
+  },
+  {
+   "id": "scout4",
+   "text": "Then what they open with in game one, and what they save for the deciding games."
+  },
+  {
+   "id": "plan1",
+   "text": "Now the series planner. Load a real pro series: Cloud9 Kia against LYON, October 2026.",
+   "tts": "Now the series planner. Load a real pro series. Cloud Nine Kia against Lee-on, October twenty twenty-six."
+  },
+  {
+   "id": "plan2",
+   "text": "Before game two, the board uses only what was known before the series. Game one's ten picks are burned. Each player's comfort picks drop, and the board ranks five bans, each with the games behind it."
+  },
+  {
+   "id": "plan3",
+   "text": "Reveal game two. Three of their five picks were in that player's top three remaining, and Rumble was on the ban list.",
+   "tts": "Reveal game two. Three of their five picks were in that player's top three remaining. And Rumble was on the ban list."
+  },
+  {
+   "id": "plan4",
+   "text": "Step forward. Game three. Game four. The pools keep shrinking."
+  },
+  {
+   "id": "plan5",
+   "text": "By game five, forty champions are burned. Their top laner has no comfort picks left, and the bans move to what remains."
+  },
+  {
+   "id": "method1",
+   "text": "Does it work? First we checked the data: 569 multi-game series, zero repeat picks. Every one was played Fearless.",
+   "tts": "Does it work? First we checked the data. Five hundred sixty-nine multi-game series, zero repeat picks. Every one was played Fearless."
+  },
+  {
+   "id": "method2",
+   "text": "Then we replayed every series using only pre-series data, and held out 2026. Tracking burned champions lifts the top-three hit rate from 29.1 to 38.9%.",
+   "tts": "Then we replayed every series using only pre-series data, and held out twenty twenty-six. Tracking burned champions lifts the top-three hit rate from twenty-nine point one, to thirty-eight point nine percent."
+  },
+  {
+   "id": "method3",
+   "text": "Suggested bans catch a real pick in 66.4% of games, against 64.6% for banning the league's most-picked champions. That edge is small, and the board says so. The value is speed and evidence between games.",
+   "tts": "Suggested bans catch a real pick in sixty-six point four percent of games, against sixty-four point six for banning the league's most-picked champions. That edge is small, and the board says so. The value is speed, and evidence, between games."
+  },
+  {
+   "id": "built1",
+   "text": "How it was built: a Python pipeline over 745 series feeds, and a TypeScript board with no framework.",
+   "tts": "How it was built: a Python pipeline over seven hundred forty-five series feeds, and a TypeScript board with no framework."
+  },
+  {
+   "id": "built2",
+   "text": "JetBrains Junie wrote nine unit tests for the pipeline's aggregation and backtest code. We reviewed them, and all pass."
+  },
+  {
+   "id": "built3",
+   "text": "PyCharm inspections flagged values that could be None in the feed parser. We fixed them, and the re-run dropped type warnings from eight to one. WebStorm flagged dead CSS, which we removed.",
+   "tts": "PyCharm inspections flagged values that could be None, in the feed parser. We fixed them, and the re-run dropped type warnings from eight to one. WebStorm flagged dead C S S, which we removed."
+  },
+  {
+   "id": "close",
+   "text": "Fearless Ledger. Know what they have left. Built by Delvir.",
+   "tts": "Fearless Ledger. Know what they have left. Built by Delvir."
+  }
+ ],
+ "speed": 1.06
+}
