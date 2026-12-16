@@ -4,6 +4,8 @@ Draft prep for League of Legends best-of series played under Fearless rules.
 
 An entry by Delvir LLC to the Cloud9 x JetBrains "Sky's The Limit" hackathon, **Category 2: Macro Scouting & Draft Management**.
 
+Demo video: https://youtu.be/IjcXb0IgISY
+
 ## The problem
 
 Under Fearless Draft, a champion picked by either team is locked out for the rest of the series. By game 3, 4 or 5, both teams are drafting from shrinking pools. Coaches track this by hand in spreadsheets: who has played what, what is already gone, and what the opponent still has left. It is slow, and it is easy to get wrong between games.

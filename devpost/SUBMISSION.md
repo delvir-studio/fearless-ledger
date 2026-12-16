@@ -23,11 +23,11 @@ TypeScript, Vite, Python, zstandard, Vitest, PyCharm, WebStorm, Junie CLI, Claud
 ## Try it out
 
 - Demo: https://fearless-ledger.vercel.app (judge access code in the testing instructions)
-- Code: https://github.com/<delvir-org>/fearless-ledger (to be made public by the owner before submitting)
+- Code: https://github.com/delvir-studio/fearless-ledger
 
 ## Video
 
-File: `video/out/fearless-ledger-demo.mp4` (2:48, 1920x1080, English narration, built from `video/`; the MP4 is not in git). Upload to YouTube as **Public**, then paste the link into the Devpost "Video demo link" field. Captions: upload `video/captions.srt` (English) in YouTube Studio > Subtitles.
+File: `video/out/fearless-ledger-demo.mp4` (2:48, 1920x1080, English narration, built from `video/`; the MP4 is not in git). Published on YouTube (Public, English captions): https://youtu.be/IjcXb0IgISY . Paste into the Devpost "Video demo link" field. Captions: upload `video/captions.srt` (English) in YouTube Studio > Subtitles.
 
 ### YouTube title
 
@@ -111,7 +111,7 @@ In pro play, the meta explains a lot of picks. Player comfort adds signal on top
 
 ## Bonus prize: Best AI-Powered Workflow Story
 
-Link: `AI_SHOWCASE.md` in the public repo (https://github.com/<delvir-org>/fearless-ledger/blob/main/AI_SHOWCASE.md)
+Link: `AI_SHOWCASE.md` in the public repo (https://github.com/delvir-studio/fearless-ledger/blob/main/AI_SHOWCASE.md)
 
 ## Testing instructions (judges-only field)
 
