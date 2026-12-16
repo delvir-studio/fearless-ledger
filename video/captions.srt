@@ -214,13 +214,13 @@ WebStorm flagged dead
 CSS, which we removed.
 
 48
-00:02:40,130 --> 00:02:41,420
+00:02:40,130 --> 00:02:41,710
 Fearless Ledger.
 
 49
-00:02:41,420 --> 00:02:42,540
-Know what they have left.
+00:02:41,710 --> 00:02:43,400
+Draft the series, not just the game.
 
 50
-00:02:42,540 --> 00:02:43,480
+00:02:43,400 --> 00:02:44,290
 Built by Delvir.

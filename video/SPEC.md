@@ -2,7 +2,7 @@
 
 GOAL:    a coach or analyst (and a judge) sees the board work end to end on a real pro series and trusts the numbers because every one shows its sample.
 OUTPUT:  HyperFrames, 1920 x 1080, 30 fps, MP4. Public on YouTube. Under 3:00.
-TIME:    166.9 s (voice is the clock: `timing.json`, built by `timing.py` from `assets/voice/*.wav`).
+TIME:    167.7 s (voice is the clock: `timing.json`, built by `timing.py` from `assets/voice/*.wav`).
 LOOK:    the app's own ledger medium (web/public/tokens.css). Ground #0e0f12 flat, no texture, no vignette, no glow.
          Ink #f4f2ee; muted #a3a7af; line #2b2d33; accent #ff6a1f only on what burns, what is left and the one number per shot.
          Display Anton 400 uppercase (52-200 px, tracking 0); text Barlow Condensed 500/600/700 (28-52 px); mono for real terminal/report lines (26-30 px).
@@ -14,7 +14,7 @@ SHOTS:   hook 0-13.9 (chips fill five game columns and burn; counter 0 -> 40) | 
          | scout 24.2-54.4 (select, key read + sample, pools + comfort count, opens with / saves for later)
          | planner 54.4-93.2 (Next game click, burned G1, comfort left, five bans, Reveal game 2 hits, steps to game 5, 0 of 4 left, bans move)
          | method 93.2-130.5 (569 series / 0 repeats, backtest table, bars 29.1 vs 38.9 and 66.4 vs 64.6 drawn to one scale, "small edge")
-         | built 130.5-159.5 (pipeline ledger, Junie test run output, inspection before/after) | close 159.5-166.9 (lockup, URL, Delvir).
+         | built 130.5-159.5 (pipeline ledger, Junie test run output, inspection before/after) | close 159.5-167.7 (wordmark, "Draft the series, not just the game.", URL, Delvir).
 SOUND:   narration only (Kokoro af_heart, on device). No music. Pixabay-licensed clicks on real clicks, whooshes on cuts, pops on number landings.
 BANNED:  dark void with floating small type; glow; gradients; glass; three cards in a row; title over dimmed screenshot; logos of any third party
          (no game, league, team, data-provider or IDE logos); the access code; invented UI; numbers not on the Method screen or in the repo.

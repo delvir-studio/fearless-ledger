@@ -33,7 +33,7 @@
   {
    "id": "close",
    "start": 159.53,
-   "dur": 7.35
+   "dur": 8.16
   }
  ],
  "lines": [
@@ -168,8 +168,8 @@
    "scene": "close",
    "start": 160.13,
    "local": 0.6,
-   "dur": 3.35
+   "dur": 4.16
   }
  ],
- "total": 166.88
+ "total": 167.69
 }

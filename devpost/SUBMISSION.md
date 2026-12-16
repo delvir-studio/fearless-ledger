@@ -10,7 +10,7 @@ Fearless Ledger
 
 ## Tagline (short)
 
-Know what they have left. Opponent scouting and a game-by-game Fearless board for best-of series.
+Draft the series, not just the game. Opponent scouting and a game-by-game Fearless board for best-of series.
 
 ## Category
 
@@ -27,15 +27,15 @@ TypeScript, Vite, Python, zstandard, Vitest, PyCharm, WebStorm, Junie CLI, Claud
 
 ## Video
 
-File: `video/out/fearless-ledger-demo.mp4` (2:47, 1920x1080, English narration, built from `video/`; the MP4 is not in git). Upload to YouTube as **Public**, then paste the link into the Devpost "Video demo link" field. Captions: upload `video/captions.srt` (English) in YouTube Studio > Subtitles.
+File: `video/out/fearless-ledger-demo.mp4` (2:48, 1920x1080, English narration, built from `video/`; the MP4 is not in git). Upload to YouTube as **Public**, then paste the link into the Devpost "Video demo link" field. Captions: upload `video/captions.srt` (English) in YouTube Studio > Subtitles.
 
 ### YouTube title
 
-Fearless Ledger: draft prep for Fearless best-of series (scouting + series planner demo)
+Fearless Ledger: draft the series, not just the game (Fearless draft prep demo)
 
 ### YouTube description
 
-Under Fearless Draft, every champion picked in a series is gone for the rest of it. Fearless Ledger is draft prep for the coach or analyst getting ready for a best-of-3 or best-of-5: it answers "what do they have left?"
+Draft the series, not just the game. Under Fearless Draft, every champion picked in a series is gone for the rest of it. Fearless Ledger is draft prep for the coach or analyst getting ready for a best-of-3 or best-of-5: it answers "what do they have left?"
 
 In this demo:
 0:00 The problem: every pick burns
