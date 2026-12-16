@@ -63,3 +63,5 @@ scripts/              data fetch, data build, deploy bundle, screenshots
 Deploys are built on this machine and uploaded as a prebuilt bundle. The hosted site sends a strict Content-Security-Policy (no inline scripts or styles), HSTS, `X-Frame-Options: DENY`, `nosniff`, `no-referrer` and a locked-down Permissions-Policy. It sets no cookies, has no accounts, no forms beyond the access code and no analytics. The access code is kept in the browser tab's session storage only. The host keeps its standard request logs.
 
 See `METHODOLOGY.md` for the statistics, `AI_SHOWCASE.md` for how the board was built with AI and JetBrains tools, and `devpost/SUBMISSION.md` for the submission text.
+
+JetBrains tools: PyCharm and WebStorm inspections, and Junie, which wrote the pipeline aggregation tests (`pipeline/tests/test_aggregate.py`, 13 tests). Details in `AI_SHOWCASE.md`.

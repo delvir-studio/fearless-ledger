@@ -57,7 +57,7 @@ Fearless Draft changed series prep. A champion picked by either team is gone for
 
 - **PyCharm 2026.3.1:** headless inspections on the pipeline found possible `None` values passed into the feed parser and an unchecked import in the tests; we fixed them and re-ran (reports in `docs/jetbrains/`). The PyCharm formatter formatted the pipeline.
 - **WebStorm 2026.3.1:** headless inspections on the board's TypeScript, CSS and HTML found dead CSS rules, which we removed.
-- **Junie CLI:** installed with project guidelines (`.junie/guidelines.md`) that encode the data rules and checks.
+- **Junie CLI:** installed with project guidelines (`.junie/guidelines.md`) that encode the data rules and checks. We ran it on the pipeline: it wrote 13 unit tests (`pipeline/tests/test_aggregate.py`) for series grouping, team windows, the backtest and the Fearless check, using small synthetic games and no GRID data. We reviewed them and all pass.
 - `.idea/` and `.junie/` are committed as evidence.
 
 ### Methodology write-up
