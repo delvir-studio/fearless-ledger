@@ -22,8 +22,10 @@ export interface TeamWindow {
   blue: [number, number];
   red: [number, number];
   patches: string[];
-  firstPickBlue: Top;
-  redOpeners: Top;
+  /** Pick 1, over games where this team made the first pick of the draft (either side). */
+  firstPick: Top;
+  /** Picks 2–3, over games where the other team made the first pick. */
+  secondPick: Top;
   phase1Bans: { blue: Top; red: Top };
   bansAgainst: Top;
   byGame: Record<"1" | "2" | "3+", Top>;
@@ -80,6 +82,13 @@ export interface Backtest {
   ban5Popular: number;
 }
 
+/** What the backtest's player check counts, and the words shown for it. Built by the pipeline. */
+export interface PickCheck {
+  top: number;
+  minGames: number;
+  label: string;
+}
+
 export interface Scout {
   meta: {
     built: string;
@@ -94,6 +103,9 @@ export interface Scout {
     metaDays: number;
     metaWeight: number;
     homeTeam: string;
+    /** Per year: [games where blue side made pick 1, games]. */
+    firstPickBlue: Record<string, [number, number]>;
+    pickCheck: PickCheck;
     fearless: { multiGameSeries: number; seriesWithRepeatPick: number };
     backtest: { tuned: Backtest; holdout: Backtest };
   };

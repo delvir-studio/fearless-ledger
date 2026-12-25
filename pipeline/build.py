@@ -11,6 +11,7 @@ import argparse
 import json
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
+from itertools import permutations
 from pathlib import Path
 
 HOME_TEAM = "47351"  # Cloud9 Kia
@@ -23,6 +24,17 @@ META_WEIGHT = 2.0  # picked on 2025 series from {0, 0.5, 1, 2}; 2026 held out
 META_TOP = 40
 TOP_N = 12
 MIN_TEAM_GAMES = 4
+FULL_DRAFT_MIN = 18  # recorded draft actions a game needs before it is kept
+ROLE_CHECK_MIN = 10  # games with a role before a player enters the role consistency check
+
+# The backtest's player check: which champions count, and the words shown for it. The board and
+# METHODOLOGY.md show this label; tests hold the label, the numbers in it and the selection together.
+# min_games is 1, so this is NOT the comfort pick rule (COMFORT_MIN games).
+PICK_CHECK = {
+    "top": 3,
+    "minGames": 1,
+    "label": "Player's pick was in their top 3 most-played champions still available",
+}
 
 
 # ---------------------------------------------------------------- shared model
@@ -38,6 +50,12 @@ def remaining_pool(pool: dict[str, list[int]], burned: set[str]) -> list[tuple[s
 
 def depth(pool: dict[str, list[int]], burned: set[str]) -> int:
     return sum(1 for _, g, _ in remaining_pool(pool, burned) if g >= COMFORT_MIN)
+
+
+def top_available(pool: dict[str, list[int]], burned: set[str]) -> list[str]:
+    """The champions PICK_CHECK describes: a player's most-played ones that are still available."""
+    rows = [c for c, g, _ in remaining_pool(pool, burned) if g >= PICK_CHECK["minGames"]]
+    return rows[:PICK_CHECK["top"]]
 
 
 def ban_scores(players: list[dict], burned: set[str], meta: dict[str, float] | None = None) -> list[dict]:
@@ -124,6 +142,28 @@ class History:
         c = self.roles.get(pid)
         return c.most_common(1)[0][0] if c else None
 
+    def lineup_roles(self, pids: list[str]) -> dict[str, str | None]:
+        """Roles for players who play together. Two of them cannot share a role.
+
+        Each player gets their most common role unless a teammate has the stronger claim to it (a
+        jungler who moved to support when a new jungler joined). The lineup with the highest total
+        share of games per role wins; nobody gets a role they have never played.
+        """
+        usual = {pid: self.role(pid) for pid in pids}
+        known = [pid for pid in pids if usual[pid]]
+        if len(set(usual[pid] for pid in known)) == len(known) or len(known) > len(ROLES):
+            return usual
+        best, best_score = None, 0.0
+        for roles in permutations(ROLES, len(known)):
+            share = [self.roles[pid][r] / sum(self.roles[pid].values()) for pid, r in zip(known, roles)]
+            if all(share) and sum(share) > best_score + 1e-9:
+                best, best_score = roles, sum(share)
+        return usual if best is None else {**usual, **dict(zip(known, best))}
+
+    def role_check(self) -> dict:
+        shares = [max(c.values()) / sum(c.values()) for c in self.roles.values() if sum(c.values()) >= ROLE_CHECK_MIN]
+        return {"players": len(shares), "share": round(sum(shares) / len(shares), 3) if shares else 0.0}
+
 
 def series_groups(games: list[dict]) -> dict[str, list[dict]]:
     out: dict[str, list[dict]] = defaultdict(list)
@@ -135,7 +175,53 @@ def series_groups(games: list[dict]) -> dict[str, list[dict]]:
 
 
 def picks_of(g: dict, team: str | None = None) -> list[dict]:
-    return [a for a in g["draft"] if a["type"] == "pick" and (team is None or a["team"] == team)]
+    """Picks in draft order."""
+    picks = [a for a in g["draft"] if a["type"] == "pick" and (team is None or a["team"] == team)]
+    return sorted(picks, key=lambda a: a["seq"])
+
+
+def first_pick_team(g: dict) -> str | None:
+    """The team that made pick 1, read from the draft record. Never inferred from side."""
+    picks = picks_of(g)
+    return picks[0]["team"] if picks else None
+
+
+def settle_lineup(team: dict, draft_picks: list[str]) -> tuple[dict, Counter]:
+    """Resolve players the feed lists without a champion, using the team's own draft picks.
+
+    - all picks are accounted for by five other players: this player was listed but did not play. Removed.
+    - one player and one pick are left over: that is their champion. Filled in.
+    - anything else: left blank, and the board shows it as unknown.
+    """
+    blank = [p for p in team["players"] if not p["champ"]]
+    if not blank:
+        return team, Counter()
+    named = [p for p in team["players"] if p["champ"]]
+    left = list((Counter(draft_picks) - Counter(p["champ"] for p in named)).elements())
+    if not left and len(named) == 5:
+        return {**team, "players": named}, Counter(notPlayed=len(blank))
+    if len(blank) == 1 and len(left) == 1 and len(named) == 4:
+        players = [p if p["champ"] else {**p, "champ": left[0]} for p in team["players"]]
+        return {**team, "players": players}, Counter(filled=1)
+    return team, Counter(unknown=len(blank))
+
+
+def settle_game(g: dict) -> tuple[dict, Counter]:
+    counts, teams = Counter(), []
+    for t in g["teams"]:
+        settled, c = settle_lineup(t, [a["champ"] for a in picks_of(g, t["id"])])
+        teams.append(settled)
+        counts += c
+    return {**g, "teams": teams}, counts
+
+
+def records_agree(g: dict) -> bool:
+    """False when a player is listed on a champion the draft gives to the other team, or to nobody."""
+    for t in g["teams"]:
+        listed = Counter(p["champ"] for p in t["players"] if p["champ"])
+        if listed - Counter(a["champ"] for a in picks_of(g, t["id"])):
+            return False
+    return True
 
 
 def bans_of(g: dict, team: str | None = None) -> list[dict]:
@@ -150,8 +236,8 @@ def team_window(team_id: str, games: list[dict], hist: History, start: datetime 
         return None
     series = series_groups(mine)
     res = Counter()
-    first_pick_blue, first_pick_blue_w = Counter(), Counter()
-    red_open, red_open_w = Counter(), Counter()
+    first_pick, first_pick_w = Counter(), Counter()
+    second_pick, second_pick_w = Counter(), Counter()
     p1_bans = {"blue": Counter(), "red": Counter()}
     bans_all, bans_against = Counter(), Counter()
     picked, banned = Counter(), Counter()
@@ -168,14 +254,16 @@ def team_window(team_id: str, games: list[dict], hist: History, start: datetime 
         my_picks = picks_of(g, team_id)
         my_bans = bans_of(g, team_id)
         their_bans = [a for a in bans_of(g) if a["team"] != team_id]
-        if my_picks:
-            if side == "blue":
-                first_pick_blue[my_picks[0]["champ"]] += 1
-                first_pick_blue_w[my_picks[0]["champ"]] += int(me["won"])
-            else:
-                for a in my_picks[:2]:
-                    red_open[a["champ"]] += 1
-                    red_open_w[a["champ"]] += int(me["won"])
+        opener = first_pick_team(g)
+        if opener == team_id:
+            res["first_pick_games"] += 1
+            first_pick[my_picks[0]["champ"]] += 1
+            first_pick_w[my_picks[0]["champ"]] += int(me["won"])
+        elif opener:  # the other team made pick 1, so this team's first two are picks 2-3 of the draft
+            res["second_pick_games"] += 1
+            for a in my_picks[:2]:
+                second_pick[a["champ"]] += 1
+                second_pick_w[a["champ"]] += int(me["won"])
         for a in my_bans[:3]:
             p1_bans[side][a["champ"]] += 1
         for a in my_bans:
@@ -197,6 +285,7 @@ def team_window(team_id: str, games: list[dict], hist: History, start: datetime 
     # current roster = the five players of the team's latest game
     last = mine[-1]
     roster_ids = [p["id"] for p in next(t for t in last["teams"] if t["id"] == team_id)["players"]]
+    lineup = hist.lineup_roles(roster_ids)
     end = None
     roster = []
     for pid in roster_ids:
@@ -208,7 +297,7 @@ def team_window(team_id: str, games: list[dict], hist: History, start: datetime 
             {
                 "id": pid,
                 "name": hist.names.get(pid, pid),
-                "role": hist.role(pid),
+                "role": lineup[pid],
                 "teamGames": team_games,
                 "games": sum(g for _, g, _ in rows),
                 "pool": [[c, g, w] for c, g, w in rows],
@@ -255,8 +344,8 @@ def team_window(team_id: str, games: list[dict], hist: History, start: datetime 
         "blue": [res["blue_games"], res["blue_wins"]],
         "red": [res["red_games"], res["red_wins"]],
         "patches": sorted({g["patch"] for g in mine if g["patch"]}, key=lambda p: [int(x) for x in p.split(".")]),
-        "firstPickBlue": {"n": res["blue_games"], "top": top(first_pick_blue, first_pick_blue_w, 8)},
-        "redOpeners": {"n": res["red_games"], "top": top(red_open, red_open_w, 8)},
+        "firstPick": {"n": res["first_pick_games"], "top": top(first_pick, first_pick_w, 8)},
+        "secondPick": {"n": res["second_pick_games"], "top": top(second_pick, second_pick_w, 8)},
         "phase1Bans": {
             "blue": {"n": res["blue_games"], "top": top(p1_bans["blue"], None, 8)},
             "red": {"n": res["red_games"], "top": top(p1_bans["red"], None, 8)},
@@ -291,13 +380,16 @@ class Meta:
         return {k: round(v / n, 4) for k, v in ranked}, n
 
 
-def backtest(games: list[dict], hist: History, meta: Meta) -> dict:
+def backtest(games: list[dict], hist: History, meta: Meta, unscored: list[dict] | None = None) -> dict:
     """Replay every multi-game series using only what was known before it started.
+
+    unscored: games whose records conflict. They are not checked, but their picks still burn.
 
     Weights were chosen on 2025 series; 2026 series are reported separately as a holdout.
     """
     hits: dict[str, Counter] = {"2025": Counter(), "2026": Counter()}
-    for sid, gs in series_groups(games).items():
+    skip = {(g["series"], g["number"]) for g in unscored or []}
+    for sid, gs in series_groups(games + (unscored or [])).items():
         if len(gs) < 2:
             continue
         t0 = ts(gs[0])
@@ -306,19 +398,17 @@ def backtest(games: list[dict], hist: History, meta: Meta) -> dict:
         rates, _ = meta.before(t0)
         burned: set[str] = set()
         for g in gs:
-            if g["number"] >= 2:
+            if g["number"] >= 2 and (g["series"], g["number"]) not in skip:
                 for t in g["teams"]:
                     players = [{"name": p["name"], "pool": hist.pool(p["id"], start, t0), "champ": p["champ"]} for p in
                                t["players"]]
-                    actual: set[str] = {p["champ"] for p in t["players"]}
+                    actual: set[str] = {p["champ"] for p in t["players"] if p["champ"]}
                     for p in players:
-                        if not p["pool"]:
+                        if not p["pool"] or not p["champ"]:
                             continue
                         h["player_n"] += 1
-                        aware = [c for c, _, _ in remaining_pool(p["pool"], burned)][:3]
-                        naive = [c for c, _, _ in remaining_pool(p["pool"], set())][:3]
-                        h["player_aware"] += int(p["champ"] in aware)
-                        h["player_naive"] += int(p["champ"] in naive)
+                        h["player_aware"] += int(p["champ"] in top_available(p["pool"], burned))
+                        h["player_naive"] += int(p["champ"] in top_available(p["pool"], set()))
                     model = {r["champ"] for r in ban_scores(players, burned, rates)[:5]}
                     comfort = {r["champ"] for r in ban_scores(players, burned)[:5]}
                     popular = set([c for c in rates if c not in burned][:5])
@@ -355,11 +445,12 @@ def replays(games: list[dict], hist: History, meta: Meta) -> list[dict]:
         rates, meta_n = meta.before(t0)
         as_of = {}
         for t in gs[0]["teams"]:
+            lineup = hist.lineup_roles([p["id"] for p in t["players"]])
             as_of[t["id"]] = [
                 {
                     "id": p["id"],
                     "name": p["name"],
-                    "role": hist.role(p["id"]),
+                    "role": lineup[p["id"]],
                     "pool": [[c, g, w] for c, g, w in remaining_pool(hist.pool(p["id"], start, t0), set())],
                 }
                 for p in t["players"]
@@ -410,8 +501,43 @@ def fearless_check(games: list[dict]) -> dict:
     return {"multiGameSeries": multi, "seriesWithRepeatPick": repeated}
 
 
-def build(games: list[dict]) -> dict:
-    games = [g for g in games if len(g["draft"]) >= 18]
+def first_pick_check(games: list[dict]) -> dict:
+    """Per year: [games where blue side made pick 1, games]. Side does not decide the draft order."""
+    out: dict[str, list[int]] = {}
+    for g in games:
+        side = {t["id"]: t["side"] for t in g["teams"]}
+        row = out.setdefault(str(ts(g).year), [0, 0])
+        row[0] += int(side.get(first_pick_team(g)) == "blue")
+        row[1] += 1
+    return out
+
+
+def usable(finished: list[dict]) -> tuple[list[dict], list[dict], dict]:
+    """Split finished games into (used, conflicting) and count what was kept, fixed or left out."""
+    full = [g for g in finished if len(g["draft"]) >= FULL_DRAFT_MIN]
+    games, conflicting, lineups = [], [], Counter()
+    for g in full:
+        settled, counts = settle_game(g)
+        if records_agree(settled):
+            games.append(settled)
+            lineups += counts
+        else:
+            conflicting.append(g)
+    return games, conflicting, {
+        "finished": len(finished),
+        "noDraft": len(finished) - len(full),
+        "fullDraft": len(full),
+        "fullDraftSeries": len({g["series"] for g in full}),
+        "flagOff": sum(not g.get("valid", True) for g in full),
+        "conflicting": len(conflicting),
+        "listedNotPlayed": lineups["notPlayed"],
+        "championFilled": lineups["filled"],
+        "championUnknown": lineups["unknown"],
+    }
+
+
+def build(finished: list[dict], feeds: int | None = None) -> dict:
+    games, conflicting, coverage = usable(finished)
     hist = History(games)
     meta = Meta(games)
     teams = {}
@@ -457,14 +583,18 @@ def build(games: list[dict]) -> dict:
             "metaDays": META_DAYS,
             "metaWeight": META_WEIGHT,
             "homeTeam": HOME_TEAM,
-            "fearless": fearless_check(games),
-            "backtest": backtest(games, hist, meta),
+            "coverage": {"feeds": feeds, **coverage},
+            "firstPickBlue": first_pick_check(games),
+            "roleCheck": hist.role_check(),
+            "fearless": fearless_check(games + conflicting),
+            "pickCheck": PICK_CHECK,
+            "backtest": backtest(games, hist, meta, conflicting),
         },
         "champions": sorted({p["champ"] for g in games for t in g["teams"] for p in t["players"] if p["champ"]}
                             | {a["champ"] for g in games for a in g["draft"] if a["champ"]}),
         "teams": team_out,
         "replays": [dict(r, teams=[dict(t, name=names.get(t["id"], t["name"])) for t in r["teams"]]) for r in
-                    replays(games, hist, meta)],
+                    replays([g for g in games if g["series"] not in {c["series"] for c in conflicting}], hist, meta)],
     }
 
 
@@ -473,12 +603,14 @@ def main() -> int:
     ap.add_argument("--games", default="data/derived/games.json")
     ap.add_argument("--out", default="data/derived/scout.json")
     a = ap.parse_args()
-    games = json.loads(Path(a.games).read_text(encoding="utf-8"))["games"]
-    out = build(games)
+    extracted = json.loads(Path(a.games).read_text(encoding="utf-8"))
+    out = build(extracted["games"], extracted.get("feeds"))
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
     m = out["meta"]
     print(f"teams {len(out['teams'])}, replays {len(out['replays'])}, games {m['games']}, series {m['series']}")
+    print("coverage", m["coverage"])
+    print("blue made pick 1, by year", m["firstPickBlue"])
     print("fearless", m["fearless"])
     print("backtest", m["backtest"])
     return 0

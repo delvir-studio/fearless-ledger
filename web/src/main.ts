@@ -3,7 +3,7 @@ import { loadData, type LoadResult } from "./data";
 import type { Scout, Team } from "./types";
 import { clear, fmtDate, h, hideTip } from "./ui";
 import { renderMethod } from "./views/method";
-import { manualStep, renderPlanner, type ManualGame, type PlanState } from "./views/planner";
+import { manualStep, parseStep, renderPlanner, type ManualGame, type PlanState } from "./views/planner";
 import { renderScout } from "./views/scout";
 
 type View = "scout" | "planner" | "method";
@@ -55,7 +55,7 @@ function readHash(): AppState {
   const series = seriesParam === "none" ? null : seriesParam && data.replays.some((r) => r.series === seriesParam) ? seriesParam : defaultReplay(us, them);
   const replay = data.replays.find((r) => r.series === series);
   const maxStep = replay ? Math.min(replay.games.length, 4) : 4;
-  const step = Math.max(0, Math.min(maxStep, Number(q.get("step") ?? (replay ? Math.min(replay.games.length, 4) : 0)) || 0));
+  const step = parseStep(q.get("step"), maxStep, replay ? maxStep : 0);
   return {
     view,
     us,

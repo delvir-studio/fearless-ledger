@@ -60,7 +60,7 @@ Fearless Draft changed series prep. A champion picked by either team is gone for
 
 ### What it does
 
-**Opponent scout.** Pick a team. For each player: champion pool with games and win rate, and a count of comfort picks (3+ games). For the team: first pick on blue, opening picks on red, first bans by side, picks by game number (game 1, game 2, games 3–5), what they open with and what they save for late games, priority champions, and what other teams ban against them. A "Key reads" strip says the strongest patterns in words, for example "On blue side they spend an early ban on Seraphine in 48% of games (11 of 23)." Every number shows its sample.
+**Opponent scout.** Pick a team. For each player: champion pool with games and win rate, and a count of comfort picks (3+ games). For the team: what they take with first pick, what they take when picking second, first bans by side, picks by game number (game 1, game 2, games 3–5), what they open with and what they save for late games, priority champions, and what other teams ban against them. A "Key reads" strip says the strongest patterns in words, for example "On blue side they spend an early ban on Seraphine in 48% of games (11 of 23)." Every number shows its sample.
 
 **Fearless series planner.** A board for games 1–5. Picks by either team are marked burned. The board updates each opponent player's comfort picks left and ranks bans for the next game, each with the games behind it. Load a real Cloud9 Kia series and step through it: before each game you see the plan built only from what was known before the series. Then reveal the real game and see which of the opponent's picks the plan caught, and whether Cloud9 banned the same champions. Or plan a series by hand.
 
@@ -83,7 +83,7 @@ Fearless Draft changed series prep. A champion picked by either team is gone for
 
 ### Methodology write-up
 
-We scout from stage games only. A comfort pick is a champion a player has played 3+ times in the window. Under Fearless, every pick burns for the series, so the planner removes burned champions from each opponent player's pool and ranks bans by how much of a player's play a champion covers, raised when that player has few comfort picks left, plus a weight for what the whole league is picking in the last 60 days. We tested this on every multi-game series in the data, using only pre-series information. On held-out 2026 series, the opponent's actual pick was in our top 3 remaining comfort picks 38.9% of the time (29.1% if you ignore what was burned), and at least one of our 5 suggested bans matched a real pick in 66.4% of games (64.6% for banning the league's most-picked champions). Full details: `METHODOLOGY.md`.
+We scout from stage games only. A comfort pick is a champion a player has played 3+ times in the window. Under Fearless, every pick burns for the series, so the planner removes burned champions from each opponent player's pool and ranks bans by how much of a player's play a champion covers, raised when that player has few comfort picks left, plus a weight for what the whole league is picking in the last 60 days. We tested this on every multi-game series in the data, using only pre-series information. On held-out 2026 series, a player's actual pick was in their top 3 most-played champions still available 39.0% of the time (29.2% if you ignore what was burned), and at least one of our 5 suggested bans matched a real pick in 66.6% of games (64.6% for banning the league's most-picked champions). Full details: `METHODOLOGY.md`.
 
 ### Challenges we ran into
 
@@ -99,7 +99,7 @@ We scout from stage games only. A comfort pick is a champion a player has played
 
 ### What we learned
 
-In pro play, the meta explains a lot of picks. Player comfort adds signal on top, and Fearless bookkeeping adds a lot more as a series goes long.
+In pro play, the meta explains a lot of picks. What each player has played adds signal on top, and Fearless bookkeeping adds a lot more as a series goes long.
 
 ### What's next
 

@@ -3,7 +3,7 @@ import { fmtDate, h } from "../ui";
 
 const p = (x: number) => `${(x * 100).toFixed(1)}%`;
 
-function backtestTable(t: Backtest, h2: Backtest): HTMLElement {
+function backtestTable(t: Backtest, h2: Backtest, pickLabel: string): HTMLElement {
   const row = (label: string, a: string, b: string) => h("tr", {}, h("td", {}, label), h("td", { class: "r" }, a), h("td", { class: "r" }, b));
   return h(
     "table",
@@ -12,10 +12,10 @@ function backtestTable(t: Backtest, h2: Backtest): HTMLElement {
     h(
       "tbody",
       {},
-      row("Player's pick was in their top 3 remaining comfort picks", p(t.top3Aware), p(h2.top3Aware)),
+      row(pickLabel, p(t.top3Aware), p(h2.top3Aware)),
       row("Same, ignoring what was burned", p(t.top3Naive), p(h2.top3Naive)),
       row("Opponent picked one of our 5 suggested bans", p(t.ban5Model), p(h2.ban5Model)),
-      row("Same, comfort only (no league pick rate)", p(t.ban5Comfort), p(h2.ban5Comfort)),
+      row("Same, player pools only (no league pick rate)", p(t.ban5Comfort), p(h2.ban5Comfort)),
       row("Same, 5 most-picked champions in the league", p(t.ban5Popular), p(h2.ban5Popular)),
       row("Sample: player picks / team games", `${t.playerPicks.toLocaleString()} / ${t.teamGames.toLocaleString()}`, `${h2.playerPicks.toLocaleString()} / ${h2.teamGames.toLocaleString()}`),
     ),
@@ -25,6 +25,7 @@ function backtestTable(t: Backtest, h2: Backtest): HTMLElement {
 export function renderMethod(root: HTMLElement, data: Scout): void {
   const m = data.meta;
   const bt = m.backtest;
+  const sides = Object.entries(m.firstPickBlue).map(([year, [k, n]]) => `${k.toLocaleString()} of ${n.toLocaleString()} games in ${year}`).join(" and ");
   root.append(
     h(
       "article",
@@ -51,10 +52,10 @@ export function renderMethod(root: HTMLElement, data: Scout): void {
       h(
         "p",
         {},
-        "First pick on blue is the team's first pick when they hold the first pick of the draft. Opening picks on red are the team's first two picks on red side. First bans are the team's first three bans. Game number buckets split picks into game 1, game 2 and games 3–5. 'Saves for later' lists champions picked at a higher rate in games 3–5 than in game 1 (at least 2 late picks).",
+        `First pick and picking second come from the draft record of each game, not from the side: blue side had first pick in ${sides}. First pick is what the team takes with pick 1. Picking second is what it takes with picks 2 and 3 when the other team has first pick. First bans are the team's first three bans. Game number buckets split picks into game 1, game 2 and games 3–5. 'Saves for later' lists champions picked at a higher rate in games 3–5 than in game 1 (at least 2 late picks).`,
       ),
       h("h3", {}, "Suggested bans"),
-      h("div", { class: "formula" }, `score(champion) = sum over their players of  share × urgency × form\n                  + ${m.metaWeight} × league pick rate\n\nshare    = player's games on it ÷ player's games in the window\nurgency  = 1 + 2 ÷ (1 + comfort picks the player still has)\nform     = 0.75 + 0.5 × (wins + 1) ÷ (games + 2)\nleague   = share of pro games in the last ${m.metaDays} days where it was picked\n\nA champion needs ${m.candidateMin}+ games from a player to count. Burned champions are removed.`),
+      h("div", { class: "formula" }, `score(champion) = sum over their players of  share × urgency × form\n                  + ${m.metaWeight} × league pick rate\n\nshare    = player's games on it ÷ player's games in the window\nurgency  = 1 + 2 ÷ (1 + comfort picks the player still has)\nform     = 0.75 + 0.5 × (wins + 1) ÷ (games + 2)\nleague   = share of pro games in this dataset in the last ${m.metaDays} days where it was picked\n\nA champion needs ${m.candidateMin}+ games from a player to count. Burned champions are removed.`),
       h(
         "p",
         {},
@@ -66,11 +67,11 @@ export function renderMethod(root: HTMLElement, data: Scout): void {
         {},
         `We replayed every series in the data. Before each of games 2–5, we built the plan from what was known before the series started, then checked what the opponent actually picked. The weight on league pick rate (${m.metaWeight}) was chosen on 2025 series only; 2026 series were held out.`,
       ),
-      backtestTable(bt.tuned, bt.holdout),
+      backtestTable(bt.tuned, bt.holdout, m.pickCheck.label),
       h(
         "p",
         {},
-        `Removing burned champions lifts the top-3 hit rate from ${p(bt.holdout.top3Naive)} to ${p(bt.holdout.top3Aware)} on held-out games. The ban list catches at least one real pick in ${p(bt.holdout.ban5Model)} of held-out games, a little better than banning the league's most-picked champions (${p(bt.holdout.ban5Popular)}). Treat the list as a starting point for the coach, not an answer.`,
+        `Removing burned champions lifts the hit rate of a player's top ${m.pickCheck.top} most-played champions from ${p(bt.holdout.top3Naive)} to ${p(bt.holdout.top3Aware)} on held-out games. The ban list catches at least one real pick in ${p(bt.holdout.ban5Model)} of held-out games, a little better than banning the league's most-picked champions (${p(bt.holdout.ban5Popular)}). Treat the list as a starting point for the coach, not an answer.`,
       ),
       h("h3", {}, "Limits"),
       h(

@@ -16,7 +16,7 @@ A coach or analyst preparing a best-of-3 or best-of-5, and using the break betwe
 
 ## What it does
 
-1. **Opponent scout.** Pick a team. See each player's champion pool (games and win rate per champion, with comfort picks counted), first picks and first bans by side, what they open with in game 1, what they save for games 3–5, their priority champions, and what other teams ban against them. A "Key reads" strip states the strongest patterns in plain words. Every number shows its sample size.
+1. **Opponent scout.** Pick a team. See each player's champion pool (games and win rate per champion, with comfort picks counted), what they take with first pick and when picking second, first bans by side, what they open with in game 1, what they save for games 3–5, their priority champions, and what other teams ban against them. A "Key reads" strip states the strongest patterns in plain words. Every number shows its sample size.
 2. **Fearless series planner.** A board for games 1–5. As champions are picked by either team, they are marked burned. The board updates each opponent player's remaining comfort picks and ranks bans for the next game, each with the games behind it. Load a real Cloud9 Kia series and step through it game by game, or reveal what the opponent really picked and see whether the plan would have caught it. Or plan by hand: type each game's picks.
 3. **Method.** How every number is computed, the Fearless check on the data, the ban formula, a backtest on held-out 2026 series, and the limits.
 
