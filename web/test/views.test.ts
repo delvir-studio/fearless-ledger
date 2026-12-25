@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import type { Replay, RosterPlayer, Scout, Team, TeamWindow } from "../src/types";
-import { readMatchup } from "../src/route";
+import { emptyManual, parseView, readMatchup, stateFromHash, type AppState } from "../src/route";
 import { renderMethod } from "../src/views/method";
 import { parseStep, renderPlanner, type PlannerHooks } from "../src/views/planner";
 import { renderScout } from "../src/views/scout";
@@ -171,5 +171,65 @@ describe("parseStep", () => {
     const step = parseStep(raw, 4, 3);
     expect(step).toBe(want);
     expect(Object.is(step, -0)).toBe(false);
+  });
+});
+
+describe("picks typed by hand", () => {
+  const all: Scout = { ...data, teams: [team("a"), team("b"), team("c")], replays: [replay] };
+  const go = (hash: string, prev?: AppState) => stateFromHash(all, hash, prev);
+  const typed = (hash: string): AppState => {
+    const s = go(hash);
+    s.manual[0].picks[s.them] = ["Ornn", "Vi"];
+    return s;
+  };
+  const board = (s: AppState) =>
+    textOf((r) => renderPlanner(r, all, { us: team(s.us), them: team(s.them), replay: null, step: 0, manual: s.manual, reveal: false }, {} as PlannerHooks));
+
+  it("are dropped when the logo resets the opponent", () => {
+    const before = typed("#/planner?team=c&series=none");
+    expect(board(before)).toContain("2 champions burned");
+    const home = go("#/scout", before);
+    expect([home.them, home.manual]).toEqual(["b", emptyManual()]);
+    const planner = go("#/planner?team=b&series=none", home);
+    expect(planner.manual).toEqual(emptyManual());
+    expect(board(planner)).toContain("0 champions burned");
+  });
+
+  it("are dropped when a link opens another opponent or another own team", () => {
+    const before = typed("#/planner?team=c&series=none");
+    expect(go("#/planner?team=b&series=s&step=1", before).manual).toEqual(emptyManual());
+    expect(go("#/planner?team=c&us=b&series=none", before).manual).toEqual(emptyManual());
+    expect(go("#/planner?team=a&us=c&series=none", before).manual).toEqual(emptyManual()); // same two teams, swapped
+  });
+
+  it("never mix across back and forward: each move to another opponent starts empty", () => {
+    const c = typed("#/planner?team=c&series=none");
+    const b = go("#/planner?team=b&series=none", c);
+    expect(b.manual).toEqual(emptyManual());
+    b.manual[0].picks.b = ["Ornn"];
+    const back = go("#/planner?team=c&series=none", b);
+    expect(back.manual).toEqual(emptyManual());
+    expect(go("#/planner?team=b&series=none", back).manual).toEqual(emptyManual());
+  });
+
+  it("stay when only the step, the reveal, the series or the screen changes", () => {
+    const before = typed("#/planner?team=b&series=none");
+    for (const hash of ["#/planner?team=b&series=none&step=2", "#/planner?team=b&series=none&reveal=1", "#/planner?team=b&series=s&step=1", "#/scout?team=b&w=all", "#/method?team=b"]) {
+      expect(go(hash, before).manual, hash).toBe(before.manual);
+    }
+  });
+});
+
+describe("parseView", () => {
+  it.each([
+    ["planner", "planner"], ["PLANNER", "planner"], ["planner/", "planner"], ["Method//", "method"], ["scout", "scout"],
+    ["", "scout"], ["/", "scout"], ["plan", "scout"], ["planner/x", "scout"],
+  ])("%s opens %s", (path, want) => {
+    expect(parseView(path)).toBe(want);
+  });
+
+  it("keeps the rest of the address", () => {
+    const s = stateFromHash(data, "#/PLANNER/?team=b&series=s&step=1&reveal=1", undefined);
+    expect([s.view, s.them, s.series, s.step, s.reveal]).toEqual(["planner", "b", "s", 1, true]);
   });
 });

@@ -1,59 +1,27 @@
 import "./styles.css";
 import { loadData, type LoadResult } from "./data";
 import type { Scout, Team } from "./types";
-import { defaultOpponent, defaultReplay, readMatchup } from "./route";
+import { defaultOpponent, defaultReplay, emptyManual, stateFromHash, type AppState, type View } from "./route";
 import { clear, fmtDate, h, hideTip } from "./ui";
 import { renderMethod } from "./views/method";
-import { manualStep, parseStep, renderPlanner, type ManualGame, type PlanState } from "./views/planner";
+import { manualStep, renderPlanner, type PlanState } from "./views/planner";
 import { renderScout } from "./views/scout";
 
-type View = "scout" | "planner" | "method";
 const VIEWS: { id: View; label: string }[] = [
   { id: "scout", label: "Opponent scout" },
   { id: "planner", label: "Series planner" },
   { id: "method", label: "Method" },
 ];
 
-interface AppState {
-  view: View;
-  them: string;
-  us: string;
-  win: "recent" | "all";
-  series: string | null;
-  step: number;
-  reveal: boolean;
-  manual: ManualGame[];
-}
-
 const app = document.getElementById("app") as HTMLElement;
 let data: Scout;
 let state: AppState;
-
-const emptyManual = (): ManualGame[] => Array.from({ length: 5 }, () => ({ picks: {} }));
 
 function teamById(id: string): Team | undefined {
   return data.teams.find((t) => t.id === id);
 }
 
-function readHash(): AppState {
-  const [path, query = ""] = location.hash.replace(/^#\/?/, "").split("?");
-  const q = new URLSearchParams(query);
-  const view = (VIEWS.some((v) => v.id === path) ? path : "scout") as View;
-  const { us, them, series } = readMatchup(data, q);
-  const replay = data.replays.find((r) => r.series === series);
-  const maxStep = replay ? Math.min(replay.games.length, 4) : 4;
-  const step = parseStep(q.get("step"), maxStep, replay ? maxStep : 0);
-  return {
-    view,
-    us,
-    them,
-    win: q.get("w") === "all" ? "all" : "recent",
-    series,
-    step,
-    reveal: q.get("reveal") === "1",
-    manual: state?.manual ?? emptyManual(),
-  };
-}
+const readHash = (): AppState => stateFromHash(data, location.hash, state);
 
 function writeHash(s: AppState): void {
   const q = new URLSearchParams();
