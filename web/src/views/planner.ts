@@ -68,6 +68,12 @@ export function manualStep(manual: ManualGame[]): number {
   return Math.min(n, 4);
 }
 
+/** Step from the address bar: whole numbers are held to the series length, anything else is ignored. */
+export function parseStep(raw: string | null, maxStep: number, fallback: number): number {
+  if (raw === null || !/^-?\d+$/.test(raw)) return fallback;
+  return Math.max(0, Math.min(maxStep, Number(raw)));
+}
+
 function burnedBefore(games: BoardGame[], step: number): Map<string, { game: number; team: string }> {
   const out = new Map<string, { game: number; team: string }>();
   games.slice(0, step).forEach((g) => {
@@ -206,7 +212,7 @@ function banList(rows: BanRow[], actual: Set<string> | null, ourBans: Set<string
   rows.slice(0, 5).forEach((r, i) => {
     const why: string[] = [];
     for (const b of r.by.slice(0, 2)) why.push(`${b.player}: ${b.games} of ${b.of} games, won ${pct(b.wins, b.games)}`);
-    if (r.meta) why.push(`Picked in ${Math.round(r.meta * 100)}% of ${metaGames} pro games over the last ${metaDays} days`);
+    if (r.meta) why.push(`Picked in ${Math.round(r.meta * 100)}% of ${metaGames} games in this dataset, last ${metaDays} days`);
     const marks: string[] = [];
     if (actual?.has(r.champ)) marks.push("they picked it");
     if (ourBans?.has(r.champ)) marks.push("we banned it");
@@ -233,7 +239,7 @@ export function renderPlanner(root: HTMLElement, data: Scout, s: PlanState, hook
   const target = s.step + 1;
   const rows = banScores(them.players.map((p) => ({ name: p.name, pool: p.pool })), burnedSet, them.meta);
   const replayGame = s.replay?.games[s.step];
-  const actualThem = s.reveal && replayGame ? new Set((replayGame.players[s.them.id] ?? []).map(([, c]) => c)) : null;
+  const actualThem = s.reveal && replayGame ? new Set((replayGame.players[s.them.id] ?? []).map(([, c]) => c).filter(Boolean)) : null;
   const ourBans = s.reveal && replayGame ? new Set(replayGame.draft.filter(([, type, team]) => type === "ban" && team === s.us.id).map(([, , , c]) => c)) : null;
   const relevantReplays = data.replays.filter((r) => r.teams.some((t) => t.id === s.them.id) && r.teams.some((t) => t.id === s.us.id));
 
@@ -333,7 +339,7 @@ function revealBlock(s: PlanState, picks: [string, string][], players: RosterPla
     const notes: string[] = [];
     if (top5.has(champ)) notes.push("in our top 5 bans");
     if (left.includes(champ)) notes.push("in their top 3 remaining");
-    wrap.append(h("div", { style: "margin-top:4px" }, `${name}: `, h("b", {}, champ), notes.length ? h("span", { class: "hit" }, `  ✓ ${notes.join(", ")}`) : ""));
+    wrap.append(h("div", { style: "margin-top:4px" }, `${name}: `, champ ? h("b", {}, champ) : h("span", { class: "empty" }, "Champion unknown"), notes.length ? h("span", { class: "hit" }, `  ✓ ${notes.join(", ")}`) : ""));
   }
   return wrap;
 }

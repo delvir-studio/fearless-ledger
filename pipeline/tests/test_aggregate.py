@@ -82,7 +82,8 @@ class TeamWindowTest(unittest.TestCase):
         ]
         games = [game("old", 1, "2024-12-31T23:59:59Z", [player("p", "Old")])]
         for day, (series, number, side, won, picks, bans, their_ban, patch) in enumerate(specs, 1):
-            draft = ([("pick", "a", c) for c in picks] + [("ban", "a", c) for c in bans]
+            opening = [] if side == "blue" else [("pick", "b", "Theirs")]  # b makes pick 1 in the red games
+            draft = (opening + [("pick", "a", c) for c in picks] + [("ban", "a", c) for c in bans]
                      + [("ban", "b", their_ban)])
             games.append(game(series, number, f"2025-01-0{day}T00:00:00Z", [player("p", picks[0])],
                               [player("q", "Opponent")], draft, side, won, patch))
@@ -94,8 +95,8 @@ class TeamWindowTest(unittest.TestCase):
         self.assertEqual(result["blue"], [3, 2])
         self.assertEqual(result["red"], [3, 2])
         self.assertEqual(result["patches"], ["1.2", "1.10"])
-        self.assertEqual(result["firstPickBlue"], {"n": 3, "top": [["Opener", 2, 1], ["Saved", 1, 1]]})
-        self.assertEqual(result["redOpeners"], {"n": 3, "top": [["C", 2, 1], ["D", 2, 1],
+        self.assertEqual(result["firstPick"], {"n": 3, "top": [["Opener", 2, 1], ["Saved", 1, 1]]})
+        self.assertEqual(result["secondPick"], {"n": 3, "top": [["C", 2, 1], ["D", 2, 1],
                                                                     ["F", 1, 1], ["Saved", 1, 1]]})
         self.assertEqual(result["phase1Bans"]["blue"], {"n": 3, "top": [["X", 2], ["Y", 2], ["Z", 1]]})
         self.assertEqual(result["phase1Bans"]["red"], {"n": 3, "top": [["R", 2], ["X", 2]]})

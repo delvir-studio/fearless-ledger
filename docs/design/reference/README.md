@@ -1,5 +1,11 @@
 # Opponent scout page: design reference
 
+> **SUPERSEDED in part (2026-12-25).** This mockup, and the comparison screenshot
+> `docs/design/shots/scout-vs-mockup-1440.png`, predate the first-pick correction of 2026-12-25.
+> Their "First pick on blue" and "Opening picks on red" blocks assume blue side always has first
+> pick, which is not true in 2026. The board now reads first pick from each game's draft
+> ("First pick" and "Picking second"). Both files are kept as design history.
+
 This is a design mockup created in a visual design tool, exported as a
 standalone page. Treat it as a REFERENCE MOCKUP, not production code:
 the markup and inline styles carry the design's precise values — colors,

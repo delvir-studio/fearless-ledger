@@ -151,7 +151,9 @@ def extract_series(args: tuple[str, str, dict]) -> list[dict]:
             team_out = []
             for t in teams:
                 players = t.get("players") or []
-                roles = infer_roles(players, scan["early"].get(g["id"], {})) if len(players) == 5 else {}
+                # a sixth listed player without a champion did not play; roles come from the five who did
+                lineup = players if len(players) == 5 else [p for p in players if (p.get("character") or {}).get("name")]
+                roles = infer_roles(lineup, scan["early"].get(g["id"], {})) if len(lineup) == 5 else {}
                 team_out.append(
                     {
                         "id": t["id"],
@@ -224,7 +226,7 @@ def main() -> int:
     games.sort(key=lambda g: (g["started"] or g["scheduled"], g["number"]))
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps({"games": games}), encoding="utf-8")
+    out.write_text(json.dumps({"feeds": len(jobs), "games": games}), encoding="utf-8")
     print(f"games written: {len(games)} -> {out}")
     return 0
 

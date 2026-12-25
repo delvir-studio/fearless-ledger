@@ -14,3 +14,5 @@ if [ ! -x .venv/bin/python ]; then
 fi
 .venv/bin/python -I pipeline/extract.py --data-dir "$DATA" --out data/derived/games.json
 .venv/bin/python -I pipeline/build.py --games data/derived/games.json --out data/derived/scout.json
+# The counts stated in METHODOLOGY.md must match this build.
+.venv/bin/python -I -m unittest discover -s pipeline/tests -p "test_published.py"

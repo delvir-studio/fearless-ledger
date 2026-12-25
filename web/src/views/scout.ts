@@ -12,7 +12,7 @@ function block(title: string, sub: string, body: Node): HTMLElement {
   return h("div", { class: "block" }, h("h3", {}, title), h("p", { class: "sub" }, sub), body);
 }
 
-function topRows(t: Top, what: string, opts: { withWins?: boolean; limit?: number; size?: UnitSize } = {}): HTMLElement {
+function topRows(t: Top, what: string, opts: { withWins?: boolean; limit?: number; size?: UnitSize; empty?: string } = {}): HTMLElement {
   const items: RowItem[] = t.top.map(([c, k, w]) => ({
     name: c,
     count: k,
@@ -20,7 +20,7 @@ function topRows(t: Top, what: string, opts: { withWins?: boolean; limit?: numbe
     label: ofN(k, t.n),
     tip: [`${k} of ${t.n} ${what} (${pct(k, t.n)})`, ...(opts.withWins && w !== undefined ? [`Won ${w} of ${k} (${pct(w, k)})`] : [])],
   }));
-  return rows(items, { limit: opts.limit ?? 5, size: opts.size ?? "m", empty: "No games on this side in the window." });
+  return rows(items, { limit: opts.limit ?? 5, size: opts.size ?? "m", empty: opts.empty ?? "No games on this side in the window." });
 }
 
 // ------------------------------------------------------------------ overview
@@ -152,7 +152,7 @@ function readsFor(w: TeamWindow): Read[] {
       champ: op[0],
       strips: [
         { k: op[1], n: n1, label: `${op[1]} of ${n1} game 1s`, aria: `${op[1]} of ${n1} game 1s` },
-        { k: op[2], n: n3, label: `${op[2]} of ${n3} deciding games`, aria: `${op[2]} of ${n3} deciding games` },
+        { k: op[2], n: n3, label: `${op[2]} of ${n3} games 3–5`, aria: `${op[2]} of ${n3} games 3–5` },
       ],
       note: "Picks by game number in the series",
     });
@@ -332,12 +332,12 @@ export function renderScout(root: HTMLElement, controls: HTMLElement, team: Team
     h(
       "section",
       { class: "block-section" },
-      sectionHead("Draft habits by side", "What they lock first and what they ban first. Each row is games / games on that side."),
+      sectionHead("Draft habits", "What they lock first, by who has first pick, and what they ban first, by side. Each row is games / games of that kind."),
       h(
         "div",
         { class: "grid g-270" },
-        block("First pick on blue", `Pick 1 when they have first pick · ${w.firstPickBlue.n} blue games`, topRows(w.firstPickBlue, "blue games", { withWins: true, size: "s" })),
-        block("Opening picks on red", `Their picks 1–2 on red side · ${w.redOpeners.n} red games`, topRows(w.redOpeners, "red games", { withWins: true, size: "s" })),
+        block("First pick", `Pick 1 when they have first pick · ${w.firstPick.n} games`, topRows(w.firstPick, "games with first pick", { withWins: true, size: "s", empty: "No games with first pick in the window." })),
+        block("Picking second", `Picks 2–3 when they pick second · ${w.secondPick.n} games`, topRows(w.secondPick, "games picking second", { withWins: true, size: "s", empty: "No games picking second in the window." })),
         block("First bans on blue", `Their bans 1–3 on blue side · ${w.phase1Bans.blue.n} games`, topRows(w.phase1Bans.blue, "blue games", { size: "s" })),
         block("First bans on red", `Their bans 1–3 on red side · ${w.phase1Bans.red.n} games`, topRows(w.phase1Bans.red, "red games", { size: "s" })),
       ),
@@ -345,7 +345,7 @@ export function renderScout(root: HTMLElement, controls: HTMLElement, team: Team
     h(
       "section",
       { class: "block-section" },
-      sectionHead("Across a series", "How their picks move from game 1 to the deciding games, when the pool has shrunk."),
+      sectionHead("Across a series", "How their picks move from game 1 to games 3–5, when the pool has shrunk."),
       h(
         "div",
         { class: "grid g-300" },

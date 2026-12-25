@@ -1,72 +1,27 @@
 import "./styles.css";
 import { loadData, type LoadResult } from "./data";
 import type { Scout, Team } from "./types";
+import { defaultOpponent, defaultReplay, emptyManual, stateFromHash, type AppState, type View } from "./route";
 import { clear, fmtDate, h, hideTip } from "./ui";
 import { renderMethod } from "./views/method";
-import { manualStep, renderPlanner, type ManualGame, type PlanState } from "./views/planner";
+import { manualStep, renderPlanner, type PlanState } from "./views/planner";
 import { renderScout } from "./views/scout";
 
-type View = "scout" | "planner" | "method";
 const VIEWS: { id: View; label: string }[] = [
   { id: "scout", label: "Opponent scout" },
   { id: "planner", label: "Series planner" },
   { id: "method", label: "Method" },
 ];
 
-interface AppState {
-  view: View;
-  them: string;
-  us: string;
-  win: "recent" | "all";
-  series: string | null;
-  step: number;
-  reveal: boolean;
-  manual: ManualGame[];
-}
-
 const app = document.getElementById("app") as HTMLElement;
 let data: Scout;
 let state: AppState;
-
-const emptyManual = (): ManualGame[] => Array.from({ length: 5 }, () => ({ picks: {} }));
 
 function teamById(id: string): Team | undefined {
   return data.teams.find((t) => t.id === id);
 }
 
-function defaultOpponent(us: string): string {
-  const recent = data.replays.find((r) => r.teams.some((t) => t.id === us));
-  const other = recent?.teams.find((t) => t.id !== us)?.id;
-  if (other && teamById(other)) return other;
-  return data.teams.find((t) => t.id !== us)?.id ?? us;
-}
-
-function defaultReplay(us: string, them: string): string | null {
-  return data.replays.find((r) => r.teams.some((t) => t.id === us) && r.teams.some((t) => t.id === them))?.series ?? null;
-}
-
-function readHash(): AppState {
-  const [path, query = ""] = location.hash.replace(/^#\/?/, "").split("?");
-  const q = new URLSearchParams(query);
-  const view = (VIEWS.some((v) => v.id === path) ? path : "scout") as View;
-  const us = teamById(q.get("us") ?? "") ? (q.get("us") as string) : data.meta.homeTeam;
-  const them = teamById(q.get("team") ?? "") ? (q.get("team") as string) : defaultOpponent(us);
-  const seriesParam = q.get("series");
-  const series = seriesParam === "none" ? null : seriesParam && data.replays.some((r) => r.series === seriesParam) ? seriesParam : defaultReplay(us, them);
-  const replay = data.replays.find((r) => r.series === series);
-  const maxStep = replay ? Math.min(replay.games.length, 4) : 4;
-  const step = Math.max(0, Math.min(maxStep, Number(q.get("step") ?? (replay ? Math.min(replay.games.length, 4) : 0)) || 0));
-  return {
-    view,
-    us,
-    them,
-    win: q.get("w") === "all" ? "all" : "recent",
-    series,
-    step,
-    reveal: q.get("reveal") === "1",
-    manual: state?.manual ?? emptyManual(),
-  };
-}
+const readHash = (): AppState => stateFromHash(data, location.hash, state);
 
 function writeHash(s: AppState): void {
   const q = new URLSearchParams();
@@ -127,7 +82,7 @@ function controls(): HTMLElement {
   }
   teamSel.addEventListener("change", () => {
     const them = teamSel.value;
-    const series = defaultReplay(state.us, them);
+    const series = defaultReplay(data, state.us, them);
     const replay = data.replays.find((r) => r.series === series);
     set({ them, series, step: replay ? Math.min(replay.games.length, 4) : 0, reveal: false, manual: emptyManual() });
   });
@@ -187,8 +142,8 @@ function render(): void {
         set({ series, step: r ? Math.min(r.games.length, 4) : 0, reveal: false });
       },
       setUs: (id) => {
-        const them = id === state.them ? defaultOpponent(id) : state.them;
-        const series = defaultReplay(id, them);
+        const them = id === state.them ? defaultOpponent(data, id) : state.them;
+        const series = defaultReplay(data, id, them);
         const r = data.replays.find((x) => x.series === series);
         set({ us: id, them, series, step: r ? Math.min(r.games.length, 4) : 0, reveal: false, manual: emptyManual() });
       },
@@ -269,6 +224,7 @@ async function boot(code?: string): Promise<void> {
 window.addEventListener("hashchange", () => {
   if (!data) return;
   state = readHash();
+  writeHash(state);
   render();
 });
 

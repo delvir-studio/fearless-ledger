@@ -35,30 +35,30 @@
       <div class="me-tile" style="left:192px"><div class="lab">Series with 2+ games</div><div class="big" id="me-569">569</div></div>
       <div class="me-tile" style="left:900px"><div class="lab">Champions picked twice in a series</div><div class="big" id="me-zero">0</div></div>
       <div id="me-note">Every series in the data was played under Fearless rules.</div>
-      <div id="me-src">Pro League draft data, Jan 2025 to Oct 2026: 1,736 games in 743 series.</div>
+      <div id="me-src">Pro League draft data, Jan 2025 to Oct 2026: 1,735 games in 743 series.</div>
     </div>
     <div id="me-b">
       <div id="me-cam" data-layout-allow-overflow>
         <img src="assets/screens/method.png" alt="Method screen, backtest table" />
-        <div class="hl" id="me-h-bt" style="left:262px;top:1118px;width:920px;height:136px"></div>
-      <div class="hl" id="me-h-col" style="left:1060px;top:1250px;width:122px;height:325px"></div>
-        <div class="hl" id="me-h-rows" style="left:262px;top:1290px;width:920px;height:94px"></div>
+        <div class="hl" id="me-h-bt" style="left:262px;top:1174px;width:920px;height:136px"></div>
+      <div class="hl" id="me-h-col" style="left:1060px;top:1306px;width:122px;height:325px"></div>
+        <div class="hl" id="me-h-rows" style="left:262px;top:1346px;width:920px;height:94px"></div>
       </div>
     </div>
     <div class="me-c" id="me-c">
       <div class="me-title">Backtest on held-out 2026 series</div>
-      <div id="me-sample">Plans built only from what was known before each series. Sample: 2,395 player picks, 494 team games.</div>
+      <div id="me-sample">Plans built only from what was known before each series. Sample: 2,391 player picks, 494 team games.</div>
       <div class="me-g" id="me-g1" style="top:300px">
-        <div class="q">The player&#8217;s real pick was in their top 3 comfort picks</div>
-        <div class="me-row grey" id="me-r1"><div class="nm">Ignoring burned</div><div class="bar" style="width:349px"></div><div class="v" style="left:709px">29.1%</div></div>
-        <div class="me-row acc" id="me-r2"><div class="nm">Burned removed</div><div class="bar" style="width:467px"></div><div class="v" style="left:827px">38.9%</div></div>
+        <div class="q">The player&#8217;s real pick was in their top 3 most-played champions still available</div>
+        <div class="me-row grey" id="me-r1"><div class="nm">Ignoring burned</div><div class="bar" style="width:350px"></div><div class="v" style="left:710px">29.2%</div></div>
+        <div class="me-row acc" id="me-r2"><div class="nm">Burned removed</div><div class="bar" style="width:468px"></div><div class="v" style="left:828px">39.0%</div></div>
       </div>
       <div class="me-g" id="me-g2" style="top:580px">
         <div class="q">The opponent picked at least one of the 5 suggested bans</div>
-        <div class="me-row acc" id="me-r3"><div class="nm">Fearless Ledger bans</div><div class="bar" style="width:797px"></div><div class="v" style="left:1157px">66.4%</div></div>
+        <div class="me-row acc" id="me-r3"><div class="nm">Fearless Ledger bans</div><div class="bar" style="width:799px"></div><div class="v" style="left:1159px">66.6%</div></div>
         <div class="me-row grey" id="me-r4"><div class="nm">League&#8217;s 5 most-picked</div><div class="bar" style="width:775px"></div><div class="v" style="left:1135px">64.6%</div></div>
       </div>
-      <div id="me-gap" style="left:532px;top:812px">+1.8 points. A small edge.</div>
+      <div id="me-gap" style="left:532px;top:812px">+2.0 points. A small edge.</div>
       <div id="me-end" data-hold>The value: speed and evidence between games.</div>
     </div>
   </div>
@@ -81,7 +81,7 @@
       // backtest table on the live Method screen
       tl.set(R + "#me-a", { opacity: 0 }, 8.95);
       tl.set(R + "#me-b", { opacity: 1 }, 8.95);
-      tl.fromTo(R + "#me-cam", cam(722, 1346, 1.4), { ...cam(722, 1346, 1.45), duration: 0.9, ease: "power2.out" }, 8.95);
+      tl.fromTo(R + "#me-cam", cam(722, 1402, 1.4), { ...cam(722, 1402, 1.45), duration: 0.9, ease: "power2.out" }, 8.95);
       draw("#me-h-bt", 10.0, 2.9);
       draw("#me-h-col", 13.2, 2.6);
       draw("#me-h-rows", 16.0, 1.9);
@@ -98,12 +98,12 @@
       };
       bar("#me-r1", 19.05);
       bar("#me-r2", 20.25);
-      tl.to(R + "#me-g2", { opacity: 1, duration: 0.3 }, 21.7);
-      bar("#me-r3", 24.1);
-      bar("#me-r4", 26.3);
-      tl.to(R + "#me-g1", { opacity: 0.35, duration: 0.4 }, 28.6);
-      tl.fromTo(R + "#me-gap", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 31.8);
-      tl.fromTo(R + "#me-end", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 33.4);
+      tl.to(R + "#me-g2", { opacity: 1, duration: 0.3 }, 22.08);
+      bar("#me-r3", 24.48);
+      bar("#me-r4", 26.68);
+      tl.to(R + "#me-g1", { opacity: 0.35, duration: 0.4 }, 28.98);
+      tl.fromTo(R + "#me-gap", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 32.18);
+      tl.fromTo(R + "#me-end", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 33.78);
       window.__timelines["method"] = tl;
     })();
   </script>
