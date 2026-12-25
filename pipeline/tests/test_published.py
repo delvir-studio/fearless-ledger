@@ -98,6 +98,34 @@ class NumbersTest(unittest.TestCase):
         for value in ("top3Aware", "top3Naive", "ban5Model", "ban5Popular"):
             self.assertIn(pct(held[value]), about)
 
+    def test_film_sources_state_the_backtest(self):
+        m = self.scout["meta"]
+        held = m["backtest"]["holdout"]
+        read = {name: (ROOT / "video" / name).read_text(encoding="utf-8")
+                for name in ("compositions/method.html", "narration.json", "captions.srt", "SPEC.md")}
+        card = read["compositions/method.html"]
+        self.assertIn(f"{m['games']:,} games in {m['series']} series", card)
+        self.assertIn(f"{held['playerPicks']:,} player picks, {held['teamGames']:,} team games", card)
+        for value in ("top3Naive", "top3Aware", "ban5Model", "ban5Popular"):
+            # every bar is drawn at 12 px per point, with its own number beside it
+            self.assertIn(f'width:{held[value] * 1200:.0f}px"></div><div class="v" '
+                          f'style="left:{held[value] * 1200 + 360:.0f}px">{pct(held[value])}', card)
+        gap = (held["ban5Model"] - held["ban5Popular"]) * 100
+        self.assertIn(f"+{gap:.1f} points", card)
+        for name in ("narration.json", "captions.srt"):
+            words = " ".join(read[name].split())
+            self.assertIn(f"from {held['top3Naive'] * 100:.1f} to {pct(held['top3Aware'])}", words, name)
+            self.assertIn(f"pick in {pct(held['ban5Model'])} of games", words, name)
+        self.assertIn(f"bars {held['top3Naive'] * 100:.1f} vs {held['top3Aware'] * 100:.1f} and "
+                      f"{held['ban5Model'] * 100:.1f} vs {held['ban5Popular'] * 100:.1f}", read["SPEC.md"])
+
+    def test_submission_film_chapter_states_the_backtest(self):
+        held = self.scout["meta"]["backtest"]["holdout"]
+        text = (ROOT / "devpost" / "SUBMISSION.md").read_text(encoding="utf-8")
+        chapter = next(line for line in text.splitlines() if line.startswith("1:33 Method"))
+        for value in ("top3Aware", "top3Naive", "ban5Model", "ban5Popular"):
+            self.assertIn(pct(held[value]), chapter)
+
     def test_first_pick_of_every_game_comes_from_the_draft(self):
         games, _, _ = build.usable(self.finished)
         self.assertEqual(len(games), self.scout["meta"]["games"])

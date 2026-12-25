@@ -30,7 +30,8 @@
   },
   {
    "id": "scout4",
-   "text": "Then what they open with in game one, and what they save for the deciding games."
+   "text": "Then what they open with in game one, and what they save for games 3–5.",
+   "tts": "Then what they open with in game one, and what they save for games three to five."
   },
   {
    "id": "plan1",
@@ -61,13 +62,13 @@
   },
   {
    "id": "method2",
-   "text": "Then we replayed every series using only pre-series data, and held out 2026. Tracking burned champions lifts the top-three hit rate from 29.1 to 38.9%.",
-   "tts": "Then we replayed every series using only pre-series data, and held out twenty twenty-six. Tracking burned champions lifts the top-three hit rate from twenty-nine point one, to thirty-eight point nine percent."
+   "text": "Then we replayed every series using only pre-series data, and held out 2026. Tracking burned champions lifts the top-three hit rate from 29.2 to 39.0%.",
+   "tts": "Then we replayed every series using only pre-series data, and held out twenty twenty-six. Tracking burned champions lifts the top-three hit rate from twenty-nine point two, to thirty-nine point zero percent."
   },
   {
    "id": "method3",
-   "text": "Suggested bans catch a real pick in 66.4% of games, against 64.6% for banning the league's most-picked champions. That edge is small, and the board says so. The value is speed and evidence between games.",
-   "tts": "Suggested bans catch a real pick in sixty-six point four percent of games, against sixty-four point six for banning the league's most-picked champions. That edge is small, and the board says so. The value is speed, and evidence, between games."
+   "text": "Suggested bans catch a real pick in 66.6% of games, against 64.6% for banning the league's most-picked champions. That edge is small, and the board says so. The value is speed and evidence between games.",
+   "tts": "Suggested bans catch a real pick in sixty-six point six percent of games, against sixty-four point six for banning the league's most-picked champions. That edge is small, and the board says so. The value is speed, and evidence, between games."
   },
   {
    "id": "built1",

@@ -13,26 +13,26 @@
   {
    "id": "scout",
    "start": 24.23,
-   "dur": 30.19
+   "dur": 30.23
   },
   {
    "id": "plan",
-   "start": 54.42,
+   "start": 54.46,
    "dur": 38.83
   },
   {
    "id": "method",
-   "start": 93.25,
-   "dur": 37.24
+   "start": 93.3,
+   "dur": 37.61
   },
   {
    "id": "built",
-   "start": 130.5,
+   "start": 130.9,
    "dur": 29.03
   },
   {
    "id": "close",
-   "start": 159.53,
+   "start": 159.93,
    "dur": 8.16
   }
  ],
@@ -84,92 +84,92 @@
    "scene": "scout",
    "start": 49.46,
    "local": 25.23,
-   "dur": 4.16
+   "dur": 4.2
   },
   {
    "id": "plan1",
    "scene": "plan",
-   "start": 54.92,
+   "start": 54.96,
    "local": 0.5,
    "dur": 6.72
   },
   {
    "id": "plan2",
    "scene": "plan",
-   "start": 62.14,
+   "start": 62.18,
    "local": 7.72,
    "dur": 11.56
   },
   {
    "id": "plan3",
    "scene": "plan",
-   "start": 74.2,
+   "start": 74.25,
    "local": 19.78,
    "dur": 6.34
   },
   {
    "id": "plan4",
    "scene": "plan",
-   "start": 81.04,
+   "start": 81.08,
    "local": 26.62,
    "dur": 3.56
   },
   {
    "id": "plan5",
    "scene": "plan",
-   "start": 85.1,
+   "start": 85.14,
    "local": 30.68,
    "dur": 7.25
   },
   {
    "id": "method1",
    "scene": "method",
-   "start": 93.75,
+   "start": 93.8,
    "local": 0.5,
    "dur": 8.0
   },
   {
    "id": "method2",
    "scene": "method",
-   "start": 102.25,
+   "start": 102.3,
    "local": 9.0,
-   "dur": 12.14
+   "dur": 12.52
   },
   {
    "id": "method3",
    "scene": "method",
-   "start": 114.89,
-   "local": 21.64,
-   "dur": 14.81
+   "start": 115.32,
+   "local": 22.02,
+   "dur": 14.78
   },
   {
    "id": "built1",
    "scene": "built",
-   "start": 131.0,
+   "start": 131.4,
    "local": 0.5,
    "dur": 7.49
   },
   {
    "id": "built2",
    "scene": "built",
-   "start": 138.99,
+   "start": 139.39,
    "local": 8.49,
    "dur": 7.21
   },
   {
    "id": "built3",
    "scene": "built",
-   "start": 146.7,
+   "start": 147.1,
    "local": 16.2,
    "dur": 12.03
   },
   {
    "id": "close",
    "scene": "close",
-   "start": 160.13,
+   "start": 160.53,
    "local": 0.6,
    "dur": 4.16
   }
  ],
- "total": 167.69
+ "total": 168.09
 }

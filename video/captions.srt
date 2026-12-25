@@ -65,162 +65,162 @@ win rate, and count their comfort picks:
 champions played three or more times.
 
 15
-00:00:49,460 --> 00:00:53,620
-Then what they open with in game one, and
-what they save for the deciding games.
+00:00:49,460 --> 00:00:53,660
+Then what they open with in game one,
+and what they save for games 3–5.
 
 16
-00:00:54,920 --> 00:00:56,760
+00:00:54,960 --> 00:00:56,920
 Now the series planner.
 
 17
-00:00:56,760 --> 00:01:01,640
+00:00:56,920 --> 00:01:01,680
 Load a real pro series: Cloud9
 Kia against LYON, October 2026.
 
 18
-00:01:02,140 --> 00:01:06,500
+00:01:02,180 --> 00:01:06,540
 Before game two, the board uses only
 what was known before the series.
 
 19
-00:01:06,500 --> 00:01:08,610
+00:01:06,540 --> 00:01:08,030
 Game one's ten picks are burned.
 
 20
-00:01:08,610 --> 00:01:12,060
+00:01:08,030 --> 00:01:11,680
 Each player's comfort picks drop,
 and the board ranks five bans,
 
 21
-00:01:12,060 --> 00:01:13,700
+00:01:11,680 --> 00:01:13,740
 each with the games behind it.
 
 22
-00:01:14,200 --> 00:01:15,910
+00:01:14,250 --> 00:01:15,950
 Reveal game two.
 
 23
-00:01:15,910 --> 00:01:18,940
+00:01:15,950 --> 00:01:19,270
 Three of their five picks were in
 that player's top three remaining,
 
 24
-00:01:18,940 --> 00:01:20,540
+00:01:19,270 --> 00:01:20,590
 and Rumble was on the ban list.
 
 25
-00:01:21,040 --> 00:01:22,110
+00:01:21,080 --> 00:01:22,260
 Step forward.
 
 26
-00:01:22,110 --> 00:01:22,840
+00:01:22,260 --> 00:01:22,920
 Game three.
 
 27
-00:01:22,840 --> 00:01:23,570
+00:01:22,920 --> 00:01:23,630
 Game four.
 
 28
-00:01:23,570 --> 00:01:24,600
+00:01:23,630 --> 00:01:24,640
 The pools keep shrinking.
 
 29
-00:01:25,100 --> 00:01:27,650
+00:01:25,140 --> 00:01:27,650
 By game five, forty champions are burned.
 
 30
-00:01:27,650 --> 00:01:32,350
+00:01:27,650 --> 00:01:32,390
 Their top laner has no comfort picks
 left, and the bans move to what remains.
 
 31
-00:01:33,750 --> 00:01:35,030
+00:01:33,800 --> 00:01:35,070
 Does it work?
 
 32
-00:01:35,030 --> 00:01:40,010
+00:01:35,070 --> 00:01:40,050
 First we checked the data: 569
 multi-game series, zero repeat picks.
 
 33
-00:01:40,010 --> 00:01:41,750
+00:01:40,050 --> 00:01:41,800
 Every one was played Fearless.
 
 34
-00:01:42,250 --> 00:01:48,880
+00:01:42,300 --> 00:01:48,960
 Then we replayed every series using only
 pre-series data, and held out 2026.
 
 35
-00:01:48,880 --> 00:01:54,390
+00:01:48,960 --> 00:01:54,820
 Tracking burned champions lifts the
-top-three hit rate from 29.1 to 38.9%.
+top-three hit rate from 29.2 to 39.0%.
 
 36
-00:01:54,890 --> 00:01:59,100
+00:01:55,320 --> 00:01:59,540
 Suggested bans catch a real
-pick in 66.4% of games,
+pick in 66.6% of games,
 
 37
-00:01:59,100 --> 00:02:03,390
+00:01:59,540 --> 00:02:03,790
 against 64.6% for banning the
 league's most-picked champions.
 
 38
-00:02:03,390 --> 00:02:06,740
+00:02:03,790 --> 00:02:07,140
 That edge is small, and the board says so.
 
 39
-00:02:06,740 --> 00:02:09,700
+00:02:07,140 --> 00:02:10,100
 The value is speed and
 evidence between games.
 
 40
-00:02:11,000 --> 00:02:15,890
+00:02:11,400 --> 00:02:16,400
 How it was built: a Python
 pipeline over 745 series feeds,
 
 41
-00:02:15,890 --> 00:02:18,490
+00:02:16,400 --> 00:02:18,890
 and a TypeScript board with no framework.
 
 42
-00:02:18,990 --> 00:02:21,400
+00:02:19,390 --> 00:02:21,890
 JetBrains Junie wrote nine unit tests for
 
 43
-00:02:21,400 --> 00:02:23,660
+00:02:21,890 --> 00:02:24,110
 the pipeline's aggregation
 and backtest code.
 
 44
-00:02:23,660 --> 00:02:26,200
+00:02:24,110 --> 00:02:26,600
 We reviewed them, and all pass.
 
 45
-00:02:26,700 --> 00:02:30,690
+00:02:27,100 --> 00:02:31,110
 PyCharm inspections flagged values
 that could be None in the feed parser.
 
 46
-00:02:30,690 --> 00:02:34,940
+00:02:31,110 --> 00:02:35,350
 We fixed them, and the re-run dropped
 type warnings from eight to one.
 
 47
-00:02:34,940 --> 00:02:38,730
+00:02:35,350 --> 00:02:39,130
 WebStorm flagged dead
 CSS, which we removed.
 
 48
-00:02:40,130 --> 00:02:41,710
+00:02:40,530 --> 00:02:42,280
 Fearless Ledger.
 
 49
-00:02:41,710 --> 00:02:43,400
+00:02:42,280 --> 00:02:43,660
 Draft the series, not just the game.
 
 50
-00:02:43,400 --> 00:02:44,290
+00:02:43,660 --> 00:02:44,690
 Built by Delvir.

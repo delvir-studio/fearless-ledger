@@ -27,7 +27,7 @@ TypeScript, Vite, Python, zstandard, Vitest, PyCharm, WebStorm, Junie CLI, Claud
 
 ## Video
 
-File: `video/out/fearless-ledger-demo.mp4` (2:48, 1920x1080, English narration, built from `video/`; the MP4 is not in git). Published on YouTube (Public, English captions): https://youtu.be/IjcXb0IgISY . Paste into the Devpost "Video demo link" field. Captions: upload `video/captions.srt` (English) in YouTube Studio > Subtitles.
+File: `video/out/fearless-ledger-demo-2026-12-25.mp4` (2:48, 1920x1080, English narration, built from `video/`; the MP4 is not in git). The film published on YouTube (Public, English captions) is the first version, from 2026-12-16: https://youtu.be/IjcXb0IgISY . The 2026-12-25 file corrects its numbers and labels and is not uploaded yet; a new upload gets a new link. Paste into the Devpost "Video demo link" field. Captions: upload `video/captions.srt` (English) in YouTube Studio > Subtitles.
 
 ### YouTube title
 
@@ -42,7 +42,7 @@ In this demo:
 0:14 Who it is for
 0:24 Opponent scout: key reads, champion pools, comfort picks, opens with / saves for later. Every number shows its sample.
 0:54 Fearless series planner: a real pro series replayed game by game. Burned champions, comfort picks left, five ranked bans, then reveal what was really picked.
-1:33 Method: 569 multi-game series, 0 repeat picks. On held-out 2026 series, removing burned champions lifts the top-3 hit rate from 29.1% to 38.9%; suggested bans catch a real pick in 66.4% of games vs 64.6% for the league's most-picked champions (a small edge, stated plainly).
+1:33 Method: 569 multi-game series, 0 repeat picks. On held-out 2026 series, removing burned champions lifts the hit rate of a player's top 3 most-played champions from 29.2% to 39.0%; suggested bans catch a real pick in 66.6% of games vs 64.6% for the league's most-picked champions (a small edge, stated plainly).
 2:10 How it was built: Python pipeline, TypeScript board. JetBrains Junie wrote the pipeline tests; PyCharm and WebStorm inspections were run: type warnings went from 8 to 1 and dead CSS was removed.
 
 Built for the Cloud9 x JetBrains "Sky's The Limit" hackathon, Category 2 (macro scouting and draft management). Match data provided by GRID for hackathon judging only. League of Legends is a trademark of Riot Games, Inc. This project is not endorsed by Riot Games, GRID or Cloud9.

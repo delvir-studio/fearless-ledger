@@ -212,7 +212,7 @@ function banList(rows: BanRow[], actual: Set<string> | null, ourBans: Set<string
   rows.slice(0, 5).forEach((r, i) => {
     const why: string[] = [];
     for (const b of r.by.slice(0, 2)) why.push(`${b.player}: ${b.games} of ${b.of} games, won ${pct(b.wins, b.games)}`);
-    if (r.meta) why.push(`Picked in ${Math.round(r.meta * 100)}% of the ${metaGames} pro games in this dataset over the last ${metaDays} days`);
+    if (r.meta) why.push(`Picked in ${Math.round(r.meta * 100)}% of ${metaGames} games in this dataset, last ${metaDays} days`);
     const marks: string[] = [];
     if (actual?.has(r.champ)) marks.push("they picked it");
     if (ourBans?.has(r.champ)) marks.push("we banned it");

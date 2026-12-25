@@ -103,6 +103,7 @@ export interface Scout {
     metaDays: number;
     metaWeight: number;
     homeTeam: string;
+    coverage: { fullDraft: number; conflicting: number };
     /** Per year: [games where blue side made pick 1, games]. */
     firstPickBlue: Record<string, [number, number]>;
     pickCheck: PickCheck;

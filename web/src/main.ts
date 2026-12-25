@@ -1,6 +1,7 @@
 import "./styles.css";
 import { loadData, type LoadResult } from "./data";
 import type { Scout, Team } from "./types";
+import { defaultOpponent, defaultReplay, readMatchup } from "./route";
 import { clear, fmtDate, h, hideTip } from "./ui";
 import { renderMethod } from "./views/method";
 import { manualStep, parseStep, renderPlanner, type ManualGame, type PlanState } from "./views/planner";
@@ -34,25 +35,11 @@ function teamById(id: string): Team | undefined {
   return data.teams.find((t) => t.id === id);
 }
 
-function defaultOpponent(us: string): string {
-  const recent = data.replays.find((r) => r.teams.some((t) => t.id === us));
-  const other = recent?.teams.find((t) => t.id !== us)?.id;
-  if (other && teamById(other)) return other;
-  return data.teams.find((t) => t.id !== us)?.id ?? us;
-}
-
-function defaultReplay(us: string, them: string): string | null {
-  return data.replays.find((r) => r.teams.some((t) => t.id === us) && r.teams.some((t) => t.id === them))?.series ?? null;
-}
-
 function readHash(): AppState {
   const [path, query = ""] = location.hash.replace(/^#\/?/, "").split("?");
   const q = new URLSearchParams(query);
   const view = (VIEWS.some((v) => v.id === path) ? path : "scout") as View;
-  const us = teamById(q.get("us") ?? "") ? (q.get("us") as string) : data.meta.homeTeam;
-  const them = teamById(q.get("team") ?? "") ? (q.get("team") as string) : defaultOpponent(us);
-  const seriesParam = q.get("series");
-  const series = seriesParam === "none" ? null : seriesParam && data.replays.some((r) => r.series === seriesParam) ? seriesParam : defaultReplay(us, them);
+  const { us, them, series } = readMatchup(data, q);
   const replay = data.replays.find((r) => r.series === series);
   const maxStep = replay ? Math.min(replay.games.length, 4) : 4;
   const step = parseStep(q.get("step"), maxStep, replay ? maxStep : 0);
@@ -127,7 +114,7 @@ function controls(): HTMLElement {
   }
   teamSel.addEventListener("change", () => {
     const them = teamSel.value;
-    const series = defaultReplay(state.us, them);
+    const series = defaultReplay(data, state.us, them);
     const replay = data.replays.find((r) => r.series === series);
     set({ them, series, step: replay ? Math.min(replay.games.length, 4) : 0, reveal: false, manual: emptyManual() });
   });
@@ -187,8 +174,8 @@ function render(): void {
         set({ series, step: r ? Math.min(r.games.length, 4) : 0, reveal: false });
       },
       setUs: (id) => {
-        const them = id === state.them ? defaultOpponent(id) : state.them;
-        const series = defaultReplay(id, them);
+        const them = id === state.them ? defaultOpponent(data, id) : state.them;
+        const series = defaultReplay(data, id, them);
         const r = data.replays.find((x) => x.series === series);
         set({ us: id, them, series, step: r ? Math.min(r.games.length, 4) : 0, reveal: false, manual: emptyManual() });
       },
@@ -269,6 +256,7 @@ async function boot(code?: string): Promise<void> {
 window.addEventListener("hashchange", () => {
   if (!data) return;
   state = readHash();
+  writeHash(state);
   render();
 });
 

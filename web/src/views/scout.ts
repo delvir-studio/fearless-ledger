@@ -152,7 +152,7 @@ function readsFor(w: TeamWindow): Read[] {
       champ: op[0],
       strips: [
         { k: op[1], n: n1, label: `${op[1]} of ${n1} game 1s`, aria: `${op[1]} of ${n1} game 1s` },
-        { k: op[2], n: n3, label: `${op[2]} of ${n3} deciding games`, aria: `${op[2]} of ${n3} deciding games` },
+        { k: op[2], n: n3, label: `${op[2]} of ${n3} games 3–5`, aria: `${op[2]} of ${n3} games 3–5` },
       ],
       note: "Picks by game number in the series",
     });
@@ -345,7 +345,7 @@ export function renderScout(root: HTMLElement, controls: HTMLElement, team: Team
     h(
       "section",
       { class: "block-section" },
-      sectionHead("Across a series", "How their picks move from game 1 to the deciding games, when the pool has shrunk."),
+      sectionHead("Across a series", "How their picks move from game 1 to games 3–5, when the pool has shrunk."),
       h(
         "div",
         { class: "grid g-300" },

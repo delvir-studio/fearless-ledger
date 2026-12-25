@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import type { Replay, RosterPlayer, Scout, Team, TeamWindow } from "../src/types";
+import { readMatchup } from "../src/route";
 import { renderMethod } from "../src/views/method";
 import { parseStep, renderPlanner, type PlannerHooks } from "../src/views/planner";
 import { renderScout } from "../src/views/scout";
@@ -67,7 +68,7 @@ const backtest = { playerPicks: 10, teamGames: 2, top3Aware: 0.4, top3Naive: 0.3
 const data: Scout = {
   meta: {
     built: "", games: 36, series: 12, from: "2025-01-01", to: "2026-02-01", leagues: ["L"], comfortMin: 3, candidateMin: 2, lookbackDays: 180, metaDays: 60, metaWeight: 2,
-    homeTeam: "a", firstPickBlue: { "2025": [7, 7], "2026": [4, 9] }, pickCheck: { top: 3, minGames: 1, label: "LABEL FROM THE PIPELINE" },
+    homeTeam: "a", coverage: { fullDraft: 37, conflicting: 1 }, firstPickBlue: { "2025": [7, 7], "2026": [4, 9] }, pickCheck: { top: 3, minGames: 1, label: "LABEL FROM THE PIPELINE" },
     fearless: { multiGameSeries: 5, seriesWithRepeatPick: 0 }, backtest: { tuned: backtest, holdout: backtest },
   },
   champions: ["Ornn"], teams: [team("a"), team("b")], replays: [replay],
@@ -106,12 +107,54 @@ describe("method", () => {
   });
 });
 
+describe("method, records and roles", () => {
+  it("says which games are left out, and nothing when there are none", () => {
+    expect(textOf((r) => renderMethod(r, data))).toContain("1 of the 37 games with a full draft is left out, because the draft and the player list disagree");
+    const clean = { ...data, meta: { ...data.meta, coverage: { fullDraft: 36, conflicting: 0 } } };
+    expect(textOf((r) => renderMethod(r, clean))).not.toContain("left out, because");
+  });
+
+  it("states the lineup rule for roles", () => {
+    expect(textOf((r) => renderMethod(r, data))).toContain("unless two players in one lineup would share it");
+  });
+});
+
+describe("wording", () => {
+  it("calls games 3–5 what they are", () => {
+    const opener = { ...win, openers: [["Ornn", 4, 1, 0.3]] as TeamWindow["openers"] };
+    const text = textOf((r) => renderScout(r, new FakeNode() as unknown as HTMLElement, { ...team("b"), windows: { recent: opener, all: opener } }, "recent"));
+    expect(text).toContain("1 of 12 games 3–5");
+    expect(text).not.toMatch(/deciding/i);
+  });
+});
+
+describe("readMatchup", () => {
+  const other: Replay = { ...replay, series: "s2", teams: [{ id: "a", name: "A" }, { id: "c", name: "C" }] };
+  const unlisted: Replay = { ...replay, series: "s3", teams: [{ id: "a", name: "A" }, { id: "tiny", name: "T" }] };
+  const all: Scout = { ...data, teams: [team("a"), team("b"), team("c")], replays: [replay, other, unlisted] };
+  const read = (q: string) => readMatchup(all, new URLSearchParams(q));
+
+  it.each([
+    ["", { us: "a", them: "b", series: "s" }],
+    ["series=s2", { us: "a", them: "c", series: "s2" }], // no opponent named: it comes from the series
+    ["series=s2&team=nobody", { us: "a", them: "c", series: "s2" }],
+    ["series=s2&team=b", { us: "a", them: "b", series: "s" }], // the opponent did not play in that series
+    ["series=s2&team=a", { us: "a", them: "c", series: "s2" }], // we cannot be our own opponent
+    ["series=s2&us=b&team=c", { us: "b", them: "c", series: null }],
+    ["series=s3", { us: "a", them: "b", series: "s" }], // opponent has too few games to be listed
+    ["series=none&team=c", { us: "a", them: "c", series: null }],
+    ["series=bogus&team=c", { us: "a", them: "c", series: "s2" }],
+  ])("%s", (q, want) => {
+    expect(read(q)).toEqual(want);
+  });
+});
+
 describe("planner", () => {
   const text = (reveal: boolean) =>
     textOf((r) => renderPlanner(r, data, { us: team("a"), them: team("b"), replay, step: 1, manual: [], reveal }, {} as PlannerHooks));
 
   it("names the dataset behind the league pick rate", () => {
-    expect(text(false)).toContain("Picked in 50% of the 23 pro games in this dataset over the last 60 days");
+    expect(text(false)).toContain("Picked in 50% of 23 games in this dataset, last 60 days");
   });
 
   it("shows a player without a recorded champion as unknown", () => {

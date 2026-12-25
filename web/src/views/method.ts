@@ -25,6 +25,10 @@ function backtestTable(t: Backtest, h2: Backtest, pickLabel: string): HTMLElemen
 export function renderMethod(root: HTMLElement, data: Scout): void {
   const m = data.meta;
   const bt = m.backtest;
+  const left = m.coverage.conflicting;
+  const leftOut = left
+    ? ` ${left.toLocaleString()} of the ${m.coverage.fullDraft.toLocaleString()} games with a full draft ${left === 1 ? "is" : "are"} left out, because the draft and the player list disagree on who played what.`
+    : "";
   const sides = Object.entries(m.firstPickBlue).map(([year, [k, n]]) => `${k.toLocaleString()} of ${n.toLocaleString()} games in ${year}`).join(" and ");
   root.append(
     h(
@@ -34,7 +38,7 @@ export function renderMethod(root: HTMLElement, data: Scout): void {
       h(
         "p",
         {},
-        `Every number on this board comes from ${m.games.toLocaleString()} pro games in ${m.series} series (${m.leagues.join(", ")}), ${fmtDate(m.from)} to ${fmtDate(m.to)}. Each insight shows its sample size. Small samples are shown, not hidden, so you can judge them.`,
+        `Every number on this board comes from ${m.games.toLocaleString()} pro games in ${m.series} series (${m.leagues.join(", ")}), ${fmtDate(m.from)} to ${fmtDate(m.to)}.${leftOut} Each insight shows its sample size. Small samples are shown, not hidden, so you can judge them.`,
       ),
       h("h3", {}, "Fearless rules, checked in the data"),
       h(
@@ -77,7 +81,7 @@ export function renderMethod(root: HTMLElement, data: Scout): void {
       h(
         "ul",
         {},
-        h("li", {}, "Roles are inferred, not given: lane quest items in 2026 games, and in 2025 games the jungler (most jungle camps), the support (fewest lane minions) and early level-up positions for top, mid and bot. Each player's role is their most common one."),
+        h("li", {}, "Roles are inferred, not given: lane quest items in 2026 games, and in 2025 games the jungler (most jungle camps), the support (fewest lane minions) and early level-up positions for top, mid and bot. Each player's role is their most common one, unless two players in one lineup would share it. Then the lineup takes the combination that best fits every player's games."),
         h("li", {}, "Scrims, solo queue and champions a player has never shown on stage are invisible here. A thin pool may be a hidden pool."),
         h("li", {}, "Patches change the meta. The window and patch range are shown on every scout page."),
         h("li", {}, "Some series are missing games or ended with GRID's valid flag off. Games without a full draft are left out."),
