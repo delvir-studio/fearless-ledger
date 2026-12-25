@@ -27,7 +27,7 @@ TypeScript, Vite, Python, zstandard, Vitest, PyCharm, WebStorm, Junie CLI, Claud
 
 ## Video
 
-File: `video/out/fearless-ledger-demo-2026-12-25.mp4` (2:48, 1920x1080, English narration, built from `video/`; the MP4 is not in git). The film published on YouTube (Public, English captions) is the first version, from 2026-12-16: https://youtu.be/IjcXb0IgISY . The 2026-12-25 file corrects its numbers and labels and is not uploaded yet; a new upload gets a new link. Paste into the Devpost "Video demo link" field. Captions: upload `video/captions.srt` (English) in YouTube Studio > Subtitles.
+File: `video/out/fearless-ledger-demo-2026-12-25.mp4` (2:48, 1920x1080, English narration, built from `video/`; the MP4 is not in git). Published on YouTube 2026-12-25 (Public, English captions): https://youtu.be/CChbWzG8WwA . This is the link in the Devpost "Video demo link" field. The first version, from 2026-12-16 (https://youtu.be/IjcXb0IgISY), had the old numbers and labels and is no longer linked from the entry.
 
 ### YouTube title
 
@@ -47,7 +47,7 @@ In this demo:
 
 Built for the Cloud9 x JetBrains "Sky's The Limit" hackathon, Category 2 (macro scouting and draft management). Match data provided by GRID for hackathon judging only. League of Legends is a trademark of Riot Games, Inc. This project is not endorsed by Riot Games, GRID or Cloud9.
 
-Code: (paste the public GitHub link once the repo is public)
+Code: https://github.com/delvir-studio/fearless-ledger
 Narration: synthetic voice. No music. Sound effects: Pixabay Content License.
 
 ---

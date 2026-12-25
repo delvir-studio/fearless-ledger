@@ -4,7 +4,7 @@ Draft prep for League of Legends best-of series played under Fearless rules.
 
 An entry by Delvir LLC to the Cloud9 x JetBrains "Sky's The Limit" hackathon, **Category 2: Macro Scouting & Draft Management**.
 
-Demo video: https://youtu.be/IjcXb0IgISY
+Demo video: https://youtu.be/CChbWzG8WwA
 
 ## The problem
 
